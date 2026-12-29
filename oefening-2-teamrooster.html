@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='Arial' font-size='15' font-weight='700'%3ECA%3C/text%3E%3C/svg%3E" />
+  <title>Oefening 2: Teamtaken, rooster & feedback — CargoHub Noordveld | MBO College Airport</title>
+  
+  
+  
+  <style>
+:root {
+  --roc-text: #36404D;
+  --roc-muted: #5C6775;
+  --roc-bg: #F4F5F7;
+  --roc-surface: #FFFFFF;
+  --roc-border: #D9E0E8;
+  --roc-primary: #E4002B;
+  --roc-primary-hover: #C10D1A;
+  --roc-logo-red: #ED1A3B;
+
+  /* Vaktechnische kleurcodes (strikt gescheiden van merkkleuren) */
+  --tech-wide: #1D4E89;
+  --tech-wide-bg: #E8F1FA;
+  --tech-wide-border: #9DC0E6;
+  --tech-std: #475569;
+  --tech-std-bg: #EEF2F6;
+  --tech-ok: #166534;
+  --tech-ok-bg: #E7F6EE;
+  --tech-ok-border: #86EFAC;
+  --tech-warn: #92400E;
+  --tech-warn-bg: #FEF3C7;
+  --tech-warn-border: #FCD34D;
+  --tech-safety: #9A3412;
+  --tech-safety-bg: #FFF1EB;
+  --tech-safety-border: #EA580C;
+  --tech-focus: #1D4E89;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(54, 64, 77, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--roc-bg);
+  color: var(--roc-text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid var(--tech-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Compacte, niet-sticky header op wit met voldoende vrije ruimte rond het collegelogo */
+.site-header {
+  background: var(--roc-surface);
+  border-bottom: 1px solid var(--roc-border);
+  padding: 10px 18px;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.college-logo-wrap {
+  background: #FFFFFF;
+  padding: 4px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.brand-meta {
+  border-left: 1px solid var(--roc-border);
+  padding-left: 14px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 0;
+  color: var(--roc-text);
+}
+
+.brand-sub {
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  margin: 2px 0 0;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 18px 26px;
+}
+
+/* Embed-mode (?embed=true of iframe) */
+body.is-embed .site-footer,
+body.is-embed .embed-hide {
+  display: none !important;
+}
+
+body.is-embed .site-header {
+  padding: 7px 12px;
+}
+
+body.is-embed .college-logo {
+  height: 36px;
+}
+
+body.is-embed .app-main {
+  padding: 10px 12px 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-surface);
+  color: var(--roc-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: #ECEFF3;
+  border-color: #B9C4D0;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--roc-primary);
+  border-color: var(--roc-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--roc-primary-hover);
+  border-color: var(--roc-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide-border);
+  color: var(--tech-wide);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #D8E8F8;
+  border-color: var(--tech-wide);
+}
+
+.btn-active-tool {
+  background: var(--tech-wide);
+  border-color: var(--tech-wide);
+  color: #FFFFFF;
+}
+
+.btn-active-tool:hover:not(:disabled) {
+  background: #163E6F;
+  border-color: #163E6F;
+}
+
+.btn-practice {
+  background: var(--tech-warn-bg);
+  border-color: #D97706;
+  color: var(--tech-warn);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.85rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  background: var(--tech-std-bg);
+  color: var(--tech-std);
+  border: 1px solid var(--roc-border);
+}
+
+.badge-wide {
+  background: var(--tech-wide-bg);
+  color: var(--tech-wide);
+  border-color: #B6D2F0;
+}
+
+.badge-ok {
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+  border-color: var(--tech-ok-border);
+}
+
+.badge-warn {
+  background: var(--tech-warn-bg);
+  color: var(--tech-warn);
+  border-color: var(--tech-warn-border);
+}
+
+.badge-safety {
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+  border-color: #FDBA74;
+}
+
+/* Cards */
+.card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 15px;
+}
+
+.card-tight {
+  padding: 12px 14px;
+}
+
+/* Menu panorama hero */
+.menu-panorama {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.menu-panorama-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .menu-panorama-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu-hero-copy {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-hero-copy h1 {
+  margin: 6px 0;
+  font-size: 1.38rem;
+  line-height: 1.25;
+}
+
+.menu-hero-copy p {
+  margin: 0;
+  color: var(--roc-muted);
+  font-size: 0.94rem;
+}
+
+.menu-quick-strip {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.quick-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--roc-text);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.quick-tile:hover {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide);
+  color: var(--tech-wide);
+}
+
+.quick-tile .qt-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--tech-wide);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+}
+
+.quick-tile.done .qt-num {
+  background: var(--tech-ok);
+}
+
+.menu-hero-visual {
+  background: #EDF2F7;
+  border-left: 1px solid var(--roc-border);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .menu-hero-visual {
+    border-left: 0;
+    border-top: 1px solid var(--roc-border);
+  }
+}
+
+.menu-hero-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.game-card.exam-card {
+  border: 2px solid var(--tech-wide);
+}
+
+.game-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-card h2 {
+  margin: 6px 0 5px;
+  font-size: 1.08rem;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--roc-muted);
+}
+
+.game-card-meta {
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Rustige 2-koloms werkplek (~68% interactief werkbeeld + ~32% zijbalk)
+   ============================================================ */
+.bench-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.92fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.bench-layout.zoomed {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 980px) {
+  .bench-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bench-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bench-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Compacte bovenste instructie- & feedbackbalk direct boven de SVG-werkplek */
+.live-banner {
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.live-banner.kind-info {
+  border-color: var(--tech-wide-border);
+  background: #F6FAFF;
+}
+
+.live-banner.kind-ok {
+  border-color: var(--tech-ok-border);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.live-banner.kind-warn {
+  border-color: var(--tech-warn-border);
+  background: var(--tech-warn-bg);
+  color: var(--tech-warn);
+}
+
+.live-banner.kind-safety {
+  border: 2px solid var(--tech-safety-border);
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+}
+
+.live-banner-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.live-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.live-banner-msg {
+  font-size: 0.9rem;
+  color: var(--roc-text);
+}
+
+.live-banner.kind-safety .live-banner-msg {
+  color: var(--tech-safety);
+}
+
+.hint-box {
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed currentColor;
+  color: var(--roc-text);
+  font-size: 0.87rem;
+}
+
+/* Proefstand banner (telt niet mee voor score) */
+.practice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--tech-warn-bg);
+  border: 1.5px solid #D97706;
+  color: var(--tech-warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Interactive SVG Stage */
+.stage-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--roc-border);
+  font-size: 0.83rem;
+}
+
+.stage-title {
+  font-weight: 700;
+  color: var(--roc-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.svg-stage {
+  background: #EFF3F8;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Interactive SVG elements & smooth animations */
+.svg-hit {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.svg-hit:hover {
+  filter: brightness(0.96);
+}
+
+.svg-hit:focus-visible {
+  outline: none;
+}
+
+.svg-hit:focus-visible rect,
+.svg-hit:focus-visible circle {
+  stroke: #1D4E89;
+  stroke-width: 3;
+}
+
+.svg-move {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.svg-bar {
+  transition: width 0.35s ease, fill 0.25s ease;
+}
+
+@keyframes safetyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.safety-pulse {
+  animation: safetyPulse 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-move, .svg-bar { transition: none; }
+  .safety-pulse { animation: none; }
+}
+
+/* Tool & Control Tray direct onder de SVG */
+.tool-tray {
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--roc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tray-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tray-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--roc-text);
+  margin: 0;
+}
+
+/* Sidebar components */
+.side-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.side-card h1 {
+  margin: 5px 0 6px;
+  font-size: 1.08rem;
+  line-height: 1.28;
+}
+
+.side-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--roc-muted);
+}
+
+.safety-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--tech-safety-bg);
+  border: 1px solid #FDBA74;
+  color: var(--tech-safety);
+  font-size: 0.83rem;
+}
+
+.step-checklist {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--roc-muted);
+}
+
+.step-item.active {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide);
+  color: var(--tech-wide);
+}
+
+.step-item.done {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok);
+}
+
+.step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.step-item.active .step-dot {
+  background: var(--tech-wide);
+  color: #FFFFFF;
+  border-color: var(--tech-wide);
+}
+
+.step-item.done .step-dot {
+  background: var(--tech-ok);
+  color: #FFFFFF;
+  border-color: var(--tech-ok);
+}
+
+.stat-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Accordion hulp & vaktaal */
+.help-accordion summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--tech-wide);
+  padding: 4px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.help-accordion summary::-webkit-details-marker { display: none; }
+
+.help-accordion-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--roc-border);
+  font-size: 0.84rem;
+  color: var(--roc-text);
+}
+
+.help-accordion-body h3 {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--tech-wide);
+}
+
+.help-accordion-body ol,
+.help-accordion-body ul {
+  margin: 0 0 8px;
+  padding-left: 17px;
+}
+
+.help-accordion-body li { margin-bottom: 3px; }
+
+/* Interactive inputs, tiles, tokens */
+.measure-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.measure-controls input[type="range"] {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--tech-wide);
+  height: 30px;
+}
+
+.measure-readout {
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-width: 78px;
+  text-align: center;
+  padding: 5px 9px;
+  background: var(--tech-wide-bg);
+  border: 1.5px solid var(--tech-wide);
+  border-radius: 7px;
+  color: var(--tech-wide);
+}
+
+.drag-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--tech-wide);
+  background: var(--tech-wide-bg);
+  color: var(--tech-wide);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.drag-token.selected {
+  background: var(--tech-wide);
+  color: #FFFFFF;
+}
+
+.drag-token.placed {
+  border-color: var(--tech-ok);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1.36;
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+}
+
+.choice-btn.selected,
+.choice-btn[aria-pressed="true"] {
+  border-color: var(--tech-wide);
+  background: var(--tech-wide-bg);
+  color: var(--roc-text);
+  font-weight: 600;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--roc-text);
+}
+
+.field input, .field select {
+  min-height: 40px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #B9C4D0;
+  background: #FFFFFF;
+  font-size: 0.9rem;
+}
+
+/* Source tabs */
+.source-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.source-panel {
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.87rem;
+}
+
+.source-panel ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+
+/* Handover note cards */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.note-card {
+  border: 1.5px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.86rem;
+}
+
+.note-card.pinned {
+  border-color: var(--tech-wide);
+  background: #F4F9FF;
+}
+
+.note-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--tech-wide);
+  flex-shrink: 0;
+}
+
+/* Slot timeline grid (compact tactile table under SVG in Oef 1) */
+.slot-matrix {
+  display: grid;
+  grid-template-columns: 112px repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 560px) {
+  .slot-matrix {
+    grid-template-columns: 86px repeat(3, minmax(0, 1fr));
+    font-size: 0.76rem;
+  }
+}
+
+.slot-head {
+  font-weight: 700;
+  text-align: center;
+  padding: 5px 4px;
+  background: var(--roc-bg);
+  border-radius: 6px;
+}
+
+.dock-row-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--tech-std-bg);
+  border: 1px solid var(--roc-border);
+  font-weight: 700;
+}
+
+.dock-row-label.wide {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide-border);
+  color: var(--tech-wide);
+}
+
+.dock-cell {
+  min-height: 42px;
+  border-radius: 7px;
+  border: 1.5px dashed #B9C4D0;
+  background: #FFFFFF;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dock-cell:hover:not(:disabled) {
+  border-color: var(--tech-wide);
+  background: #F4F9FF;
+}
+
+.dock-cell.fixed {
+  border-style: solid;
+  border-color: #CBD5E1;
+  background: #E2E8F0;
+  color: #475569;
+}
+
+.dock-cell.assigned {
+  border-style: solid;
+  border-color: var(--tech-ok);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.dock-cell.conflict {
+  border-style: solid;
+  border-color: var(--tech-safety-border);
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+}
+
+/* Sim log */
+.sim-log {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sim-event {
+  border-radius: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--roc-border);
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+}
+
+.sim-event.pass {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok);
+}
+
+.sim-event.fail {
+  background: var(--tech-safety-bg);
+  border-color: var(--tech-safety-border);
+  color: var(--tech-safety);
+}
+
+/* Certificate (2x2 balanced grid) */
+.certificate-wrap {
+  background: #FFFFFF;
+  border: 2px solid var(--roc-text);
+  border-radius: 12px;
+  padding: 26px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid var(--roc-border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.cert-logo-box {
+  background: #FFFFFF;
+  padding: 4px;
+}
+
+.cert-logo-box img {
+  height: 52px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  display: block;
+}
+
+.cert-badge {
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+  border: 1.5px solid var(--tech-ok-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.cert-title {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+@media (max-width: 560px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cert-cell {
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.cert-name-input {
+  width: 100%;
+  max-width: 380px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--tech-wide);
+  border-radius: 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+.cert-print-name {
+  display: none;
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin: 6px 0 0;
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 18px 22px;
+  font-size: 0.81rem;
+  color: var(--roc-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Print styles voor oefencertificaat */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-header,
+  .site-footer,
+  .no-print,
+  .bench-layout {
+    display: none !important;
+  }
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .certificate-wrap {
+    display: block !important;
+    border: 2px solid #36404D !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-name-input { display: none !important; }
+  .cert-print-name { display: block !important; }
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="college-logo-wrap">
+          <img class="college-logo" src="data:image/png;base64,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" alt="MBO College Airport" width="176" height="79" />
+        </div>
+        <div class="brand-meta">
+          <p class="brand-title">CargoHub Noordveld — Logistiek supervisor</p>
+          <p class="brand-sub">KD 23310 · P2 Logistiek supervisor (25776, niv. 4) · B1-K4-W3 (p. 16)</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn btn-small" id="sound-toggle" aria-pressed="true">🔊 Geluid aan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="game-root" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <span>MBO College Airport · ROC van Amsterdam · KD 23310 (P2 25776, niveau 4)</span>
+    <span>Fictieve oefenomgeving CargoHub Noordveld · Zelfstandige oefening</span>
+  </footer>
+
+  <script>
+window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPCAIAAADEEdjFAAALbklEQVR4Xu2aCVRV1RrHW289NQVRBkEJMzDBNAfQMjTNUKAcXqYmCqkYagmaIw5AgqigosSkKAjYM4cUJ8RCQzRR0IfiEEqQJkmpgJfrHbgD3Ht5G47u9tmbi9fLRXi971u/dda3v/MN53D+nnPu8rxU+/9kAuthQOO8RP/N/tbGnj9AAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeLSYIHxGDM7b5EdHm9nY8wcoDCMIxf503FEjluJ4m3+05ygve0Sk126ePblqd/DdlOU/bA8n442b2GMhniKeuZzerYOx5w9Q6CoItpKLq/94SMXVf5Zxu1YHhhi3Nb7kPyVrwQSkiWpljVwuzz6be/TYyawg74dHomVn95X9J/OvGVqMHU1Sae9KF2g3thygaJIgqs9cZOPq+08E0bmjxZjBTnlBXuV7IkyMzL6JioiJSRaWC0TlFfe2fSXdvaY691jhzSKNRsObRBjbXBu12puQxhYCFE0SBBsUPL1D7Izbhu4KL7cxFu5YWrx6umlHix9/yKqslMRHx+5K/ta6yyvSg7FVR+OQOEp/K6GH1RvbuXHo+oaMrQIo9BeENpAgcpMix/V5vX3bjkgTKz0/Tps7xtfLs+zXWx4zfC1NrZBK0K4uZta3i0sEFUKkCalEpvc4Dqpcm7GFTaHm0nXVb6VsnENVfLc6+zIbb+UYUhD3uzmbmlgiEWyLSTybdf7NXn2Q36GdybK5nx/Ye8B/aUAfh/4ocmTuuIpIX+SEbYy9cD5vpK0NPUy3cRi6WLuxtSQasUQjknC+aKIfWipPZnNxnCDbkiSov9jIrwqOeTzCs67qacKTNKEIRdCuqpBY5Ch2H2VnyZNTVb+WkM1bCQYQBM6xeLnulrBnpusSF6ew+XM7G5sbt++M7gc2ljb5GYec3xlpZWKBEsSJ/r+tnYWcBf5r0NasnfGMoY7+7w/0HDq48VkawWM8i52ui7E9ef3rL21lr9HYpwQhmRfM+bQCGl0qDmZwjvrefSw4VhDK9CyyUB6/l1tiPSl2HX4B6mmSIB67epM5WwJWrnAfokiLv7h2drSn+5B+A8WJy5WZe474fezn5Xlu7ZzDiz5J8BlfutlvvGM/2+6v25l0DhjtdC824EzkV4Kt/inT3gt0q9MEO0jwnBdem7FtSfDFRtTcKCIFgSEzyUKkFaoPhabujhKN91KCQFt5yiG8VBXeIQ+Gc6ovXOGcx0M92P6GokmCoHJ+uZyz9HPfmxvmiBKW3dnyZaDP9Mqd4Yq0bYqMZD+3YfJjcehnxfn1Pg72/ZyHuqB7w+3cUw9+Oq7MSCnYseZO1KIgV6fwsW+zU9hBehvbmYT706N3IHwN2EcGukuRERwXey2h+pDIEw/gYM3VW6gtKwgM2kV2YBPY/gZEf0GgpyydVFubk5P3849Hr6R9E7HEt+RaXuGFc4XfRmXGhianHJAejJOmbs1c6SUSVcXHJkwcNWrFzGmn/adkrfe9HvrZv2e6Se4V1TY0SPBiBUEuKUFgX/P0yaKtEPviGf5oKV2+EQfV5QL0OGAFQXWQLttAdmtWEZDoLwg6o95u3SrOOpOTtCOlp41dWkJU7x52bqM+fHe4u0qlrriaKzmaWHBi7+41S996zXbzpBF9rbqt++KzzJSospOJ6IbBddBxkH7GNidhrwr7yFCXPkAR8dRFZBC9Y5KFyrTT5F7cjYywgkDU5N/Ulq+6W1qXkHcDbavC4slxhsWQgpDJlKdP51y+mGf0cqfXu9u5jRiVOH20Tdce6GLHbIqqksp///1B8PSJ43u/5uVoP22g/Whbm75W1uamXfs69N+yOX5b0oFa3QbpbWzz1g+WyIvBkIK4cqUgI+MsEkRCXHzo2Hcm9e25acIwFyenXra93Ua6otuGsKTw8r7Y1MA5pUnByQF+pZGLJzi/5WRrF7AqNDIibkfifoWyhh2kPPIjPUlfY5u3WpAO1A/K0RbdG9i9zYfBBGHWyeqS/5SwCcMvBHrNG+uyetwwxfF4UXJIfpD3YEfn9NTUtHnj/Nzf/fNarrC0RJaWWLwrWvR9yifOg7p1spjm9IbHAPvJb/Y0MTJnB7Gz9Da2M0BhMEG84dBffjRWkb5dsDvsSuismKnvyy6mK77f+VPc+iGDnBcM618S8cXPAZ6j3+zr/y8Xf7chKQs8e5pbmhiZ7fIceWnp5Ourph2a/UG7fxodHzTmmbP0NrYzQGE4QdjaV+1dK06Nqtq/8dHOwPw1Mw54u610GTh8qEv7NsYjetsfWzh13GBH9D5h3cEEvUMMMDe3M7f89NM5Hzo75yyZfGjOmK3T3TsZW1RUPGJnseNq6w+JDj3L2LYAhcEEgUyprJaI5TU1KqWi5kHyioOLp+SG+XQ0MnXsO6BN/VcRHdqZoK1JW6OB3br16/7qB65jQ9dFZl+8+dP5/HWrQsJDw0WPRbUNzcKIJy+ozskXvjWxkcNoxNiGAIUhBYGsslKCBHH9WqGjjY1ZJ8u3h7znYGqOfnS4vu+O1ICeCF5ePj3t+ozoZcdJZJqHd0DQhhOnLp7OLvjzgQD3Ycc1AjH/GcbWAhQGFoREIpPLlGUVopy8og3b9wuSQ/5IDA744J036v9bC9Gjh0PYskU3Nvo+jJr/0fhJX3y+0Hvu4rTvz53MyqdasRMbgarVZmwhQGFgQSCTyRXnc64VlpR9M2fsicVTRPlnUhdO9VkQZNHJysriFbf3Rp9e8emdr+cnzvcY3tsB3TN85y3OPHdDTHx4h40d2gh0cUPGVulOrUbDBv9+GF4QyDKyL6fHrYv2GCm6fVWyPyLv+q/Z+UX+a6LOnMtP2rnPuI3Rw8h5kpRAB6uu6Mfq3ZL7QlEDauCMncsidPyILtNibC2LRqFkk7lIc3zfwM5qWZpFEMjKbuZlhnx2atnkq0mrbxbfKyj6Hb0lFN0uLSi827GDmaX5K927vtbFzNrStCtd2ZCx03U8DMrYchacLPELwUHJrJU6lj8vuh/Yi0FXQTTFEg7+4Lv662OnziNfIpVtjdnu2H+wteWrs6bPLrtfTmc3p7HnTyGP+7bBfHKJfY1Uhpf4W1+ymzL9DBUklxpJFbfkTPZ1ClnbUrwIQbQeY8+fAqdR+eSS83GEXOIgG1fduo2D3HfIIAg9TcD8cfU29vwpcJosfDtZwvrUUjjoY+yrKyolc4PYHLK2Ju8G27k10MKCkG1OokOMCV6UINBFoguYK0r51FL6ZSi35P71V5+9ROWQyWx5a0BXQYgmPfkchnNQpXRFBLkkcmsFNsMRyFHdLVUVFHN7BfUfDiFH80jIRVAtcrgOykMncRMujhzp0nDuKJ+0feorvjvBLfFWR+M6aIPOrjfRmNnsAWCf3qVS1y3UaiSFBkvIIFveGtBVEIL6Q690cEdnS0YE9Z+eqkv+4JZ/mbJanvCd6ucinEZtOeN8ZWqGYu9xNoHN50wWsVO2pe7Woi1BmwmY88ewb4XSVZtxhNxFpXFL0hqJY4ctJ4MtiK6CqCXOExdzPt7LOfjbMrHnkprrv1QFR+O93Jb74EfoNIGMsz2Vh0+RnYXOU3CCbFMiuQuPfqaRgyi4BPn2fWyQdCgfL0nj4twvVSpI+mw5GW8pnk8Q3HeUyJEuWi/gXwzSEQ4YL9AuCLRF71zY/8tBDxqmJ5kg8V7B+c0hCL1pvs4twnMI4m9g7Pk3nebr3CKAIJoK+kGBYOP/o4AgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALg8V9QQMoOiO6WRAAAAABJRU5ErkJggg==";
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEY = 'kd23310_cargohub_progress_v1';
+
+  const Core = {
+    soundEnabled: true,
+    audioCtx: null,
+    isEmbed: false,
+
+    initEmbedMode() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      this.isEmbed = inIframe || params.get('embed') === 'true';
+      if (this.isEmbed) {
+        document.body.classList.add('is-embed');
+      }
+      return this.isEmbed;
+    },
+
+    beep(kind) {
+      if (!this.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.audioCtx) this.audioCtx = new AudioCtx();
+        if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+        const now = this.audioCtx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.setValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === 'safety') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.setValueAtTime(220, now + 0.11);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+      } catch (e) {
+        // Optional sound
+      }
+    },
+
+    toggleSound(btn) {
+      this.soundEnabled = !this.soundEnabled;
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(this.soundEnabled));
+        btn.textContent = this.soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      }
+    },
+
+    shuffle(list, seed) {
+      const arr = list.slice();
+      let s = (seed || 1) * 9301 + 49297;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    },
+
+    escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = this.loadAllProgress();
+        cur[gameId] = Object.assign({ updated: new Date().toISOString() }, data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cur));
+      } catch (e) { /* ignore storage errors */ }
+    },
+
+    loadAllProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    },
+
+    bindSvgClicks(root, selector, handler) {
+      root.querySelectorAll(selector).forEach(function (el) {
+        el.addEventListener('click', function () { handler(el); });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handler(el);
+          }
+        });
+      });
+    },
+
+    renderLiveBanner(el, opts) {
+      if (!el || !opts) return;
+      const kind = opts.kind || 'info';
+      const icon = kind === 'ok' ? '✔' : (kind === 'safety' ? '⚠' : (kind === 'warn' ? '✖' : '▶'));
+      el.className = 'live-banner kind-' + kind;
+      const hintId = 'hint_' + Math.random().toString(36).slice(2, 8);
+      let html =
+        '<div class="live-banner-row">' +
+          '<div class="live-banner-head"><span aria-hidden="true">' + icon + '</span><span>' + this.escapeHtml(opts.title) + '</span></div>' +
+          (opts.hint ? '<button type="button" class="btn btn-small" data-hint-toggle="' + hintId + '" aria-expanded="false">💡 Hint tonen</button>' : '') +
+        '</div>' +
+        '<div class="live-banner-msg">' + this.escapeHtml(opts.message) + '</div>' +
+        (opts.hint ? '<div id="' + hintId + '" class="hint-box" hidden>' + this.escapeHtml(opts.hint) + '</div>' : '');
+      el.innerHTML = html;
+      const toggleBtn = el.querySelector('[data-hint-toggle]');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const target = document.getElementById(toggleBtn.getAttribute('data-hint-toggle'));
+          const open = target.hidden;
+          target.hidden = !open;
+          toggleBtn.setAttribute('aria-expanded', String(open));
+          toggleBtn.textContent = open ? '💡 Hint verbergen' : '💡 Hint tonen';
+        });
+      }
+    }
+  };
+
+  global.CargoCore = Core;
+})(window);
+
+(function (global) {
+  'use strict';
+
+  /* Strikt beperkt tot taken, rooster en feedback (B1-K4-W3, KD p. 16) — geen fysieke instructies of beveiliging */
+  /* Anti-gokken: neutrale pauzebalken vooraf, overlappende bevoegdheden (echte combinatiepuzzel), gelijke lengte & realistische feedbackopties */
+  const VARIANTS = [
+    {
+      id: 'A',
+      uitloopMin: 45,
+      venster: '11:15–12:15',
+      ritCode: 'EX-412',
+      verplaatsteRit: 'GR-205 (Dock 2)',
+      staff: [
+        { id: 'sanne', name: 'Sanne', role: 'Dockregistratie & Expeditie', workedMin: 240, maxBeforeBreak: 330, canDo: ['t1', 't3'], shift: 'Dienst 07:15–15:15' },
+        { id: 'tariq', name: 'Tariq', role: 'Dockregistratie & Buffercoördinatie', workedMin: 315, maxBeforeBreak: 330, canDo: ['t1', 't2'], shift: 'Dienst 06:00–14:00' },
+        { id: 'bram',  name: 'Bram',  role: 'Buffercoördinatie & Expeditie', workedMin: 210, maxBeforeBreak: 330, canDo: ['t2', 't3'], shift: 'Dienst 07:45–15:45' },
+        { id: 'nadia', name: 'Nadia', role: 'Expeditie-administratie', workedMin: 225, maxBeforeBreak: 330, canDo: ['t3'], shift: 'Dienst 07:30–15:30' }
+      ],
+      tasks: [
+        { id: 't1', short: 'EX-412 WMS & Dock 3', reqRole: 'Dockregistratie', durMin: 45 },
+        { id: 't2', short: 'Bufferindeling kratten', reqRole: 'Buffercoördinatie', durMin: 40 },
+        { id: 't3', short: 'GR-205 Administratie', reqRole: 'Expeditie-administratie', durMin: 30 }
+      ],
+      dialog1: {
+        person: 'Bram',
+        role: 'Buffercoördinatie',
+        boardLabel: 'Roosterwijziging piekvenster',
+        quote: '“Mijn planning voor 11:30 was net rond en nu moet ik ineens de buffer voor EX-412 omgooien door een vertraagde rit. Zo blijf ik achter de feiten aanlopen.”',
+        options: [
+          { id: 'a', ok: true,  impact: 'ok', text: '“Ik begrijp dat dit wringt met je planning. EX-412 heeft prioriteit tot 12:30; deel nu eerst de buffer in, dan schuiven we je voorraadcontrole naar 13:00.”', consequence: 'Bram ziet erkenning, heldere prioriteit én ruimte in zijn rooster.' },
+          { id: 'b', ok: false, impact: 'workload', text: '“Vervelend dat je schema schuift, maar EX-412 moet vóór 12:30 weg. Pak de buffer direct op en zorg dat je reguliere telling om 12:00 ook klaarstaat.”', consequence: 'De werkdruk loopt te hoog op omdat beide taken zonder schuiven op elkaar stapelen.', hint: 'Stel niet alleen een deadline, maar maak ook ruimte door de minder urgente taak te verplaatsen.' },
+          { id: 'c', ok: false, impact: 'wms', text: '“Ik snap dat het druk is vandaag; kijk straks even wanneer het jou het beste uitkomt om de buffer voor EX-412 in te delen naast je eigen telling.”', consequence: 'De toon is vriendelijk, maar zonder concreet tijdstip en prioriteit komt de cut-off van 12:30 in gevaar.', hint: 'Combineer begrip altijd met een heldere prioriteit en deadline.' },
+          { id: 'd', ok: false, impact: 'workload', text: '“Laat jouw eigen planning maar gewoon doorlopen zoals afgesproken; ik neem de hele bufferindeling van EX-412 zelf wel over naast mijn dockregie.”', consequence: 'Als supervisor raak je het ketenoverzicht kwijt doordat je uitvoerend werk overneemt in plaats van te sturen.', hint: 'Stuur het team aan op prioriteiten in plaats van taken zelf over te nemen.' }
+        ]
+      },
+      dialog2: {
+        person: 'Nadia',
+        role: 'Expeditie-administratie',
+        boardLabel: 'WMS-status GR-205',
+        quote: '“Om tijd te winnen bij GR-205 heb ik het nieuwe docknummer alleen op mijn klembord gezet en niet in het WMS. De chauffeur wist toch al waar hij moest zijn.”',
+        options: [
+          { id: 'a', ok: true,  impact: 'ok', text: '“Fijn dat je snel schakelde voor GR-205. Zonder WMS-update ziet de middagdienst het verkeerde dock; werk het nu direct bij, dan checken we samen groen.”', consequence: 'Nadia herstelt het WMS direct en ziet waarom registratie essentieel is voor de ploegwissel.' },
+          { id: 'b', ok: false, impact: 'wms', text: '“Goed dat de chauffeur direct geholpen is. Laat het papier vandaag maar liggen op de balie, dan lees ik het bij de ploegwissel van 15:00 wel even voor.”', consequence: 'Papieren notities buiten het WMS raken zoek en houden het systeem onbetrouwbaar voor de middagdienst.', hint: 'Zorg dat het WMS direct actueel wordt gemaakt en vertrouw niet op losse briefjes.' },
+          { id: 'c', ok: false, impact: 'workload', text: '“Dit mag echt niet gebeuren tijdens een piek; waarom sla je systeemstappen over terwijl je de procedure kent? Ik zet hier direct een melding over in je dossier.”', consequence: 'Een bestraffende toon zonder gericht herstel schaadt het vertrouwen en lost de openstaande WMS-fout niet op.', hint: 'Geef feitelijke, constructieve feedback gericht op het proceseffect en direct herstel.' },
+          { id: 'd', ok: false, impact: 'wms', text: '“Dank voor het melden, let daar bij de volgende dienst extra op zodat het WMS klopt. Ga nu eerst maar verder met de andere openstaande vrachtbrieven.”', consequence: 'De fout voor GR-205 blijft openstaan in het WMS en werkt alsnog door naar de overdracht.', hint: 'Laat de openstaande afwijking eerst direct herstellen.' }
+        ]
+      }
+    },
+    {
+      id: 'B',
+      uitloopMin: 60,
+      venster: '11:30–12:30',
+      ritCode: 'EX-418',
+      verplaatsteRit: 'GR-214 (Dock 4)',
+      staff: [
+        { id: 'sanne', name: 'Sanne', role: 'Dockregistratie & WMS', workedMin: 320, maxBeforeBreak: 330, canDo: ['t1', 't3'], shift: 'Dienst 06:10–14:10' },
+        { id: 'tariq', name: 'Tariq', role: 'Dockregistratie & Buffercoördinatie', workedMin: 210, maxBeforeBreak: 330, canDo: ['t1', 't2'], shift: 'Dienst 08:00–16:00' },
+        { id: 'bram',  name: 'Bram',  role: 'Buffercoördinatie & Expeditie', workedMin: 230, maxBeforeBreak: 330, canDo: ['t2', 't3'], shift: 'Dienst 07:40–15:40' },
+        { id: 'nadia', name: 'Nadia', role: 'Expeditie-administratie', workedMin: 200, maxBeforeBreak: 330, canDo: ['t3'], shift: 'Dienst 08:10–16:10' }
+      ],
+      tasks: [
+        { id: 't1', short: 'EX-418 WMS & Dock 3', reqRole: 'Dockregistratie', durMin: 45 },
+        { id: 't2', short: 'Bufferindeling kratten', reqRole: 'Buffercoördinatie', durMin: 40 },
+        { id: 't3', short: 'GR-214 Administratie', reqRole: 'Expeditie-administratie', durMin: 30 }
+      ],
+      dialog1: {
+        person: 'Tariq',
+        role: 'Dockregistratie',
+        boardLabel: 'Prioritering piekvenster',
+        quote: '“Ik heb nu tegelijk de registratie van EX-418 op Breed dock 3 én vragen van twee reguliere chauffeurs aan de balie. Ik weet niet wat nu voorrang krijgt.”',
+        options: [
+          { id: 'a', ok: true,  impact: 'ok', text: '“Goed dat je dit direct aangeeft. Prioriteit één is nu EX-418 op Breed dock 3 tot 12:15; Nadia vangt de balievragen op zodat jij dit rustig afrondt.”', consequence: 'Tariq krijgt rust en heldere focus; het team verdeelt de piek zonder achterstand.' },
+          { id: 'b', ok: false, impact: 'workload', text: '“Beide stromen zijn belangrijk voor onze KPI’s, dus probeer de chauffeurs tussendoor even mee te pakken terwijl je EX-418 op Breed dock 3 verwerkt.”', consequence: 'Door te schakelen tussen twee drukke taken stijgt de kans op registratiefouten en vertraging.', hint: 'Stel één duidelijke prioriteit en beleg de neventaak bij een collega.' },
+          { id: 'c', ok: false, impact: 'wms', text: '“Jij kent de balie het beste, dus kijk zelf even welke chauffeur het langst staat en kies de volgorde die op dat moment het handigst uitkomt.”', consequence: 'Zonder prioriteitskeuze van de supervisor loopt de cut-off van EX-418 gevaar.', hint: 'Geef als supervisor richting aan de volgorde bij een piek.' },
+          { id: 'd', ok: false, impact: 'workload', text: '“Geef de balie maar voorrang tot 12:00 en haal de registratie van EX-418 daarna in door je geplande middagpauze twintig minuten later te nemen.”', consequence: 'Pauze doorschuiven tijdens piek verhoogt het risico op overschrijding van arbeidstijden.', hint: 'Respecteer het rooster en herverdeel taken binnen het team.' }
+        ]
+      },
+      dialog2: {
+        person: 'Bram',
+        role: 'Buffercoördinatie',
+        boardLabel: 'WMS-vakcodes EX-418',
+        quote: '“De buffer raakte vol, dus ik heb twee vaknummers gewisseld zodat alles paste. Ik heb de nieuwe vakcodes nog niet in het WMS kunnen aanpassen.”',
+        options: [
+          { id: 'a', ok: true,  impact: 'ok', text: '“Sterk dat je direct ruimte maakte. Omdat de vakcodes nog ontbreken in het WMS zoekt de volgende ploeg straks mis; pas ze binnen 10 minuten aan en geef een seintje.”', consequence: 'Bram voelt waardering voor zijn initiatief en zet de vakcodes direct juist in het WMS.' },
+          { id: 'b', ok: false, impact: 'wms', text: '“Fijn dat alles erin past! Zolang jij straks rond 15:00 even aan de middagdienst doorgeeft waar de kratten staan, hoeven we het WMS niet aan te passen.”', consequence: 'Mondelinge uitzonderingen zorgen voor fouten zodra een andere medewerker de zending zoekt.', hint: 'Systeemgegevens moeten direct kloppen voor de hele keten.' },
+          { id: 'c', ok: false, impact: 'workload', text: '“Het is niet de bedoeling dat je op eigen houtje vaknummers aanpast. Volg voortaan eerst precies de lijst en overleg bij iedere kleine afwijking vooraf.”', consequence: 'Te strakke controle remt bruikbaar initiatief en benoemt geen concrete herstelstap voor nu.', hint: 'Waardeer meedenken én spreek direct herstel in het WMS af.' },
+          { id: 'd', ok: false, impact: 'wms', text: '“Goed dat je het zegt; ik noteer de twee vaknummers nu op mijn eigen kladblok en pas het aan het eind van de middag zelf wel even aan in het WMS.”', consequence: 'Het systeem blijft urenlang onjuist en de supervisor neemt administratief herstel over.', hint: 'Laat de medewerker de registratie direct zelf bijwerken.' }
+        ]
+      }
+    },
+    {
+      id: 'C',
+      uitloopMin: 30,
+      venster: '11:00–12:00',
+      ritCode: 'EX-425',
+      verplaatsteRit: 'GR-229 (Dock 1)',
+      staff: [
+        { id: 'sanne', name: 'Sanne', role: 'Dockregistratie & Expeditie', workedMin: 205, maxBeforeBreak: 330, canDo: ['t1', 't3'], shift: 'Dienst 07:35–15:35' },
+        { id: 'tariq', name: 'Tariq', role: 'Buffercoördinatie & WMS', workedMin: 220, maxBeforeBreak: 330, canDo: ['t2'], shift: 'Dienst 07:20–15:20' },
+        { id: 'bram',  name: 'Bram',  role: 'Buffercoördinatie & Expeditie', workedMin: 310, maxBeforeBreak: 330, canDo: ['t2', 't3'], shift: 'Dienst 05:50–13:50' },
+        { id: 'nadia', name: 'Nadia', role: 'Expeditie-administratie', workedMin: 190, maxBeforeBreak: 330, canDo: ['t3'], shift: 'Dienst 07:50–15:50' }
+      ],
+      tasks: [
+        { id: 't1', short: 'EX-425 WMS & Dock 3', reqRole: 'Dockregistratie', durMin: 45 },
+        { id: 't2', short: 'Bufferindeling kratten', reqRole: 'Buffercoördinatie', durMin: 40 },
+        { id: 't3', short: 'GR-229 Administratie', reqRole: 'Expeditie-administratie', durMin: 30 }
+      ],
+      dialog1: {
+        person: 'Sanne',
+        role: 'Dockregistratie',
+        boardLabel: 'Pauzeafstemming',
+        quote: '“Als ik de volledige afhandeling van EX-425 op Breed dock 3 op me neem, schuift mijn lunchpauze van 11:45 waarschijnlijk op.”',
+        options: [
+          { id: 'a', ok: true,  impact: 'ok', text: '“Goed dat je je pauze vooraf meldt. EX-425 is uiterlijk 11:45 klaar; direct daarna ga je 30 minuten met pauze en vangt Nadia de balie op. Akkoord?”', consequence: 'Sanne weet exact waar ze aan toe is en de Arbo-pauzetijd blijft netjes geborgd.' },
+          { id: 'b', ok: false, impact: 'workload', text: '“Dank voor het melden; laten we rond 11:45 even kijken hoe druk het op dat moment is bij de docks, dan bepalen we ter plekke wanneer je pauze kunt nemen.”', consequence: 'Zonder vaste vervanging en tijdstip dreigt de pauze in de drukte te verdwijnen.', hint: 'Maak meteen een concrete afspraak met vervanging.' },
+          { id: 'c', ok: false, impact: 'wms', text: '“Houd je pauze maar strak om 11:30 aan zoals gepland en laat de registratie van EX-425 een half uur openstaan tot je weer terug bent aan de balie.”', consequence: 'Halverwege stoppen zonder overdracht veroorzaakt onnodige stilstand op Breed dock 3.', hint: 'Stem de pauze direct af op het verwachte eindtijdstip van de taak.' },
+          { id: 'd', ok: false, impact: 'workload', text: '“Neem tijdens het invoeren gerust even een broodje achter het WMS-scherm, dan halen we zowel de cut-off van EX-425 als de reguliere planning.”', consequence: 'Een onvolledige pauze achter het scherm schaadt herstel en roosterregels.', hint: 'Plan een volwaardige pauze met korte waarneming door een collega.' }
+        ]
+      },
+      dialog2: {
+        person: 'Tariq',
+        role: 'Buffercoördinatie',
+        boardLabel: 'Overdrachtsbord EX-425',
+        quote: '“Ik heb de kratten van EX-425 over twee vakken verdeeld zonder dat op het overdrachtsbord te zetten, omdat ik dacht dat ze toch binnen een uur weg waren.”',
+        options: [
+          { id: 'a', ok: true,  impact: 'ok', text: '“Begrijpelijke inschatting, maar vertragingen werken vandaag door. Noteer beide vakcodes direct op het overdrachtsbord en in het WMS, dan vindt iedereen ze terug.”', consequence: 'Tariq werkt beide locaties direct bij; de overdracht blijft volledig transparant.' },
+          { id: 'b', ok: false, impact: 'workload', text: '“Dat is onhandig gewerkt; je weet dat we altijd alles moeten registreren. Zo kost het de volgende ploeg straks weer onnodig veel zoektijd in de hal.”', consequence: 'Verwijtende feedback zonder duidelijke herstelopdracht verbetert de situatie niet.', hint: 'Benoem het effect rustig en spreek direct concreet herstel af.' },
+          { id: 'c', ok: false, impact: 'wms', text: '“Geen punt voor deze keer, ik loop vóór de ploegwissel zelf wel even langs de buffervakken om te kijken waar de kratten precies staan.”', consequence: 'Kost de supervisor onnodige tijd en herstelt de werkwijze niet.', hint: 'Laat de medewerker de registratie direct zelf bijwerken.' },
+          { id: 'd', ok: false, impact: 'wms', text: '“Als je er zeker van bent dat ze vóór 14:00 vertrekken hoef je het bord niet meer bij te werken; vertel het alleen even aan de balie als ze blijven staan.”', consequence: 'Bij uitloop ontbreekt de formele locatieregistratie alsnog.', hint: 'Borg locatiegegevens altijd direct in het systeem en op het bord.' }
+        ]
+      }
+    }
+  ];
+
+  function renderRosterBoardSVG(state, v) {
+    const scaleX = (m) => Math.round((Math.min(375, m) / 375) * 420);
+    const limitX = 240 + scaleX(330);
+    const hrs = (m) => Math.floor(m / 60) + 'u' + String(m % 60).padStart(2, '0');
+
+    let lanes = '';
+    v.staff.forEach((p, idx) => {
+      const y = 76 + idx * 74;
+      const assignedTask = v.tasks.find(t => state.assignments[t.id] === p.id);
+      const baseW = scaleX(p.workedMin);
+      const addW = assignedTask ? scaleX(p.workedMin + assignedTask.durMin) - baseW : 0;
+      const totalMin = p.workedMin + (assignedTask ? assignedTask.durMin : 0);
+      const isAlert = state.safetyStaff === p.id || totalMin > p.maxBeforeBreak;
+      const canDrop = state.step === 0 && !!state.selectedTask;
+
+      // Anti-gokken: vóór plaatsing zijn ALLE medewerkers neutraal (#475569), geen verklappende oranje balk of pauzelabel!
+      let laneFill = '#FFFFFF';
+      let laneStroke = '#CBD5E1';
+      if (isAlert) { laneFill = '#FFF1EB'; laneStroke = '#EA580C'; }
+      else if (assignedTask) { laneFill = '#E7F6EE'; laneStroke = '#166534'; }
+      else if (canDrop) { laneStroke = '#1D4E89'; }
+
+      lanes += `
+        <g class="${state.step === 0 ? 'svg-hit' : ''}" data-svg-staff="${p.id}" ${state.step === 0 ? 'role="button" tabindex="0"' : ''} aria-label="${p.name}, ${p.role}, ${hrs(p.workedMin)} gewerkt">
+          <rect x="22" y="${y}" width="676" height="62" rx="8" fill="${laneFill}" stroke="${laneStroke}" stroke-width="${isAlert || assignedTask ? 2.2 : 1.4}" stroke-dasharray="${canDrop && !assignedTask && !isAlert ? '6 3' : 'none'}" />
+          <circle cx="48" cy="${y + 31}" r="17" fill="${isAlert ? '#EA580C' : (assignedTask ? '#166534' : '#1D4E89')}" />
+          <text x="48" y="${y + 36}" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${p.name.slice(0, 2).toUpperCase()}</text>
+          <text x="74" y="${y + 23}" fill="#36404D" font-size="12.5" font-weight="700">${p.name}</text>
+          <text x="74" y="${y + 39}" fill="#5C6775" font-size="10">${p.role}</text>
+          <text x="74" y="${y + 53}" fill="#64748B" font-size="9.5">${p.shift}</text>
+
+          <rect x="240" y="${y + 16}" width="420" height="22" rx="5" fill="#E2E8F0" />
+          <rect class="svg-bar" x="240" y="${y + 16}" width="${baseW}" height="22" rx="5" fill="#475569" />
+          ${assignedTask ? `
+            <rect class="svg-bar" x="${240 + baseW}" y="${y + 16}" width="${addW}" height="22" rx="4" fill="${isAlert ? '#EA580C' : '#166534'}" />
+            <text x="248" y="${y + 52}" fill="#166534" font-size="10.5" font-weight="700">✔ Magneet geplaatst: ${assignedTask.short} (+${assignedTask.durMin} min)</text>
+          ` : `
+            <text x="248" y="${y + 52}" fill="${isAlert ? '#9A3412' : '#64748B'}" font-size="10.5" font-weight="${isAlert ? 700 : 500}">
+              ${isAlert ? '⚠ Pauzegrens 5u30 overschreden — herverdeel deze taak' : (canDrop ? '▶ Klik strook om taak toe te wijzen (reken zelf na t.o.v. 5u30)' : 'Nog geen piektaak toegewezen')}
+            </text>
+          `}
+          <text x="686" y="${y + 31}" text-anchor="end" fill="${isAlert ? '#9A3412' : '#36404D'}" font-size="11" font-weight="700">${hrs(totalMin)}</text>
+          <text x="686" y="${y + 51}" text-anchor="end" fill="#5C6775" font-size="9.5">gewerkt</text>
+        </g>`;
+    });
+
+    return `
+      <svg viewBox="0 0 720 404" role="img" aria-label="Supervisorkantoor dienstroosterbord met 5u30 Arbo-pauzelijn">
+        <rect x="0" y="0" width="720" height="404" rx="8" fill="#E5EBF2" />
+        <rect x="12" y="10" width="696" height="384" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2" />
+        <rect x="12" y="10" width="696" height="36" rx="7" fill="#1E293B" />
+        <text x="26" y="33" fill="#FFFFFF" font-size="12.5" font-weight="700">DIENSTROOSTERBORD · Piekvenster ${v.venster} (+${v.uitloopMin} min door ${v.ritCode})</text>
+        <text x="694" y="33" text-anchor="end" fill="#FDE68A" font-size="11" font-weight="700">Arbo-grens: max 5u30 zonder pauze</text>
+
+        <text x="240" y="64" fill="#5C6775" font-size="10" font-weight="700">0u00</text>
+        <text x="${240 + scaleX(120)}" y="64" text-anchor="middle" fill="#5C6775" font-size="10">2u00</text>
+        <text x="${240 + scaleX(240)}" y="64" text-anchor="middle" fill="#5C6775" font-size="10">4u00</text>
+        <text x="${limitX}" y="64" text-anchor="middle" fill="#EA580C" font-size="10.5" font-weight="700">5u30 MAX</text>
+
+        ${lanes}
+
+        <line x1="${limitX}" y1="70" x2="${limitX}" y2="370" stroke="#EA580C" stroke-width="2.4" stroke-dasharray="6 4" class="${state.safetyStaff ? 'safety-pulse' : ''}" />
+        <text x="24" y="384" fill="#475569" font-size="10.5" font-weight="600">Alleen taken, rooster &amp; feedback · Reken zelf gewerkte tijd + taakduur na t.o.v. 5u30</text>
+      </svg>`;
+  }
+
+  function renderOfficeDialogSVG(state, v) {
+    const isFirst = state.step === 1;
+    const dlg = isFirst ? v.dialog1 : v.dialog2;
+    const resolved = isFirst ? state.stepDone[1] : state.stepDone[2];
+    const impact = state.lastImpact; // null | 'workload' | 'wms' | 'ok'
+    const moodColor = resolved ? '#166534' : (impact ? '#EA580C' : '#1D4E89');
+    const moodText = resolved ? 'Afspraak helder & gemotiveerd ✔' : (impact === 'workload' ? 'Werkdruk / weerstand loopt op!' : (impact === 'wms' ? 'WMS- of cut-offrisico blijft open!' : 'Wacht op reactie supervisor'));
+    const workLoadW = resolved ? 110 : (impact === 'workload' ? 245 : 165);
+    const wmsColor = resolved ? '#166534' : (impact === 'wms' ? '#EA580C' : '#92400E');
+
+    return `
+      <svg viewBox="0 0 720 330" role="img" aria-label="Supervisorkantoor feedbackgesprek met ${dlg.person}">
+        <rect x="0" y="0" width="720" height="330" rx="8" fill="#E8EEF5" />
+        <rect x="16" y="14" width="688" height="220" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+
+        <!-- Linker live meter: Teamwerkdruk & prioriteit -->
+        <g transform="translate(28, 26)">
+          <rect x="0" y="0" width="296" height="114" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+          <text x="12" y="22" fill="#36404D" font-size="11.5" font-weight="700">Live effect: Teamwerkdruk (${dlg.person})</text>
+          <rect x="12" y="38" width="272" height="18" rx="5" fill="#E2E8F0" />
+          <rect class="svg-bar" x="12" y="38" width="${workLoadW}" height="18" rx="5" fill="${resolved ? '#166534' : (impact === 'workload' ? '#EA580C' : '#1D4E89')}" />
+          <text x="12" y="76" fill="${impact === 'workload' ? '#9A3412' : '#5C6775'}" font-size="10.5" font-weight="700">
+            ${resolved ? '✔ Werkdruk in balans & prioriteit helder' : (impact === 'workload' ? '⚠ Te hoge druk of gebrek aan sturing' : 'Neutraal — wacht op jouw aansturing')}
+          </text>
+          <text x="12" y="96" fill="#5C6775" font-size="10">Hub: Breed dock 3 (${v.ritCode}) + ${v.verplaatsteRit}</text>
+        </g>
+
+        <!-- Rechter live monitor: WMS & overdrachtstatus -->
+        <g transform="translate(340, 26)">
+          <rect x="0" y="0" width="348" height="114" rx="7" fill="#1E293B" />
+          <rect x="8" y="8" width="332" height="98" rx="4" fill="#0F172A" />
+          <text x="20" y="30" fill="#93C5FD" font-size="11" font-weight="700">WMS &amp; KETENSTATUS · ${dlg.boardLabel.toUpperCase()}</text>
+          <text x="20" y="52" fill="#E2E8F0" font-size="11">Gesprekspartner: ${dlg.person} (${dlg.role})</text>
+          <rect x="20" y="64" width="308" height="26" rx="4" fill="${wmsColor}" />
+          <text x="30" y="81" fill="#FFFFFF" font-size="10.5" font-weight="700">
+            ${resolved ? '✔ Systeem & planning actueel voor 15:00' : (impact === 'wms' ? '⚠ Afwijking blijft open voor volgende ploeg!' : '● Open aandachtspunt — afspraak nodig')}
+          </text>
+        </g>
+
+        <!-- Gesprekskaart onderin -->
+        <rect x="16" y="220" width="688" height="96" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+        <g transform="translate(38, 152)">
+          <circle cx="38" cy="36" r="24" fill="${moodColor}" />
+          <text x="38" y="42" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">${dlg.person.slice(0, 2).toUpperCase()}</text>
+          <path d="M10 88 C10 66, 66 66, 66 88 Z" fill="#334155" />
+          <rect x="86" y="14" width="560" height="72" rx="8" fill="#FFFFFF" stroke="${moodColor}" stroke-width="1.8" />
+          <text x="102" y="34" fill="#36404D" font-size="12" font-weight="700">${dlg.person} (${dlg.role}) · <tspan fill="${moodColor}">${moodText}</tspan></text>
+          <foreignObject x="102" y="40" width="532" height="42">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Figtree,Helvetica,Arial,sans-serif;font-size:12px;color:#36404D;line-height:1.35;font-style:italic;">
+              ${global.CargoCore.escapeHtml(dlg.quote)}
+            </div>
+          </foreignObject>
+        </g>
+        <text x="36" y="294" fill="#5C6775" font-size="11" font-weight="600">Alle vier de opties klinken professioneel — weeg erkenning, prioriteit, werkdruk en herstelafspraak af.</text>
+      </svg>`;
+  }
+
+  function mount(container, opts) {
+    opts = opts || {};
+    let variantIdx = opts.variantIdx || 0;
+    let zoomed = false;
+    let state = null;
+
+    function initState() {
+      const v = VARIANTS[variantIdx % VARIANTS.length];
+      state = {
+        v: v,
+        step: 0,
+        stepDone: [false, false, false],
+        errors: 0,
+        selectedTask: v.tasks[0].id,
+        assignments: {},
+        safetyStaff: null,
+        selectedOpt1: null,
+        selectedOpt2: null,
+        lastImpact: null,
+        banner: {
+          kind: 'info',
+          title: 'Stap 1 — Reken de pauzeruimte na en plaats de 3 taakmagneten op het dienstroosterbord',
+          message: 'Meerdere medewerkers delen bevoegdheden. Combineer bevoegdheid én de maximale onafgebroken diensttijd van 5u30.'
+        },
+        completed: false
+      };
+    }
+
+    initState();
+
+    function setBanner(b) {
+      state.banner = b;
+      global.CargoCore.renderLiveBanner(container.querySelector('[data-live-banner]'), b);
+    }
+
+    function assignTaskToStaff(taskId, staffId) {
+      const v = state.v;
+      const task = v.tasks.find(t => t.id === taskId);
+      const staff = v.staff.find(s => s.id === staffId);
+      if (!task || !staff) return;
+
+      if (staff.workedMin + task.durMin > staff.maxBeforeBreak) {
+        state.errors += 1;
+        state.safetyStaff = staff.id;
+        global.CargoCore.beep('safety');
+        renderTray();
+        updateStageAndStats();
+        setBanner({
+          kind: 'safety',
+          title: 'VEILIGHEIDSBLOKKADE (Arbo/arbeidstijden) — Pauzegrens 5u30 overschreden',
+          message: staff.name + ' heeft al ' + Math.floor(staff.workedMin / 60) + 'u' + String(staff.workedMin % 60).padStart(2, '0') + ' gewerkt; met +' + task.durMin + ' min overschrijdt dit de verplichte pauzegrens van 5u30. Toewijzing geblokkeerd.',
+          hint: 'Reken per bevoegde medewerker uit: gewerkte tijd + taakduur mag niet boven 5u30 (330 min) komen.'
+        });
+        return;
+      }
+
+      if (!staff.canDo.includes(task.id)) {
+        state.errors += 1;
+        state.safetyStaff = null;
+        global.CargoCore.beep('err');
+        renderTray();
+        updateStageAndStats();
+        setBanner({
+          kind: 'warn',
+          title: 'Functiebevoegdheid past niet',
+          message: staff.name + ' (' + staff.role + ') mist de bevoegdheid "' + task.reqRole + '".',
+          hint: 'Vergelijk de rol van de taakmagneet met de functie op het dienstroosterbord.'
+        });
+        return;
+      }
+
+      const alreadyHas = v.tasks.find(t => t.id !== task.id && state.assignments[t.id] === staff.id);
+      if (alreadyHas) {
+        state.errors += 1;
+        global.CargoCore.beep('err');
+        renderTray();
+        updateStageAndStats();
+        setBanner({
+          kind: 'warn',
+          title: 'Dubbele taak in hetzelfde piekvenster',
+          message: staff.name + ' is tijdens ' + v.venster + ' al ingezet op "' + alreadyHas.short + '". Verdeel de 3 taken over 3 verschillende collega’s.',
+          hint: 'Kijk welke andere collega ook bevoegd is voor een van de taken (overlappende bevoegdheid).'
+        });
+        return;
+      }
+
+      state.assignments[task.id] = staff.id;
+      state.safetyStaff = null;
+      const nextOpen = v.tasks.find(t => !state.assignments[t.id]);
+      state.selectedTask = nextOpen ? nextOpen.id : null;
+      global.CargoCore.beep('ok');
+      renderTray();
+      updateStageAndStats();
+      setBanner({
+        kind: 'ok',
+        title: 'Taakmagneet geplaatst bij ' + staff.name,
+        message: staff.name + ' is bevoegd én blijft binnen 5u30. Controleer of alle 3 taken een passende collega hebben.'
+      });
+    }
+
+    function bindSvgEvents() {
+      const stage = container.querySelector('[data-svg-stage]');
+      if (!stage) return;
+      global.CargoCore.bindSvgClicks(stage, '[data-svg-staff]', (el) => {
+        if (state.step !== 0) return;
+        const sid = el.getAttribute('data-svg-staff');
+        if (!state.selectedTask) {
+          setBanner({ kind: 'warn', title: 'Selecteer eerst een taakmagneet', message: 'Klik onder het roosterbord op een taakmagneet.' });
+          return;
+        }
+        assignTaskToStaff(state.selectedTask, sid);
+      });
+      stage.querySelectorAll('[data-svg-staff]').forEach(el => {
+        el.addEventListener('dragover', (ev) => ev.preventDefault());
+        el.addEventListener('drop', (ev) => {
+          ev.preventDefault();
+          const tid = ev.dataTransfer.getData('text/plain') || state.selectedTask;
+          if (tid) assignTaskToStaff(tid, el.getAttribute('data-svg-staff'));
+        });
+      });
+    }
+
+    function updateStageAndStats() {
+      const stage = container.querySelector('[data-svg-stage]');
+      if (stage) {
+        stage.innerHTML = state.step === 0 ? renderRosterBoardSVG(state, state.v) : renderOfficeDialogSVG(state, state.v);
+        bindSvgEvents();
+      }
+      const errEl = container.querySelector('[data-err-count]');
+      if (errEl) errEl.textContent = String(state.errors);
+    }
+
+    function isValidCompleteRoster() {
+      const v = state.v;
+      const used = new Set();
+      for (const t of v.tasks) {
+        const sid = state.assignments[t.id];
+        if (!sid || used.has(sid)) return false;
+        const st = v.staff.find(s => s.id === sid);
+        if (!st || !st.canDo.includes(t.id) || st.workedMin + t.durMin > st.maxBeforeBreak) return false;
+        used.add(sid);
+      }
+      return true;
+    }
+
+    function renderTray() {
+      const tray = container.querySelector('[data-tool-tray]');
+      if (!tray) return;
+      const v = state.v;
+
+      if (state.step === 0) {
+        tray.innerHTML = `
+          <p class="tray-label">📋 Taakmagneten — klik of sleep naar een medewerkerstrook op het dienstroosterbord:</p>
+          <div class="tray-row" role="group" aria-label="Openstaande taken">
+            ${v.tasks.map(t => {
+              const who = v.staff.find(s => s.id === state.assignments[t.id]);
+              return `
+                <button type="button" class="drag-token ${state.selectedTask === t.id ? 'selected' : ''} ${who ? 'placed' : ''}" draggable="true" data-task-btn="${t.id}">
+                  ${who ? '✔ ' : '🧲 '}${t.short} (${t.durMin}m · ${t.reqRole})${who ? ' → ' + who.name : ''}
+                </button>`;
+            }).join('')}
+          </div>
+          <div class="tray-row">
+            <span style="font-size:0.82rem;color:#5C6775;">Toetsenbord-snelkeuze:</span>
+            ${v.staff.map(p => `<button type="button" class="btn btn-small" data-staff-card="${p.id}">${p.name}</button>`).join('')}
+            <button type="button" class="btn btn-small" data-clear-roster>Wis</button>
+            <button type="button" class="btn btn-primary" data-confirm-roster style="margin-left:auto;">Rooster vastleggen</button>
+          </div>
+        `;
+
+        tray.querySelectorAll('[data-task-btn]').forEach(btn => {
+          const tid = btn.getAttribute('data-task-btn');
+          btn.addEventListener('click', () => { state.selectedTask = tid; renderTray(); updateStageAndStats(); });
+          btn.addEventListener('dragstart', (ev) => { state.selectedTask = tid; ev.dataTransfer.setData('text/plain', tid); });
+        });
+        tray.querySelectorAll('[data-staff-card]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!state.selectedTask) { setBanner({ kind: 'warn', title: 'Selecteer eerst een taak', message: 'Klik eerst op een taakmagneet.' }); return; }
+            assignTaskToStaff(state.selectedTask, btn.getAttribute('data-staff-card'));
+          });
+        });
+        tray.querySelector('[data-clear-roster]').addEventListener('click', () => {
+          state.assignments = {};
+          state.safetyStaff = null;
+          state.selectedTask = v.tasks[0].id;
+          renderTray();
+          updateStageAndStats();
+          setBanner({ kind: 'info', title: 'Toewijzingen gewist', message: 'Koppel alle 3 taakmagneten opnieuw binnen bevoegdheid en 5u30.' });
+        });
+        tray.querySelector('[data-confirm-roster]').addEventListener('click', () => {
+          if (!isValidCompleteRoster()) {
+            state.errors += 1;
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Rooster nog niet compleet',
+              message: 'Koppel alle 3 taakmagneten aan 3 verschillende bevoegde medewerkers die onder de 5u30-grens blijven.',
+              hint: 'Let op overlappende bevoegdheden: als een collega nog maar 15–20 min ruimte heeft, schuif die taak dan door naar een collega met dezelfde bevoegdheid.'
+            });
+            return;
+          }
+          state.stepDone[0] = true;
+          state.step = 1;
+          state.lastImpact = null;
+          global.CargoCore.beep('ok');
+          state.banner = {
+            kind: 'ok',
+            title: 'Rooster akkoord — ga door naar feedbackgesprek 1',
+            message: 'Alle 3 taken zijn geldig verdeeld binnen 5u30. Kies nu de sterkste leidinggevende reactie.'
+          };
+          render();
+        });
+      } else {
+        const isFirst = state.step === 1;
+        const dlg = isFirst ? v.dialog1 : v.dialog2;
+        const shuffled = global.CargoCore.shuffle(dlg.options, variantIdx * 7 + (isFirst ? 19 : 31));
+        const curSel = isFirst ? state.selectedOpt1 : state.selectedOpt2;
+
+        tray.innerHTML = `
+          <p class="tray-label">💬 Kies jouw reactie als logistiek supervisor richting ${dlg.person}:</p>
+          <div class="choice-grid" role="group" aria-label="Reactiekeuze">
+            ${shuffled.map(o => `
+              <button type="button" class="btn choice-btn ${curSel === o.id ? 'selected' : ''}" data-dlg-opt="${o.id}" aria-pressed="${curSel === o.id}">${o.text}</button>
+            `).join('')}
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-check-dlg>Reactie geven</button>
+          </div>
+        `;
+
+        tray.querySelectorAll('[data-dlg-opt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const oid = btn.getAttribute('data-dlg-opt');
+            if (isFirst) state.selectedOpt1 = oid;
+            else state.selectedOpt2 = oid;
+            tray.querySelectorAll('[data-dlg-opt]').forEach(b => {
+              const sel = b.getAttribute('data-dlg-opt') === oid;
+              b.classList.toggle('selected', sel);
+              b.setAttribute('aria-pressed', String(sel));
+            });
+          });
+        });
+
+        tray.querySelector('[data-check-dlg]').addEventListener('click', () => {
+          const pickedId = isFirst ? state.selectedOpt1 : state.selectedOpt2;
+          if (!pickedId) { setBanner({ kind: 'warn', title: 'Kies eerst een reactie', message: 'Selecteer een van de vier reacties.' }); return; }
+          const picked = dlg.options.find(o => o.id === pickedId);
+          if (!picked.ok) {
+            state.errors += 1;
+            state.lastImpact = picked.impact || 'workload';
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Reactie werkt averechts — bekijk het effect op de meters en probeer opnieuw',
+              message: 'Gevolg: ' + picked.consequence,
+              hint: picked.hint
+            });
+            return;
+          }
+          state.lastImpact = 'ok';
+          global.CargoCore.beep('ok');
+          if (isFirst) {
+            state.stepDone[1] = true;
+            state.step = 2;
+            state.lastImpact = null;
+            state.banner = { kind: 'ok', title: 'Heldere, motiverende aansturing — door naar gesprek 2', message: picked.consequence };
+            render();
+          } else {
+            state.stepDone[2] = true;
+            state.completed = true;
+            global.CargoCore.saveProgress('oef2', { done: true, errors: state.errors, variant: v.id });
+            state.banner = {
+              kind: 'ok',
+              title: 'Oefening 2 behaald — Team, rooster & feedback op orde (B1-K4-W3)',
+              message: picked.consequence + ' Klik op "Opnieuw" voor een andere variant.'
+            };
+            render();
+            if (opts.onComplete) opts.onComplete({ gameId: 'oef2', errors: state.errors });
+          }
+        });
+      }
+    }
+
+    function render() {
+      const v = state.v;
+      const steps = ['Rooster & taakmagneten verdelen', 'Gesprek 1: roosterwijziging', 'Gesprek 2: WMS-afwijking'];
+
+      container.innerHTML = `
+        <div class="bench-layout ${zoomed ? 'zoomed' : ''}">
+          <div class="bench-main">
+            <div class="live-banner kind-info" data-live-banner role="status" aria-live="polite"></div>
+            <div class="stage-card">
+              <div class="stage-toolbar">
+                <span class="stage-title">📋 Supervisorkantoor · ${state.step === 0 ? 'Dienstroosterbord' : 'Feedbackgesprek'} (Variant ${v.id})</span>
+                <button type="button" class="btn btn-small" data-zoom-btn aria-pressed="${zoomed}">${zoomed ? '⤡ Standaardweergave' : '⤢ Vergroten'}</button>
+              </div>
+              <div class="svg-stage" data-svg-stage>${state.step === 0 ? renderRosterBoardSVG(state, v) : renderOfficeDialogSVG(state, v)}</div>
+              <div class="tool-tray" data-tool-tray></div>
+            </div>
+          </div>
+
+          <aside class="bench-sidebar" aria-label="Opdracht en voortgang">
+            <div class="side-card">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-wide">B1-K4-W3 · KD p. 16</span>
+                <span class="badge">5–10 min</span>
+              </div>
+              <h1>Teamtaken, rooster &amp; feedback</h1>
+              <p class="side-lead">Door het verschoven slot van <strong>${v.ritCode}</strong> (+${v.uitloopMin} min) piekt het werk tussen <strong>${v.venster}</strong>. Verdeel 3 taken binnen de 5u30-grens en voer 2 feedbackgesprekken.</p>
+              <div class="safety-strip" role="note">
+                <span aria-hidden="true">⚠</span>
+                <div><strong>Arbo- &amp; roosterregel:</strong> Nooit voorbij <strong>5u30 zonder pauze</strong> inplannen en uitsluitend bevoegde medewerkers koppelen.</div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="stat-row">
+                <span class="stat-pill">Stap: <strong>${Math.min(state.step + 1, 3)} / 3</strong></span>
+                <span class="stat-pill">Fouten: <strong data-err-count>${state.errors}</strong></span>
+                <span class="stat-pill">Variant: <strong>${v.id}</strong></span>
+              </div>
+              <ol class="step-checklist">
+                ${steps.map((s, i) => `
+                  <li class="step-item ${state.stepDone[i] ? 'done' : (state.step === i ? 'active' : '')}">
+                    <span class="step-dot">${state.stepDone[i] ? '✔' : (i + 1)}</span>
+                    <span>${s}</span>
+                  </li>
+                `).join('')}
+              </ol>
+              <div class="action-bar" style="margin-top:10px;">
+                <button type="button" class="btn btn-small" data-restart-btn>↻ Opnieuw (nieuwe variant)</button>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <details class="help-accordion">
+                <summary><span>ℹ Hulp &amp; vaktaal</span><span aria-hidden="true">▾</span></summary>
+                <div class="help-accordion-body">
+                  <h3>Stappenplan</h3>
+                  <ol>
+                    <li>Tel per bevoegde medewerker de reeds gewerkte tijd plus de taakduur op en toets aan max. 5u30 (330 min).</li>
+                    <li>Klik een taakmagneet en daarna direct op een medewerkerstrook op het bord.</li>
+                    <li>Kies bij feedback de reactie die erkenning, heldere prioriteit/werkdruk én direct systeemherstel combineert.</li>
+                  </ol>
+                  <h3>Vaktaal</h3>
+                  <ul>
+                    <li><strong>Pauzegrens (5u30):</strong> Arbo-kader tegen overbelasting.</li>
+                    <li><strong>Taakbevoegdheid:</strong> rol waarvoor iemand geautoriseerd is.</li>
+                    <li><strong>Constructieve feedback:</strong> gedrag benoemen, effect uitleggen, afspraak maken.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      container.querySelector('[data-zoom-btn]').addEventListener('click', () => { zoomed = !zoomed; render(); });
+      container.querySelector('[data-restart-btn]').addEventListener('click', () => {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        initState();
+        render();
+      });
+
+      setBanner(state.banner);
+      renderTray();
+      bindSvgEvents();
+    }
+
+    render();
+  }
+
+  global.CargoGames = global.CargoGames || {};
+  global.CargoGames.oef2 = {
+    id: 'oef2',
+    title: 'Oefening 2 — Teamtaken, rooster & feedback',
+    code: 'B1-K4-W3 (KD p. 16)',
+    mount: mount
+  };
+})(window);
+
+(function () {
+  'use strict';
+  window.CargoCore.initEmbedMode();
+  var soundBtn = document.getElementById('sound-toggle');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () { window.CargoCore.toggleSound(soundBtn); });
+  }
+  var root = document.getElementById('game-root');
+  window.CargoGames["oef2"].mount(root, {});
+})();
+  </script>
+</body>
+</html>

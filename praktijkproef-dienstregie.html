@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='Arial' font-size='15' font-weight='700'%3ECA%3C/text%3E%3C/svg%3E" />
+  <title>Praktijkproef: Zelfstandige dienstregie — CargoHub Noordveld | MBO College Airport</title>
+  
+  
+  
+  <style>
+:root {
+  --roc-text: #36404D;
+  --roc-muted: #5C6775;
+  --roc-bg: #F4F5F7;
+  --roc-surface: #FFFFFF;
+  --roc-border: #D9E0E8;
+  --roc-primary: #E4002B;
+  --roc-primary-hover: #C10D1A;
+  --roc-logo-red: #ED1A3B;
+
+  /* Vaktechnische kleurcodes (strikt gescheiden van merkkleuren) */
+  --tech-wide: #1D4E89;
+  --tech-wide-bg: #E8F1FA;
+  --tech-wide-border: #9DC0E6;
+  --tech-std: #475569;
+  --tech-std-bg: #EEF2F6;
+  --tech-ok: #166534;
+  --tech-ok-bg: #E7F6EE;
+  --tech-ok-border: #86EFAC;
+  --tech-warn: #92400E;
+  --tech-warn-bg: #FEF3C7;
+  --tech-warn-border: #FCD34D;
+  --tech-safety: #9A3412;
+  --tech-safety-bg: #FFF1EB;
+  --tech-safety-border: #EA580C;
+  --tech-focus: #1D4E89;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(54, 64, 77, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--roc-bg);
+  color: var(--roc-text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid var(--tech-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Compacte, niet-sticky header op wit met voldoende vrije ruimte rond het collegelogo */
+.site-header {
+  background: var(--roc-surface);
+  border-bottom: 1px solid var(--roc-border);
+  padding: 10px 18px;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.college-logo-wrap {
+  background: #FFFFFF;
+  padding: 4px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.brand-meta {
+  border-left: 1px solid var(--roc-border);
+  padding-left: 14px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 0;
+  color: var(--roc-text);
+}
+
+.brand-sub {
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  margin: 2px 0 0;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 18px 26px;
+}
+
+/* Embed-mode (?embed=true of iframe) */
+body.is-embed .site-footer,
+body.is-embed .embed-hide {
+  display: none !important;
+}
+
+body.is-embed .site-header {
+  padding: 7px 12px;
+}
+
+body.is-embed .college-logo {
+  height: 36px;
+}
+
+body.is-embed .app-main {
+  padding: 10px 12px 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-surface);
+  color: var(--roc-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: #ECEFF3;
+  border-color: #B9C4D0;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--roc-primary);
+  border-color: var(--roc-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--roc-primary-hover);
+  border-color: var(--roc-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide-border);
+  color: var(--tech-wide);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #D8E8F8;
+  border-color: var(--tech-wide);
+}
+
+.btn-active-tool {
+  background: var(--tech-wide);
+  border-color: var(--tech-wide);
+  color: #FFFFFF;
+}
+
+.btn-active-tool:hover:not(:disabled) {
+  background: #163E6F;
+  border-color: #163E6F;
+}
+
+.btn-practice {
+  background: var(--tech-warn-bg);
+  border-color: #D97706;
+  color: var(--tech-warn);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.85rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  background: var(--tech-std-bg);
+  color: var(--tech-std);
+  border: 1px solid var(--roc-border);
+}
+
+.badge-wide {
+  background: var(--tech-wide-bg);
+  color: var(--tech-wide);
+  border-color: #B6D2F0;
+}
+
+.badge-ok {
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+  border-color: var(--tech-ok-border);
+}
+
+.badge-warn {
+  background: var(--tech-warn-bg);
+  color: var(--tech-warn);
+  border-color: var(--tech-warn-border);
+}
+
+.badge-safety {
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+  border-color: #FDBA74;
+}
+
+/* Cards */
+.card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 15px;
+}
+
+.card-tight {
+  padding: 12px 14px;
+}
+
+/* Menu panorama hero */
+.menu-panorama {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.menu-panorama-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .menu-panorama-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu-hero-copy {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-hero-copy h1 {
+  margin: 6px 0;
+  font-size: 1.38rem;
+  line-height: 1.25;
+}
+
+.menu-hero-copy p {
+  margin: 0;
+  color: var(--roc-muted);
+  font-size: 0.94rem;
+}
+
+.menu-quick-strip {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.quick-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--roc-text);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.quick-tile:hover {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide);
+  color: var(--tech-wide);
+}
+
+.quick-tile .qt-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--tech-wide);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+}
+
+.quick-tile.done .qt-num {
+  background: var(--tech-ok);
+}
+
+.menu-hero-visual {
+  background: #EDF2F7;
+  border-left: 1px solid var(--roc-border);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .menu-hero-visual {
+    border-left: 0;
+    border-top: 1px solid var(--roc-border);
+  }
+}
+
+.menu-hero-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.game-card.exam-card {
+  border: 2px solid var(--tech-wide);
+}
+
+.game-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-card h2 {
+  margin: 6px 0 5px;
+  font-size: 1.08rem;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--roc-muted);
+}
+
+.game-card-meta {
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Rustige 2-koloms werkplek (~68% interactief werkbeeld + ~32% zijbalk)
+   ============================================================ */
+.bench-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.92fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.bench-layout.zoomed {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 980px) {
+  .bench-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bench-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bench-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Compacte bovenste instructie- & feedbackbalk direct boven de SVG-werkplek */
+.live-banner {
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.live-banner.kind-info {
+  border-color: var(--tech-wide-border);
+  background: #F6FAFF;
+}
+
+.live-banner.kind-ok {
+  border-color: var(--tech-ok-border);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.live-banner.kind-warn {
+  border-color: var(--tech-warn-border);
+  background: var(--tech-warn-bg);
+  color: var(--tech-warn);
+}
+
+.live-banner.kind-safety {
+  border: 2px solid var(--tech-safety-border);
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+}
+
+.live-banner-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.live-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.live-banner-msg {
+  font-size: 0.9rem;
+  color: var(--roc-text);
+}
+
+.live-banner.kind-safety .live-banner-msg {
+  color: var(--tech-safety);
+}
+
+.hint-box {
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed currentColor;
+  color: var(--roc-text);
+  font-size: 0.87rem;
+}
+
+/* Proefstand banner (telt niet mee voor score) */
+.practice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--tech-warn-bg);
+  border: 1.5px solid #D97706;
+  color: var(--tech-warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Interactive SVG Stage */
+.stage-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--roc-border);
+  font-size: 0.83rem;
+}
+
+.stage-title {
+  font-weight: 700;
+  color: var(--roc-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.svg-stage {
+  background: #EFF3F8;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Interactive SVG elements & smooth animations */
+.svg-hit {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.svg-hit:hover {
+  filter: brightness(0.96);
+}
+
+.svg-hit:focus-visible {
+  outline: none;
+}
+
+.svg-hit:focus-visible rect,
+.svg-hit:focus-visible circle {
+  stroke: #1D4E89;
+  stroke-width: 3;
+}
+
+.svg-move {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.svg-bar {
+  transition: width 0.35s ease, fill 0.25s ease;
+}
+
+@keyframes safetyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.safety-pulse {
+  animation: safetyPulse 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-move, .svg-bar { transition: none; }
+  .safety-pulse { animation: none; }
+}
+
+/* Tool & Control Tray direct onder de SVG */
+.tool-tray {
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--roc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tray-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tray-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--roc-text);
+  margin: 0;
+}
+
+/* Sidebar components */
+.side-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.side-card h1 {
+  margin: 5px 0 6px;
+  font-size: 1.08rem;
+  line-height: 1.28;
+}
+
+.side-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--roc-muted);
+}
+
+.safety-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--tech-safety-bg);
+  border: 1px solid #FDBA74;
+  color: var(--tech-safety);
+  font-size: 0.83rem;
+}
+
+.step-checklist {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--roc-muted);
+}
+
+.step-item.active {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide);
+  color: var(--tech-wide);
+}
+
+.step-item.done {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok);
+}
+
+.step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.step-item.active .step-dot {
+  background: var(--tech-wide);
+  color: #FFFFFF;
+  border-color: var(--tech-wide);
+}
+
+.step-item.done .step-dot {
+  background: var(--tech-ok);
+  color: #FFFFFF;
+  border-color: var(--tech-ok);
+}
+
+.stat-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Accordion hulp & vaktaal */
+.help-accordion summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--tech-wide);
+  padding: 4px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.help-accordion summary::-webkit-details-marker { display: none; }
+
+.help-accordion-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--roc-border);
+  font-size: 0.84rem;
+  color: var(--roc-text);
+}
+
+.help-accordion-body h3 {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--tech-wide);
+}
+
+.help-accordion-body ol,
+.help-accordion-body ul {
+  margin: 0 0 8px;
+  padding-left: 17px;
+}
+
+.help-accordion-body li { margin-bottom: 3px; }
+
+/* Interactive inputs, tiles, tokens */
+.measure-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.measure-controls input[type="range"] {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--tech-wide);
+  height: 30px;
+}
+
+.measure-readout {
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-width: 78px;
+  text-align: center;
+  padding: 5px 9px;
+  background: var(--tech-wide-bg);
+  border: 1.5px solid var(--tech-wide);
+  border-radius: 7px;
+  color: var(--tech-wide);
+}
+
+.drag-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--tech-wide);
+  background: var(--tech-wide-bg);
+  color: var(--tech-wide);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.drag-token.selected {
+  background: var(--tech-wide);
+  color: #FFFFFF;
+}
+
+.drag-token.placed {
+  border-color: var(--tech-ok);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1.36;
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+}
+
+.choice-btn.selected,
+.choice-btn[aria-pressed="true"] {
+  border-color: var(--tech-wide);
+  background: var(--tech-wide-bg);
+  color: var(--roc-text);
+  font-weight: 600;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--roc-text);
+}
+
+.field input, .field select {
+  min-height: 40px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #B9C4D0;
+  background: #FFFFFF;
+  font-size: 0.9rem;
+}
+
+/* Source tabs */
+.source-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.source-panel {
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.87rem;
+}
+
+.source-panel ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+
+/* Handover note cards */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.note-card {
+  border: 1.5px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.86rem;
+}
+
+.note-card.pinned {
+  border-color: var(--tech-wide);
+  background: #F4F9FF;
+}
+
+.note-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--tech-wide);
+  flex-shrink: 0;
+}
+
+/* Slot timeline grid (compact tactile table under SVG in Oef 1) */
+.slot-matrix {
+  display: grid;
+  grid-template-columns: 112px repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 560px) {
+  .slot-matrix {
+    grid-template-columns: 86px repeat(3, minmax(0, 1fr));
+    font-size: 0.76rem;
+  }
+}
+
+.slot-head {
+  font-weight: 700;
+  text-align: center;
+  padding: 5px 4px;
+  background: var(--roc-bg);
+  border-radius: 6px;
+}
+
+.dock-row-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--tech-std-bg);
+  border: 1px solid var(--roc-border);
+  font-weight: 700;
+}
+
+.dock-row-label.wide {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide-border);
+  color: var(--tech-wide);
+}
+
+.dock-cell {
+  min-height: 42px;
+  border-radius: 7px;
+  border: 1.5px dashed #B9C4D0;
+  background: #FFFFFF;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dock-cell:hover:not(:disabled) {
+  border-color: var(--tech-wide);
+  background: #F4F9FF;
+}
+
+.dock-cell.fixed {
+  border-style: solid;
+  border-color: #CBD5E1;
+  background: #E2E8F0;
+  color: #475569;
+}
+
+.dock-cell.assigned {
+  border-style: solid;
+  border-color: var(--tech-ok);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.dock-cell.conflict {
+  border-style: solid;
+  border-color: var(--tech-safety-border);
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+}
+
+/* Sim log */
+.sim-log {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sim-event {
+  border-radius: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--roc-border);
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+}
+
+.sim-event.pass {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok);
+}
+
+.sim-event.fail {
+  background: var(--tech-safety-bg);
+  border-color: var(--tech-safety-border);
+  color: var(--tech-safety);
+}
+
+/* Certificate (2x2 balanced grid) */
+.certificate-wrap {
+  background: #FFFFFF;
+  border: 2px solid var(--roc-text);
+  border-radius: 12px;
+  padding: 26px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid var(--roc-border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.cert-logo-box {
+  background: #FFFFFF;
+  padding: 4px;
+}
+
+.cert-logo-box img {
+  height: 52px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  display: block;
+}
+
+.cert-badge {
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+  border: 1.5px solid var(--tech-ok-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.cert-title {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+@media (max-width: 560px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cert-cell {
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.cert-name-input {
+  width: 100%;
+  max-width: 380px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--tech-wide);
+  border-radius: 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+.cert-print-name {
+  display: none;
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin: 6px 0 0;
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 18px 22px;
+  font-size: 0.81rem;
+  color: var(--roc-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Print styles voor oefencertificaat */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-header,
+  .site-footer,
+  .no-print,
+  .bench-layout {
+    display: none !important;
+  }
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .certificate-wrap {
+    display: block !important;
+    border: 2px solid #36404D !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-name-input { display: none !important; }
+  .cert-print-name { display: block !important; }
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="college-logo-wrap">
+          <img class="college-logo" src="data:image/png;base64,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" alt="MBO College Airport" width="176" height="79" />
+        </div>
+        <div class="brand-meta">
+          <p class="brand-title">CargoHub Noordveld — Logistiek supervisor</p>
+          <p class="brand-sub">KD 23310 · P2 Logistiek supervisor (25776, niv. 4) · Zelfstandige proef</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn btn-small" id="sound-toggle" aria-pressed="true">🔊 Geluid aan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="game-root" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <span>MBO College Airport · ROC van Amsterdam · KD 23310 (P2 25776, niveau 4)</span>
+    <span>Fictieve oefenomgeving CargoHub Noordveld · Zelfstandige oefening</span>
+  </footer>
+
+  <script>
+window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPCAIAAADEEdjFAAALbklEQVR4Xu2aCVRV1RrHW289NQVRBkEJMzDBNAfQMjTNUKAcXqYmCqkYagmaIw5AgqigosSkKAjYM4cUJ8RCQzRR0IfiEEqQJkmpgJfrHbgD3Ht5G47u9tmbi9fLRXi971u/dda3v/MN53D+nnPu8rxU+/9kAuthQOO8RP/N/tbGnj9AAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeLSYIHxGDM7b5EdHm9nY8wcoDCMIxf503FEjluJ4m3+05ygve0Sk126ePblqd/DdlOU/bA8n442b2GMhniKeuZzerYOx5w9Q6CoItpKLq/94SMXVf5Zxu1YHhhi3Nb7kPyVrwQSkiWpljVwuzz6be/TYyawg74dHomVn95X9J/OvGVqMHU1Sae9KF2g3thygaJIgqs9cZOPq+08E0bmjxZjBTnlBXuV7IkyMzL6JioiJSRaWC0TlFfe2fSXdvaY691jhzSKNRsObRBjbXBu12puQxhYCFE0SBBsUPL1D7Izbhu4KL7cxFu5YWrx6umlHix9/yKqslMRHx+5K/ta6yyvSg7FVR+OQOEp/K6GH1RvbuXHo+oaMrQIo9BeENpAgcpMix/V5vX3bjkgTKz0/Tps7xtfLs+zXWx4zfC1NrZBK0K4uZta3i0sEFUKkCalEpvc4Dqpcm7GFTaHm0nXVb6VsnENVfLc6+zIbb+UYUhD3uzmbmlgiEWyLSTybdf7NXn2Q36GdybK5nx/Ye8B/aUAfh/4ocmTuuIpIX+SEbYy9cD5vpK0NPUy3cRi6WLuxtSQasUQjknC+aKIfWipPZnNxnCDbkiSov9jIrwqOeTzCs67qacKTNKEIRdCuqpBY5Ch2H2VnyZNTVb+WkM1bCQYQBM6xeLnulrBnpusSF6ew+XM7G5sbt++M7gc2ljb5GYec3xlpZWKBEsSJ/r+tnYWcBf5r0NasnfGMoY7+7w/0HDq48VkawWM8i52ui7E9ef3rL21lr9HYpwQhmRfM+bQCGl0qDmZwjvrefSw4VhDK9CyyUB6/l1tiPSl2HX4B6mmSIB67epM5WwJWrnAfokiLv7h2drSn+5B+A8WJy5WZe474fezn5Xlu7ZzDiz5J8BlfutlvvGM/2+6v25l0DhjtdC824EzkV4Kt/inT3gt0q9MEO0jwnBdem7FtSfDFRtTcKCIFgSEzyUKkFaoPhabujhKN91KCQFt5yiG8VBXeIQ+Gc6ovXOGcx0M92P6GokmCoHJ+uZyz9HPfmxvmiBKW3dnyZaDP9Mqd4Yq0bYqMZD+3YfJjcehnxfn1Pg72/ZyHuqB7w+3cUw9+Oq7MSCnYseZO1KIgV6fwsW+zU9hBehvbmYT706N3IHwN2EcGukuRERwXey2h+pDIEw/gYM3VW6gtKwgM2kV2YBPY/gZEf0GgpyydVFubk5P3849Hr6R9E7HEt+RaXuGFc4XfRmXGhianHJAejJOmbs1c6SUSVcXHJkwcNWrFzGmn/adkrfe9HvrZv2e6Se4V1TY0SPBiBUEuKUFgX/P0yaKtEPviGf5oKV2+EQfV5QL0OGAFQXWQLttAdmtWEZDoLwg6o95u3SrOOpOTtCOlp41dWkJU7x52bqM+fHe4u0qlrriaKzmaWHBi7+41S996zXbzpBF9rbqt++KzzJSospOJ6IbBddBxkH7GNidhrwr7yFCXPkAR8dRFZBC9Y5KFyrTT5F7cjYywgkDU5N/Ulq+6W1qXkHcDbavC4slxhsWQgpDJlKdP51y+mGf0cqfXu9u5jRiVOH20Tdce6GLHbIqqksp///1B8PSJ43u/5uVoP22g/Whbm75W1uamXfs69N+yOX5b0oFa3QbpbWzz1g+WyIvBkIK4cqUgI+MsEkRCXHzo2Hcm9e25acIwFyenXra93Ua6otuGsKTw8r7Y1MA5pUnByQF+pZGLJzi/5WRrF7AqNDIibkfifoWyhh2kPPIjPUlfY5u3WpAO1A/K0RbdG9i9zYfBBGHWyeqS/5SwCcMvBHrNG+uyetwwxfF4UXJIfpD3YEfn9NTUtHnj/Nzf/fNarrC0RJaWWLwrWvR9yifOg7p1spjm9IbHAPvJb/Y0MTJnB7Gz9Da2M0BhMEG84dBffjRWkb5dsDvsSuismKnvyy6mK77f+VPc+iGDnBcM618S8cXPAZ6j3+zr/y8Xf7chKQs8e5pbmhiZ7fIceWnp5Ourph2a/UG7fxodHzTmmbP0NrYzQGE4QdjaV+1dK06Nqtq/8dHOwPw1Mw54u610GTh8qEv7NsYjetsfWzh13GBH9D5h3cEEvUMMMDe3M7f89NM5Hzo75yyZfGjOmK3T3TsZW1RUPGJnseNq6w+JDj3L2LYAhcEEgUyprJaI5TU1KqWi5kHyioOLp+SG+XQ0MnXsO6BN/VcRHdqZoK1JW6OB3br16/7qB65jQ9dFZl+8+dP5/HWrQsJDw0WPRbUNzcKIJy+ozskXvjWxkcNoxNiGAIUhBYGsslKCBHH9WqGjjY1ZJ8u3h7znYGqOfnS4vu+O1ICeCF5ePj3t+ozoZcdJZJqHd0DQhhOnLp7OLvjzgQD3Ycc1AjH/GcbWAhQGFoREIpPLlGUVopy8og3b9wuSQ/5IDA744J036v9bC9Gjh0PYskU3Nvo+jJr/0fhJX3y+0Hvu4rTvz53MyqdasRMbgarVZmwhQGFgQSCTyRXnc64VlpR9M2fsicVTRPlnUhdO9VkQZNHJysriFbf3Rp9e8emdr+cnzvcY3tsB3TN85y3OPHdDTHx4h40d2gh0cUPGVulOrUbDBv9+GF4QyDKyL6fHrYv2GCm6fVWyPyLv+q/Z+UX+a6LOnMtP2rnPuI3Rw8h5kpRAB6uu6Mfq3ZL7QlEDauCMncsidPyILtNibC2LRqFkk7lIc3zfwM5qWZpFEMjKbuZlhnx2atnkq0mrbxbfKyj6Hb0lFN0uLSi827GDmaX5K927vtbFzNrStCtd2ZCx03U8DMrYchacLPELwUHJrJU6lj8vuh/Yi0FXQTTFEg7+4Lv662OnziNfIpVtjdnu2H+wteWrs6bPLrtfTmc3p7HnTyGP+7bBfHKJfY1Uhpf4W1+ymzL9DBUklxpJFbfkTPZ1ClnbUrwIQbQeY8+fAqdR+eSS83GEXOIgG1fduo2D3HfIIAg9TcD8cfU29vwpcJosfDtZwvrUUjjoY+yrKyolc4PYHLK2Ju8G27k10MKCkG1OokOMCV6UINBFoguYK0r51FL6ZSi35P71V5+9ROWQyWx5a0BXQYgmPfkchnNQpXRFBLkkcmsFNsMRyFHdLVUVFHN7BfUfDiFH80jIRVAtcrgOykMncRMujhzp0nDuKJ+0feorvjvBLfFWR+M6aIPOrjfRmNnsAWCf3qVS1y3UaiSFBkvIIFveGtBVEIL6Q690cEdnS0YE9Z+eqkv+4JZ/mbJanvCd6ucinEZtOeN8ZWqGYu9xNoHN50wWsVO2pe7Woi1BmwmY88ewb4XSVZtxhNxFpXFL0hqJY4ctJ4MtiK6CqCXOExdzPt7LOfjbMrHnkprrv1QFR+O93Jb74EfoNIGMsz2Vh0+RnYXOU3CCbFMiuQuPfqaRgyi4BPn2fWyQdCgfL0nj4twvVSpI+mw5GW8pnk8Q3HeUyJEuWi/gXwzSEQ4YL9AuCLRF71zY/8tBDxqmJ5kg8V7B+c0hCL1pvs4twnMI4m9g7Pk3nebr3CKAIJoK+kGBYOP/o4AgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALgAYIAeIAgAB4gCIAHCALg8V9QQMoOiO6WRAAAAABJRU5ErkJggg==";
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEY = 'kd23310_cargohub_progress_v1';
+
+  const Core = {
+    soundEnabled: true,
+    audioCtx: null,
+    isEmbed: false,
+
+    initEmbedMode() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      this.isEmbed = inIframe || params.get('embed') === 'true';
+      if (this.isEmbed) {
+        document.body.classList.add('is-embed');
+      }
+      return this.isEmbed;
+    },
+
+    beep(kind) {
+      if (!this.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.audioCtx) this.audioCtx = new AudioCtx();
+        if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+        const now = this.audioCtx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.setValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === 'safety') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.setValueAtTime(220, now + 0.11);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+      } catch (e) {
+        // Optional sound
+      }
+    },
+
+    toggleSound(btn) {
+      this.soundEnabled = !this.soundEnabled;
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(this.soundEnabled));
+        btn.textContent = this.soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      }
+    },
+
+    shuffle(list, seed) {
+      const arr = list.slice();
+      let s = (seed || 1) * 9301 + 49297;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    },
+
+    escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = this.loadAllProgress();
+        cur[gameId] = Object.assign({ updated: new Date().toISOString() }, data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cur));
+      } catch (e) { /* ignore storage errors */ }
+    },
+
+    loadAllProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    },
+
+    bindSvgClicks(root, selector, handler) {
+      root.querySelectorAll(selector).forEach(function (el) {
+        el.addEventListener('click', function () { handler(el); });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handler(el);
+          }
+        });
+      });
+    },
+
+    renderLiveBanner(el, opts) {
+      if (!el || !opts) return;
+      const kind = opts.kind || 'info';
+      const icon = kind === 'ok' ? '✔' : (kind === 'safety' ? '⚠' : (kind === 'warn' ? '✖' : '▶'));
+      el.className = 'live-banner kind-' + kind;
+      const hintId = 'hint_' + Math.random().toString(36).slice(2, 8);
+      let html =
+        '<div class="live-banner-row">' +
+          '<div class="live-banner-head"><span aria-hidden="true">' + icon + '</span><span>' + this.escapeHtml(opts.title) + '</span></div>' +
+          (opts.hint ? '<button type="button" class="btn btn-small" data-hint-toggle="' + hintId + '" aria-expanded="false">💡 Hint tonen</button>' : '') +
+        '</div>' +
+        '<div class="live-banner-msg">' + this.escapeHtml(opts.message) + '</div>' +
+        (opts.hint ? '<div id="' + hintId + '" class="hint-box" hidden>' + this.escapeHtml(opts.hint) + '</div>' : '');
+      el.innerHTML = html;
+      const toggleBtn = el.querySelector('[data-hint-toggle]');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const target = document.getElementById(toggleBtn.getAttribute('data-hint-toggle'));
+          const open = target.hidden;
+          target.hidden = !open;
+          toggleBtn.setAttribute('aria-expanded', String(open));
+          toggleBtn.textContent = open ? '💡 Hint verbergen' : '💡 Hint tonen';
+        });
+      }
+    }
+  };
+
+  global.CargoCore = Core;
+})(window);
+
+(function (global) {
+  'use strict';
+
+  /* Zelfstandige Praktijkproef — nieuwe dataset (Middag → Avonddienst 22:00, opvolger Eva)
+     Anti-gokken: geen groene verklappers vooraf, neutrale pauze- & mandaatmeters, gelijke feedbackopties,
+     Eva-kaarten pas na indienen geëvalueerd, en proefpoging → beoordeelde proef wisselt automatisch naar nieuwe variant! */
+  const VARIANTS = [
+    {
+      id: 'P-A',
+      ritCode: 'EX-780',
+      incCode: 'INC-780',
+      vervoerder: 'RijnExpo Transport',
+      klant: 'Beurshal Zuid',
+      kratBreedteCm: 250,
+      margePerZijdeCm: 15,
+      aantalKratten: 6,
+      minPerKrat: 7,
+      vrijgaveMin: 5,
+      oudeEta: '18:10',
+      nieuweEta: '19:00',
+      vertragingMin: 50,
+      cutoff: '20:15',
+      correctVrijgave: '19:47',
+      conflictRit: 'GR-510',
+      freeStdDock: 'd4',
+      busyStdDocks: ['d1', 'd2'],
+      staff: [
+        { id: 'lisa',    name: 'Lisa',    role: 'Dockregistratie & Expeditie', workedMin: 210, maxBeforeBreak: 330, canDo: ['t1', 't3'] },
+        { id: 'youssef', name: 'Youssef', role: 'Dockregistratie & Buffercoördinatie', workedMin: 315, maxBeforeBreak: 330, canDo: ['t1', 't2'] },
+        { id: 'koen',    name: 'Koen',    role: 'Buffercoördinatie & Expeditie', workedMin: 230, maxBeforeBreak: 330, canDo: ['t2', 't3'] },
+        { id: 'mila',    name: 'Mila',    role: 'Expeditie-administratie', workedMin: 195, maxBeforeBreak: 330, canDo: ['t3'] }
+      ],
+      tasks: [
+        { id: 't1', short: 'EX-780 Dock 3', label: 'WMS- & slotregistratie EX-780 (45 min)', durMin: 45, reqRole: 'Dockregistratie' },
+        { id: 't2', short: 'Buffer kratten', label: 'Bufferindeling tentoonstellingskratten (40 min)', durMin: 40, reqRole: 'Buffercoördinatie' },
+        { id: 't3', short: 'GR-510 Admin', label: 'Slotadministratie herplaatste GR-510 (30 min)', durMin: 30, reqRole: 'Expeditie-administratie' }
+      ],
+      feedbackQuote: 'Mila zegt: “Door de uitval van een collega en het late slot heb ik GR-510 nog niet in het WMS omgeboekt naar Dock 4, terwijl de chauffeur al bijna binnenrijdt.”',
+      feedbackOpts: [
+        { id: 'ok', ok: true,  text: '“Fijn dat je dit meteen meldt. Boek GR-510 nu eerst om in het WMS naar Dock 4 zodat het dockbord klopt; je archiefcontrole schuiven we 20 minuten op.”' },
+        { id: 'b1', ok: false, text: '“Goed dat de chauffeur al op de hoogte is van Dock 4. Laat de WMS-aanpassing voor vanavond even liggen en geef het bij de wissel mondeling door aan Eva.”' },
+        { id: 'b2', ok: false, text: '“Het omboeken had vóór aankomst af moeten zijn; zet GR-510 nu direct om in het WMS en zorg dat je reguliere archiefcontrole toch op tijd klaarstaat.”' },
+        { id: 'b3', ok: false, text: '“Blijf jij maar rustig doorwerken aan je archiefcontrole, dan neem ik de WMS-omboeking van GR-510 zelf wel over achter de balie zodat het vlot klaar is.”' }
+      ],
+      kratNr: 'Krat #5',
+      wachtvak: 'W4',
+      extraStagnatieMin: 15,
+      nieuweVrijgaveInc: '20:02',
+      mandaatEuro: 250,
+      extraKostenEuro: 340,
+      moetEscaleren: true,
+      opvolger: 'Eva',
+      gebruikteUren: 26,
+      beschikbareUren: 32,
+      kpiPct: 81,
+      gemDoorloop: 58,
+      normDoorloop: 45,
+      kpiDev: 13,
+      inhaalSlot: '22:15',
+      inhaalRit: 'EX-795',
+      logboek: [
+        '20:02 — INC-780: beschadigde Krat #5 geblokkeerd geplaatst in Wachtvak W4 (wacht op klantbesluit).',
+        '21:10 — Vertraagde tentoonstellingsrit EX-795 krijgt inhaalslot om 22:15 op Breed dock 3.',
+        '21:30 — Roosterafspraak avondstart: extra dockregistratie inzetten bij Breed dock 3 (22:00–22:30).'
+      ]
+    },
+    {
+      id: 'P-B',
+      ritCode: 'EX-792',
+      incCode: 'INC-792',
+      vervoerder: 'Delta Stand Logistiek',
+      klant: 'Messe Centrum Oost',
+      kratBreedteCm: 245,
+      margePerZijdeCm: 15,
+      aantalKratten: 5,
+      minPerKrat: 8,
+      vrijgaveMin: 5,
+      oudeEta: '18:20',
+      nieuweEta: '19:00',
+      vertragingMin: 40,
+      cutoff: '20:15',
+      correctVrijgave: '19:45',
+      conflictRit: 'GR-524',
+      freeStdDock: 'd2',
+      busyStdDocks: ['d1', 'd4'],
+      staff: [
+        { id: 'lisa',    name: 'Lisa',    role: 'Dockregistratie & WMS', workedMin: 315, maxBeforeBreak: 330, canDo: ['t1', 't3'] },
+        { id: 'youssef', name: 'Youssef', role: 'Dockregistratie & Buffercoördinatie', workedMin: 210, maxBeforeBreak: 330, canDo: ['t1', 't2'] },
+        { id: 'koen',    name: 'Koen',    role: 'Buffercoördinatie & Expeditie', workedMin: 205, maxBeforeBreak: 330, canDo: ['t2', 't3'] },
+        { id: 'mila',    name: 'Mila',    role: 'Expeditie-administratie', workedMin: 220, maxBeforeBreak: 330, canDo: ['t3'] }
+      ],
+      tasks: [
+        { id: 't1', short: 'EX-792 Dock 3', label: 'WMS- & slotregistratie EX-792 (45 min)', durMin: 45, reqRole: 'Dockregistratie' },
+        { id: 't2', short: 'Buffer kratten', label: 'Bufferindeling tentoonstellingskratten (40 min)', durMin: 40, reqRole: 'Buffercoördinatie' },
+        { id: 't3', short: 'GR-524 Admin', label: 'Slotadministratie herplaatste GR-524 (30 min)', durMin: 30, reqRole: 'Expeditie-administratie' }
+      ],
+      feedbackQuote: 'Koen zegt: “Ik moest mijn bufferplan omgooien voor EX-792 en nu red ik mijn eigen voorraadtelling niet meer vóór 20:30.”',
+      feedbackOpts: [
+        { id: 'ok', ok: true,  text: '“Begrijpelijk dat dit knelt. EX-792 gaat nu voor vanwege de cut-off van 20:15; rond de buffer eerst af, dan schuiven we je telling door naar 21:00.”' },
+        { id: 'b1', ok: false, text: '“Ik begrijp de drukte, maar zowel de bufferindeling als de voorraadtelling zijn afgesproken; probeer ze straks gewoon allebei vóór 20:30 af te ronden.”' },
+        { id: 'b2', ok: false, text: '“Maak eerst je eigen voorraadtelling af zoals gepland op het rooster, dan kijken we rond 20:30 wel of de avonddienst de kratten van EX-792 kan indelen.”' },
+        { id: 'b3', ok: false, text: '“Ik snap dat het strak wordt vanavond; schuif je geplande pauze een half uurtje op, dan heb je genoeg tijd om beide taken zonder stress af te maken.”' }
+      ],
+      kratNr: 'Krat #2',
+      wachtvak: 'W4',
+      extraStagnatieMin: 15,
+      nieuweVrijgaveInc: '20:00',
+      mandaatEuro: 250,
+      extraKostenEuro: 190,
+      moetEscaleren: false,
+      opvolger: 'Eva',
+      gebruikteUren: 28,
+      beschikbareUren: 32,
+      kpiPct: 88,
+      gemDoorloop: 55,
+      normDoorloop: 45,
+      kpiDev: 10,
+      inhaalSlot: '22:20',
+      inhaalRit: 'EX-804',
+      logboek: [
+        '20:00 — INC-792: beschadigde Krat #2 geblokkeerd geplaatst in Wachtvak W4 (herverpakking afronden).',
+        '21:15 — Vertraagde tentoonstellingsrit EX-804 krijgt inhaalslot om 22:20 op Breed dock 3.',
+        '21:35 — Roosterafspraak avondstart: extra dockregistratie inzetten bij Breed dock 3 (22:00–22:30).'
+      ]
+    },
+    {
+      id: 'P-C',
+      ritCode: 'EX-799',
+      incCode: 'INC-799',
+      vervoerder: 'Noorder Expo Carrier',
+      klant: 'Paviljoen Havenstad',
+      kratBreedteCm: 255,
+      margePerZijdeCm: 15,
+      aantalKratten: 5,
+      minPerKrat: 7,
+      vrijgaveMin: 5,
+      oudeEta: '18:00',
+      nieuweEta: '18:55',
+      vertragingMin: 55,
+      cutoff: '20:10',
+      correctVrijgave: '19:35',
+      conflictRit: 'GR-538',
+      freeStdDock: 'd1',
+      busyStdDocks: ['d2', 'd4'],
+      staff: [
+        { id: 'lisa',    name: 'Lisa',    role: 'Dockregistratie & Expeditie', workedMin: 200, maxBeforeBreak: 330, canDo: ['t1', 't3'] },
+        { id: 'youssef', name: 'Youssef', role: 'Buffercoördinatie & WMS', workedMin: 215, maxBeforeBreak: 330, canDo: ['t2'] },
+        { id: 'koen',    name: 'Koen',    role: 'Buffercoördinatie & Expeditie', workedMin: 310, maxBeforeBreak: 330, canDo: ['t2', 't3'] },
+        { id: 'mila',    name: 'Mila',    role: 'Expeditie-administratie', workedMin: 195, maxBeforeBreak: 330, canDo: ['t3'] }
+      ],
+      tasks: [
+        { id: 't1', short: 'EX-799 Dock 3', label: 'WMS- & slotregistratie EX-799 (45 min)', durMin: 45, reqRole: 'Dockregistratie' },
+        { id: 't2', short: 'Buffer kratten', label: 'Bufferindeling tentoonstellingskratten (40 min)', durMin: 40, reqRole: 'Buffercoördinatie' },
+        { id: 't3', short: 'GR-538 Admin', label: 'Slotadministratie herplaatste GR-538 (30 min)', durMin: 30, reqRole: 'Expeditie-administratie' }
+      ],
+      feedbackQuote: 'Youssef zegt: “Ik heb de twee extra brede kratten tijdelijk in vak B7 gezet zonder het in het WMS te wijzigen, want ik wilde het tempo vasthouden.”',
+      feedbackOpts: [
+        { id: 'ok', ok: true,  text: '“Goed dat je tempo wilt houden, maar zonder WMS-update zoekt de avonddienst mis. Werk vak B7 nu direct bij in het systeem en geef mij daarna een seintje.”' },
+        { id: 'b1', ok: false, text: '“Fijn dat de kratten netjes weggezet zijn tijdens de piek. Laat het voor nu maar zo staan, dan zeg ik straks bij de wissel wel even tegen Eva dat ze in B7 staan.”' },
+        { id: 'b2', ok: false, text: '“Het is slordig dat je opnieuw een vakwissel overslaat in het systeem; ga jij eerst verder met de volgende rit, dan neem ik het bufferbeheer vanavond zelf over.”' },
+        { id: 'b3', ok: false, text: '“Bedankt voor de melding, let daar bij de volgende dienst wel echt op. Zolang de kratten binnen staan kunnen we de administratie morgenvroeg wel rechtzetten.”' }
+      ],
+      kratNr: 'Krat #3',
+      wachtvak: 'W4',
+      extraStagnatieMin: 20,
+      nieuweVrijgaveInc: '19:55',
+      mandaatEuro: 250,
+      extraKostenEuro: 390,
+      moetEscaleren: true,
+      opvolger: 'Eva',
+      gebruikteUren: 25,
+      beschikbareUren: 32,
+      kpiPct: 78,
+      gemDoorloop: 59,
+      normDoorloop: 45,
+      kpiDev: 14,
+      inhaalSlot: '22:10',
+      inhaalRit: 'EX-812',
+      logboek: [
+        '19:55 — INC-799: beschadigde Krat #3 geblokkeerd geplaatst in Wachtvak W4 (wacht op akkoord manager).',
+        '21:05 — Vertraagde tentoonstellingsrit EX-812 krijgt inhaalslot om 22:10 op Breed dock 3.',
+        '21:30 — Roosterafspraak avondstart: extra dockregistratie inzetten bij Breed dock 3 (22:00–22:30).'
+      ]
+    }
+  ];
+
+  const DOCKS = [
+    { id: 'd1', name: 'Dock 1', widthCm: 210, wide: false, fixedCode: 'NL-601' },
+    { id: 'd2', name: 'Dock 2', widthCm: 210, wide: false, fixedCode: 'NL-604' },
+    { id: 'd3', name: 'Dock 3', widthCm: 300, wide: true,  fixedCode: '' },
+    { id: 'd4', name: 'Dock 4', widthCm: 210, wide: false, fixedCode: 'NL-609' }
+  ];
+
+  function renderPhaseSVG(state, v) {
+    const phases = [
+      { n: '1. Breed dock', done: state.phaseDone[0], sc: state.scores[0], act: state.phase === 0 },
+      { n: '2. Teamrooster', done: state.phaseDone[1], sc: state.scores[1], act: state.phase === 1 },
+      { n: '3. Incidentlog', done: state.phaseDone[2], sc: state.scores[2], act: state.phase === 2 },
+      { n: '4. Overdracht ' + v.opvolger, done: state.phaseDone[3], sc: state.scores[3], act: state.phase === 3 }
+    ];
+
+    const chainStrip = phases.map((ph, i) => {
+      const x = 16 + i * 174;
+      const fill = ph.done ? '#166534' : (ph.act ? '#1D4E89' : '#334155');
+      return `
+        <g transform="translate(${x}, 10)">
+          <rect x="0" y="0" width="166" height="32" rx="6" fill="${fill}" />
+          <text x="10" y="20" fill="#FFFFFF" font-size="10.5" font-weight="700">${ph.done ? '✔ ' : (ph.act ? '▶ ' : '')}${ph.n}</text>
+          <text x="156" y="20" text-anchor="end" fill="#E2E8F0" font-size="10" font-weight="700">${state.practiceMode ? 'Oefen' : ph.sc + '/25'}</text>
+        </g>`;
+    }).join('');
+
+    let scene = '';
+
+    if (state.phase === 0) {
+      const dockY = [132, 190, 248, 316];
+      const dockSvg = DOCKS.map((d, idx) => {
+        const y = dockY[idx];
+        const h = d.wide ? 56 : 46;
+        const isBusy = v.busyStdDocks.includes(d.id);
+        const isConflictTarget = state.p1ConflictDock === d.id;
+        const isExTarget = state.p1ExDock === d.id;
+        const isSafety = state.safetyFlag === 'dock' && (isExTarget || isConflictTarget);
+
+        let fill = d.wide ? '#E3EFFC' : '#EBF0F5';
+        let stroke = d.wide ? '#1D4E89' : '#94A3B8';
+        if (isSafety) { fill = '#FFF1EB'; stroke = '#EA580C'; }
+        else if (isExTarget || isConflictTarget) { fill = '#E7F6EE'; stroke = '#166534'; }
+        else if (isBusy) { fill = '#E2E8F0'; stroke = '#64748B'; }
+
+        // Neutraal label op docks zonder verklapper
+        let statusText = isBusy ? d.fixedCode + ' · Bezet (19:00–19:45)' : (d.wide ? v.conflictRit + ' · Standaardpallets (19:00–19:45)' : 'Vrij (19:00–19:45)');
+        if (isExTarget) statusText = v.ritCode + ' · Tentoonstelling (' + (v.kratBreedteCm / 100).toFixed(2).replace('.', ',') + ' m)';
+        else if (isConflictTarget) statusText = v.conflictRit + ' · Herplaatst (1,20 m)';
+        else if (d.wide && state.p1ConflictDock && state.p1ConflictDock !== 'd3') statusText = 'Vrij (19:00–19:45)';
+
+        return `
+          <g class="svg-hit" data-p1-svg-dock="${d.id}" role="button" tabindex="0" aria-label="${d.name}, ${d.wide ? 'Breed 3,00 m' : 'Standaard 2,10 m'}, ${statusText}">
+            <rect x="20" y="${y}" width="680" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${d.wide || isSafety ? 2.2 : 1.4}" stroke-dasharray="${!isBusy && !isExTarget && !isConflictTarget ? '6 3' : 'none'}" />
+            <rect x="20" y="${y}" width="166" height="${h}" rx="5" fill="${d.wide ? '#1D4E89' : '#334155'}" />
+            <text x="32" y="${y + h / 2 - 4}" fill="#FFFFFF" font-size="12" font-weight="700">${d.name}</text>
+            <text x="32" y="${y + h / 2 + 12}" fill="#DBEAFE" font-size="10">${d.wide ? 'Breed · 3,00 m' : 'Standaard · 2,10 m'}</text>
+            <text x="204" y="${y + h / 2 + 4}" fill="${isSafety ? '#9A3412' : '#36404D'}" font-size="11.5" font-weight="700">${statusText}</text>
+            ${isSafety ? `<text x="686" y="${y + h / 2 + 4}" text-anchor="end" fill="#EA580C" font-size="11" font-weight="700">⚠ BLOKKADE</text>` : ''}
+          </g>`;
+      }).join('');
+
+      scene = `
+        <rect x="18" y="54" width="684" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+        <text x="30" y="76" fill="#36404D" font-size="12" font-weight="700">Expeditiehal ${v.ritCode} (${v.klant}) · ${v.aantalKratten} kratten × ${(v.kratBreedteCm / 100).toFixed(2).replace('.', ',')} m (+ 15 cm marge/zijde)</text>
+        <text x="30" y="96" fill="#5C6775" font-size="11">Nieuwe ETA: ${v.nieuweEta} (+${v.vertragingMin} min) · Lostijd: ${v.minPerKrat} min/krat + ${v.vrijgaveMin} min vrijgave · Cut-off: ${v.cutoff}</text>
+        <text x="30" y="112" fill="#1D4E89" font-size="10.5" font-weight="700">Klik een ritknop onderaan en wijs het dock direct in de expeditiehal aan.</text>
+        ${dockSvg}
+      `;
+    } else if (state.phase === 1) {
+      const scaleX = (m) => Math.round((Math.min(375, m) / 375) * 410);
+      const limitX = 246 + scaleX(330);
+      const hrs = (m) => Math.floor(m / 60) + 'u' + String(m % 60).padStart(2, '0');
+      const lanes = v.staff.map((p, idx) => {
+        const y = 92 + idx * 70;
+        const t = v.tasks.find(tk => state.p2Assign[tk.id] === p.id);
+        const baseW = scaleX(p.workedMin);
+        const total = p.workedMin + (t ? t.durMin : 0);
+        const addW = t ? scaleX(total) - baseW : 0;
+        // Anti-gokken: balken blijven neutraal (#475569) totdat de student zelf een taak toewijst!
+        const showAlert = state.safetyFlag === 'team' && total > p.maxBeforeBreak;
+        return `
+          <g class="svg-hit" data-p2-svg-staff="${p.id}" role="button" tabindex="0" aria-label="${p.name}, ${p.role}, ${hrs(p.workedMin)} gewerkt">
+            <rect x="20" y="${y}" width="680" height="58" rx="7" fill="${showAlert ? '#FFF1EB' : (t ? '#E8F1FA' : '#FFFFFF')}" stroke="${showAlert ? '#EA580C' : (t ? '#1D4E89' : '#CBD5E1')}" stroke-width="${showAlert || t ? 2 : 1.3}" />
+            <circle cx="46" cy="${y + 29}" r="16" fill="${showAlert ? '#EA580C' : '#1D4E89'}" />
+            <text x="46" y="${y + 34}" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">${p.name.slice(0, 2).toUpperCase()}</text>
+            <text x="72" y="${y + 23}" fill="#36404D" font-size="12" font-weight="700">${p.name}</text>
+            <text x="72" y="${y + 40}" fill="#5C6775" font-size="9.5">${p.role}</text>
+            <rect x="246" y="${y + 15}" width="410" height="20" rx="5" fill="#E2E8F0" />
+            <rect class="svg-bar" x="246" y="${y + 15}" width="${baseW}" height="20" rx="5" fill="#475569" />
+            ${t ? `<rect class="svg-bar" x="${246 + baseW}" y="${y + 15}" width="${addW}" height="20" rx="4" fill="${showAlert ? '#EA580C' : '#1D4E89'}" />` : ''}
+            <text x="252" y="${y + 49}" fill="${showAlert ? '#9A3412' : '#475569'}" font-size="10" font-weight="700">${showAlert ? '⚠ Pauzegrens 5u30 overschreden!' : (t ? 'Toegewezen: ' + t.short + ' (+' + t.durMin + 'm)' : 'Klik strook om geselecteerde taak toe te wijzen')}</text>
+            <text x="690" y="${y + 30}" text-anchor="end" fill="#36404D" font-size="10.5" font-weight="700">${hrs(total)}</text>
+          </g>`;
+      }).join('');
+      scene = `
+        <rect x="18" y="54" width="684" height="324" rx="8" fill="#F8FAFC" stroke="#94A3B8" />
+        <text x="30" y="76" fill="#36404D" font-size="12" font-weight="700">Dienstroosterbord · Ploeg Lisa, Youssef, Koen, Mila (reken zelf t.o.v. 5u30)</text>
+        <text x="${limitX}" y="76" text-anchor="middle" fill="#EA580C" font-size="10.5" font-weight="700">5u30 MAX</text>
+        ${lanes}
+        <line x1="${limitX}" y1="84" x2="${limitX}" y2="368" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="6 4" />
+      `;
+    } else if (state.phase === 2) {
+      const isolated = state.p3Action === 'safe';
+      const limitX = Math.round((v.mandaatEuro / 500) * 240);
+      const costW = Math.min(240, Math.round((v.extraKostenEuro / 500) * 240));
+      const over = v.extraKostenEuro > v.mandaatEuro;
+      // Anti-gokken: neutrale mandaatmeter totdat ingediend!
+      const meterFill = state.p3Evaluated ? (over ? '#EA580C' : '#166534') : '#1D4E89';
+      const stampTxt = state.p3Stamp === 'reserve' ? 'SCHADEVOORBEHOUD' : (state.p3Stamp === 'clean' ? 'SCHADEVRIJ' : 'ONGETEKEND');
+      scene = `
+        <g transform="translate(18, 56)">
+          <rect x="0" y="0" width="150" height="168" rx="8" fill="#1D4E89" />
+          <text x="75" y="72" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="700">${v.ritCode}</text>
+          <text x="75" y="92" text-anchor="middle" fill="#DBEAFE" font-size="10.5">Breed dock 3</text>
+          <text x="75" y="114" text-anchor="middle" fill="#FDE68A" font-size="10">Basisvrijgave ${v.correctVrijgave}</text>
+        </g>
+        <g transform="translate(182, 56)">
+          <rect x="0" y="0" width="294" height="168" rx="8" fill="${state.safetyFlag === 'inc' ? '#FFF1EB' : (isolated ? '#E7F6EE' : '#FFFFFF')}" stroke="${state.safetyFlag === 'inc' ? '#EA580C' : (isolated ? '#166534' : '#94A3B8')}" stroke-width="2" />
+          <text x="14" y="22" fill="#36404D" font-size="11.5" font-weight="700">Doorrijpad Breed dock 3 · ${v.incCode}</text>
+          ${!isolated ? `
+            <g class="svg-hit" data-p3-svg-isolate role="button" tabindex="0" transform="translate(26, 46)" aria-label="Verplaats beschadigde ${v.kratNr} naar Wachtvak ${v.wachtvak}">
+              <rect x="0" y="0" width="242" height="74" rx="6" fill="#B45309" stroke="#78350F" stroke-width="2" />
+              <polyline points="16,8 30,28 22,48 36,68" fill="none" stroke="#FEF3C7" stroke-width="2.6" />
+              <text x="132" y="30" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${v.kratNr} (gescheurde zijwand)</text>
+              <text x="132" y="50" text-anchor="middle" fill="#FEF3C7" font-size="9.5">Klik hier of op ${v.wachtvak} om te isoleren</text>
+            </g>
+          ` : `
+            <rect x="26" y="56" width="242" height="58" rx="6" fill="#FFFFFF" stroke="#166534" stroke-dasharray="5 3" />
+            <text x="147" y="89" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">✔ Doorrijpad veilig vrijgemaakt</text>
+          `}
+          <text x="14" y="152" fill="#5C6775" font-size="10.5">Extra uitloop afhandeling: +${v.extraStagnatieMin} min t.o.v. ${v.correctVrijgave}</text>
+        </g>
+        <g class="svg-hit" data-p3-svg-isolate role="button" tabindex="0" transform="translate(490, 56)" aria-label="Wachtvak ${v.wachtvak}">
+          <rect x="0" y="0" width="212" height="168" rx="8" fill="${isolated ? '#E8F1FA' : '#FFFFFF'}" stroke="#1D4E89" stroke-width="2" stroke-dasharray="${isolated ? 'none' : '6 4'}" />
+          <text x="14" y="22" fill="#1D4E89" font-size="11.5" font-weight="700">Wachtvak ${v.wachtvak}</text>
+          ${isolated ? `
+            <rect x="16" y="46" width="180" height="92" rx="6" fill="#B45309" />
+            <text x="106" y="76" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">${v.kratNr}</text>
+            <text x="106" y="96" text-anchor="middle" fill="#FEF3C7" font-size="10.5">Geblokkeerd · ${v.incCode}</text>
+            <text x="106" y="116" text-anchor="middle" fill="#FEF3C7" font-size="10">Overdragen aan ${v.opvolger}</text>
+          ` : `<text x="106" y="96" text-anchor="middle" fill="#1D4E89" font-size="11" font-weight="700">▶ Klik om ${v.kratNr} te isoleren</text>`}
+        </g>
+        <!-- Neutrale Mandaatmeter + Vrachtbrief -->
+        <g transform="translate(18, 238)">
+          <rect x="0" y="0" width="684" height="136" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="16" y="24" fill="#36404D" font-size="12" font-weight="700">Mandaatmeter (€ ${v.extraKostenEuro} vs. max € ${v.mandaatEuro}) &amp; digitale vrachtbrief</text>
+          <rect x="16" y="42" width="240" height="22" rx="5" fill="#E2E8F0" />
+          <rect class="svg-bar" x="16" y="42" width="${costW}" height="22" rx="5" fill="${meterFill}" />
+          <line x1="${16 + limitX}" y1="36" x2="${16 + limitX}" y2="70" stroke="#36404D" stroke-width="2.2" />
+          <text x="${16 + limitX}" y="86" text-anchor="middle" fill="#36404D" font-size="10" font-weight="700">Grens € ${v.mandaatEuro}</text>
+          <rect x="286" y="38" width="144" height="62" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+          <text x="358" y="56" text-anchor="middle" fill="#5C6775" font-size="9.5" font-weight="700">VRACHTBRIEFSTEMPEL</text>
+          <text x="358" y="80" text-anchor="middle" fill="#1D4E89" font-size="10" font-weight="700">${stampTxt}</text>
+          <text x="454" y="58" fill="#36404D" font-size="11" font-weight="700">Nieuwe vrijgavetijd in ${v.incCode}:</text>
+          <text x="454" y="78" fill="#5C6775" font-size="11">Basisvrijgave ${v.correctVrijgave} + ${v.extraStagnatieMin} min</text>
+        </g>
+      `;
+    } else {
+      // Fase 4: Anti-gokken — Eva-kaarten blijven strikt NEUTRAAL totdat de student op indienen klikt!
+      const evaCards = [
+        { t: '22:05', lbl: 'Aankomst inhaalrit Dock 3', res: state.p4SimResults ? state.p4SimResults[0] : null },
+        { t: '22:15', lbl: 'Controle schadelocatie', res: state.p4SimResults ? state.p4SimResults[1] : null },
+        { t: '22:30', lbl: 'KPI-rapportage & Teamfocus', res: state.p4SimResults ? state.p4SimResults[2] : null }
+      ];
+      scene = `
+        <g transform="translate(18, 56)">
+          <rect x="0" y="0" width="330" height="146" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+          <text x="14" y="22" fill="#36404D" font-size="12" font-weight="700">Hub-KPI-gegevens middagdienst</text>
+          <text x="14" y="48" fill="#1D4E89" font-size="13" font-weight="700">Dockuren: ${v.gebruikteUren} van ${v.beschikbareUren} uur</text>
+          <text x="14" y="74" fill="#92400E" font-size="13" font-weight="700">Doorlooptijd: ${v.gemDoorloop} min (norm ${v.normDoorloop} min)</text>
+          <text x="14" y="106" fill="#5C6775" font-size="11">Bereken bezetting (hele %) en afwijking (min).</text>
+          <text x="14" y="126" fill="#5C6775" font-size="11">Opvolger avonddienst (22:00): ${v.opvolger}</text>
+        </g>
+        <g transform="translate(362, 56)">
+          <rect x="0" y="0" width="340" height="146" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" />
+          <rect x="0" y="0" width="340" height="28" rx="7" fill="#334155" />
+          <text x="12" y="18" fill="#FFFFFF" font-size="11" font-weight="700">OVERDRACHTSBORD 22:00 → ${v.opvolger.toUpperCase()}</text>
+          <text x="14" y="54" fill="#36404D" font-size="11" font-weight="600">${state.p4Checks.slot ? '●' : '○'} Inhaalslot Dock 3: ${state.p4SlotDetail || '—'}</text>
+          <text x="14" y="78" fill="#36404D" font-size="11" font-weight="600">${state.p4Checks.damage ? '●' : '○'} Schadeblokkade: ${state.p4VakDetail || '—'}</text>
+          <text x="14" y="102" fill="#36404D" font-size="11" font-weight="600">${state.p4Checks.kpi ? '●' : '○'} KPI-rapportage geselecteerd</text>
+          <text x="14" y="126" fill="#36404D" font-size="11" font-weight="600">${state.p4Checks.team ? '●' : '○'} Teamfocus Breed dock 3</text>
+        </g>
+        <text x="20" y="226" fill="#36404D" font-size="11.5" font-weight="700">Opvolgertoets avonddienst — wordt pas getoetst na indienen overdracht</text>
+        ${evaCards.map((ec, i) => {
+          const fill = ec.res === null ? '#FFFFFF' : (ec.res ? '#E7F6EE' : '#FFF1EB');
+          const stroke = ec.res === null ? '#CBD5E1' : (ec.res ? '#166534' : '#EA580C');
+          const pillFill = ec.res === null ? '#64748B' : (ec.res ? '#166534' : '#EA580C');
+          const pillTxt = ec.res === null ? 'Wacht op overdracht 22:00' : (ec.res ? '✔ ' + v.opvolger + ' kan verder' : '✖ ' + v.opvolger + ' loopt vast');
+          return `
+            <g transform="translate(${20 + i * 228}, 238)">
+              <rect x="0" y="0" width="216" height="134" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${ec.res === null ? 1.3 : 2}" />
+              <rect x="12" y="12" width="54" height="22" rx="5" fill="#1D4E89" />
+              <text x="39" y="27" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">${ec.t}</text>
+              <text x="12" y="58" fill="#36404D" font-size="11" font-weight="700">${ec.lbl}</text>
+              <rect x="12" y="94" width="192" height="26" rx="5" fill="${pillFill}" />
+              <text x="108" y="111" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${pillTxt}</text>
+            </g>`;
+        }).join('')}
+      `;
+    }
+
+    return `
+      <svg viewBox="0 0 720 390" role="img" aria-label="Praktijkproef werkstation fase ${state.phase + 1}">
+        <rect x="0" y="0" width="720" height="390" rx="8" fill="#E6ECF3" />
+        ${chainStrip}
+        ${scene}
+      </svg>`;
+  }
+
+  function mount(container, opts) {
+    opts = opts || {};
+    let variantIdx = opts.variantIdx || 0;
+    let zoomed = false;
+    let state = null;
+
+    function initState(keepPractice) {
+      const v = VARIANTS[variantIdx % VARIANTS.length];
+      state = {
+        v: v,
+        practiceMode: !!keepPractice,
+        phase: 0,
+        phaseDone: [false, false, false, false],
+        scores: [25, 25, 25, 25],
+        errors: 0,
+        safetyBlocks: 0,
+        safetyFlag: null,
+        p1PickMode: 'conflict',
+        p1Width: '',
+        p1ExDock: '',
+        p1ConflictDock: '',
+        p1EndTime: '',
+        p2ActiveTask: 't1',
+        p2Assign: { t1: '', t2: '', t3: '' },
+        p2Feedback: '',
+        p3Action: '',
+        p3Stamp: '',
+        p3Mandate: '',
+        p3LogTime: '',
+        p3Evaluated: false,
+        p4KpiPct: '',
+        p4KpiDev: '',
+        p4Checks: { slot: false, damage: false, kpi: false, team: false, noise1: false, noise2: false },
+        p4SlotDetail: '',
+        p4VakDetail: '',
+        p4SimResults: null,
+        banner: {
+          kind: 'info',
+          title: 'Fase 1 (P2-K1-W1) — Meet Breed dock 3, herplan ' + v.conflictRit + ' & bereken vrijgavetijd',
+          message: 'Klik direct op de docks in de expeditiehal en vul breedte + vrijgavetijd in. Geen hints vooraf; certificaat vanaf 80%.'
+        },
+        finished: false,
+        studentName: ''
+      };
+    }
+
+    initState(false);
+
+    function deduct(phaseIdx, amount, isSafety) {
+      if (state.practiceMode) return;
+      state.errors += 1;
+      if (isSafety) state.safetyBlocks += 1;
+      state.scores[phaseIdx] = Math.max(0, state.scores[phaseIdx] - amount);
+    }
+
+    function setBanner(b) {
+      state.banner = b;
+      global.CargoCore.renderLiveBanner(container.querySelector('[data-live-banner]'), b);
+    }
+
+    function updateStageAndStats() {
+      const stage = container.querySelector('[data-svg-stage]');
+      if (stage) {
+        stage.innerHTML = renderPhaseSVG(state, state.v);
+        bindSvgEvents();
+      }
+      const errEl = container.querySelector('[data-err-count]');
+      if (errEl) errEl.textContent = String(state.errors);
+      const scEl = container.querySelector('[data-score-live]');
+      if (scEl) scEl.textContent = state.practiceMode ? 'Oefenstand (100%)' : (state.scores.reduce((a, b) => a + b, 0) + '%');
+    }
+
+    function bindSvgEvents() {
+      const stage = container.querySelector('[data-svg-stage]');
+      if (!stage) return;
+      if (state.phase === 0) {
+        global.CargoCore.bindSvgClicks(stage, '[data-p1-svg-dock]', (el) => {
+          const did = el.getAttribute('data-p1-svg-dock');
+          if (state.p1PickMode === 'conflict') {
+            state.p1ConflictDock = did;
+            state.p1PickMode = 'ex';
+          } else {
+            state.p1ExDock = did;
+          }
+          state.safetyFlag = null;
+          renderTray();
+          updateStageAndStats();
+        });
+      } else if (state.phase === 1) {
+        global.CargoCore.bindSvgClicks(stage, '[data-p2-svg-staff]', (el) => {
+          const sid = el.getAttribute('data-p2-svg-staff');
+          if (!state.p2ActiveTask) return;
+          state.p2Assign[state.p2ActiveTask] = sid;
+          const next = state.v.tasks.find(t => !state.p2Assign[t.id]);
+          state.p2ActiveTask = next ? next.id : state.p2ActiveTask;
+          renderTray();
+          updateStageAndStats();
+        });
+      } else if (state.phase === 2) {
+        global.CargoCore.bindSvgClicks(stage, '[data-p3-svg-isolate]', () => {
+          state.p3Action = 'safe';
+          state.safetyFlag = null;
+          global.CargoCore.beep('ok');
+          renderTray();
+          updateStageAndStats();
+        });
+      }
+    }
+
+    function isValidP2Roster() {
+      const v = state.v;
+      const used = new Set();
+      for (const t of v.tasks) {
+        const sid = state.p2Assign[t.id];
+        if (!sid || used.has(sid)) return false;
+        const st = v.staff.find(s => s.id === sid);
+        if (!st || !st.canDo.includes(t.id) || st.workedMin + t.durMin > st.maxBeforeBreak) return false;
+        used.add(sid);
+      }
+      return true;
+    }
+
+    function renderCertificateSection() {
+      const v = state.v;
+      const total = state.scores.reduce((a, b) => a + b, 0);
+      const passed = total >= 80;
+      const today = new Date().toLocaleDateString('nl-NL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const logoUri = global.CARGO_LOGO_URI || '';
+
+      if (state.practiceMode) {
+        return `
+          <section class="card" style="margin-top:12px;border:2px solid #D97706;" aria-label="Proefpoging afgerond">
+            <h2 style="margin:0 0 8px;">🧪 Proefpoging afgerond (telde niet mee voor je score)</h2>
+            <p style="margin:0 0 12px;">Je hebt de 4 werkstations verkend zonder score-invloed. De beoordeelde praktijkproef start automatisch met een <strong>nieuwe dataset-variant</strong> zodat je zelfstandig het oefencertificaat (≥ 80%) kunt behalen.</p>
+            <div class="action-bar">
+              <button type="button" class="btn btn-primary" data-start-scored>▶ Start beoordeelde praktijkproef (nieuwe variant, 100%)</button>
+            </div>
+          </section>`;
+      }
+
+      if (!passed) {
+        return `
+          <section class="card" style="margin-top:12px;border:2px solid #D97706;" aria-label="Resultaat praktijkproef">
+            <h2 style="margin:0 0 8px;">Eindscore praktijkproef: ${total}% (nog onder de 80%-grens)</h2>
+            <p style="margin:0 0 12px;">Voor het oefencertificaat is minimaal <strong>80%</strong> nodig. Bekijk per werkproces waar je punten verloor en start een nieuwe variant.</p>
+            <div class="cert-grid">
+              <div class="cert-cell"><strong>P2-K1-W1 (Breed dock):</strong> ${state.scores[0]} / 25 pt</div>
+              <div class="cert-cell"><strong>B1-K4-W3 (Team &amp; rooster):</strong> ${state.scores[1]} / 25 pt</div>
+              <div class="cert-cell"><strong>B1-K1-W3 (Incidentlog):</strong> ${state.scores[2]} / 25 pt</div>
+              <div class="cert-cell"><strong>B1-K1-W2 (Overdracht ${v.opvolger}):</strong> ${state.scores[3]} / 25 pt</div>
+            </div>
+            <p style="margin:8px 0 0;font-size:0.88rem;color:#5C6775;">Fouten: ${state.errors} · Geactiveerde veiligheidsblokkades: ${state.safetyBlocks}</p>
+            <div class="action-bar" style="margin-top:12px;">
+              <button type="button" class="btn btn-primary" data-retry-exam>↻ Opnieuw proberen (nieuwe variant)</button>
+            </div>
+          </section>`;
+      }
+
+      return `
+        <section class="certificate-wrap" aria-label="Oefencertificaat Praktijkproef">
+          <div class="cert-header">
+            <div class="cert-logo-box">
+              <img src="${logoUri}" alt="MBO College Airport" />
+            </div>
+            <div class="cert-badge">✔ Behaald · Score ${total}%</div>
+          </div>
+          <h2 class="cert-title">Oefencertificaat Praktijkproef — CargoHub Noordveld</h2>
+          <p style="margin:0 0 14px;color:#5C6775;">Kwalificatiedossier <strong>KD 23310</strong> Management transport en logistiek · Profiel <strong>P2 Logistiek supervisor</strong> (Crebonr. <strong>25776</strong>, mbo-niveau 4).</p>
+
+          <div style="margin:12px 0;">
+            <label for="cert-student-name" style="display:block;font-weight:700;margin-bottom:6px;" class="no-print">Naam student (voor afdruk / Canvas-inlevering):</label>
+            <input id="cert-student-name" class="cert-name-input" type="text" placeholder="Vul je voor- en achternaam in" value="${global.CargoCore.escapeHtml(state.studentName)}" />
+            <div class="cert-print-name" data-print-name>Student: ${global.CargoCore.escapeHtml(state.studentName || '____________________________')}</div>
+          </div>
+
+          <div class="cert-grid">
+            <div class="cert-cell"><strong>Opdracht:</strong><br/>Zelfstandige dienstregie (${v.ritCode} · ${v.incCode})</div>
+            <div class="cert-cell"><strong>Eindscore:</strong><br/>${total}% (${total}/100 punten · grens 80%)</div>
+            <div class="cert-cell"><strong>Datum &amp; variant:</strong><br/>${today} · Variant ${v.id}</div>
+            <div class="cert-cell"><strong>Deelscores werkprocessen:</strong><br/>P2-K1-W1: ${state.scores[0]}/25 · B1-K4-W3: ${state.scores[1]}/25<br/>B1-K1-W3: ${state.scores[2]}/25 · B1-K1-W2: ${state.scores[3]}/25</div>
+          </div>
+
+          <p style="font-size:0.85rem;color:#5C6775;margin:10px 0 0;">Dit oefencertificaat bevestigt dat de zelfstandige praktijkproef zonder openstaande veiligheidsblokkades en met een geslaagde dienstoverdracht aan opvolger ${v.opvolger} is afgerond (uitsluitend fictieve gegevens).</p>
+
+          <div class="action-bar no-print" style="margin-top:14px;">
+            <button type="button" class="btn btn-primary" data-print-cert>🖨 Printen / Opslaan als PDF</button>
+            <button type="button" class="btn" data-retry-exam>↻ Nieuwe variant oefenen</button>
+          </div>
+        </section>`;
+    }
+
+    function renderTray() {
+      const tray = container.querySelector('[data-tool-tray]');
+      if (!tray) return;
+      const v = state.v;
+      const reqWidthCm = v.kratBreedteCm + 2 * v.margePerZijdeCm;
+
+      if (state.phase === 0) {
+        tray.innerHTML = `
+          <div class="tray-row">
+            <button type="button" class="btn btn-small ${state.p1PickMode === 'conflict' ? 'btn-active-tool' : ''}" data-p1-mode="conflict">🚛 1. Klik dock voor ${v.conflictRit}${state.p1ConflictDock ? ' (' + state.p1ConflictDock.toUpperCase().replace('D', 'Dock ') + ')' : ''}</button>
+            <button type="button" class="btn btn-small ${state.p1PickMode === 'ex' ? 'btn-active-tool' : ''}" data-p1-mode="ex">📦 2. Klik dock voor ${v.ritCode}${state.p1ExDock ? ' (' + state.p1ExDock.toUpperCase().replace('D', 'Dock ') + ')' : ''}</button>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="p1-width">Benodigde vrije dockbreedte (cm)</label>
+              <input id="p1-width" type="number" min="200" max="320" placeholder="cm" value="${global.CargoCore.escapeHtml(state.p1Width)}" />
+            </div>
+            <div class="field">
+              <label for="p1-conflict">Herplaats ${v.conflictRit} (toetsenbord)</label>
+              <select id="p1-conflict">
+                <option value="">-- Kies dock --</option>
+                ${DOCKS.map(d => `<option value="${d.id}" ${state.p1ConflictDock === d.id ? 'selected' : ''}>${d.name} (${d.wide ? '3,00 m' : '2,10 m'})</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="p1-exdock">Dock voor ${v.ritCode} (toetsenbord)</label>
+              <select id="p1-exdock">
+                <option value="">-- Kies dock --</option>
+                ${DOCKS.map(d => `<option value="${d.id}" ${state.p1ExDock === d.id ? 'selected' : ''}>${d.name} (${d.wide ? '3,00 m' : '2,10 m'})</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="p1-end">Nieuwe vrijgavetijd Dock 3 (UU:MM)</label>
+              <input id="p1-end" type="text" placeholder="UU:MM" value="${global.CargoCore.escapeHtml(state.p1EndTime)}" autocomplete="off" />
+            </div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-submit-p1>Fase 1 indienen</button>
+          </div>
+        `;
+
+        tray.querySelectorAll('[data-p1-mode]').forEach(b => {
+          b.addEventListener('click', () => { state.p1PickMode = b.getAttribute('data-p1-mode'); renderTray(); });
+        });
+        tray.querySelector('#p1-width').addEventListener('input', (e) => { state.p1Width = e.target.value; });
+        tray.querySelector('#p1-end').addEventListener('input', (e) => { state.p1EndTime = e.target.value; });
+        tray.querySelector('#p1-conflict').addEventListener('change', (e) => { state.p1ConflictDock = e.target.value; updateStageAndStats(); });
+        tray.querySelector('#p1-exdock').addEventListener('change', (e) => { state.p1ExDock = e.target.value; updateStageAndStats(); });
+
+        tray.querySelector('[data-submit-p1]').addEventListener('click', () => {
+          state.p1Width = tray.querySelector('#p1-width').value.trim();
+          state.p1ConflictDock = tray.querySelector('#p1-conflict').value;
+          state.p1ExDock = tray.querySelector('#p1-exdock').value;
+          state.p1EndTime = tray.querySelector('#p1-end').value.trim();
+
+          if (!state.p1Width || !state.p1ConflictDock || !state.p1ExDock || !state.p1EndTime) {
+            setBanner({ kind: 'warn', title: 'Vul alle 4 onderdelen in', message: 'Geef breedte (cm), beide docktoewijzingen en de vrijgavetijd op.' });
+            return;
+          }
+          if (state.p1ExDock !== 'd3' || v.busyStdDocks.includes(state.p1ConflictDock) || state.p1ConflictDock === state.p1ExDock) {
+            state.safetyFlag = 'dock';
+            deduct(0, 6, true);
+            updateStageAndStats();
+            global.CargoCore.beep('safety');
+            setBanner({
+              kind: 'safety',
+              title: 'VEILIGHEIDSBLOKKADE' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−6 pt)') + ' — Te smal dock of dockbotsing',
+              message: state.p1ExDock !== 'd3'
+                ? 'Een standaarddock (2,10 m) is te smal voor tentoonstellingskratten van ' + (v.kratBreedteCm / 100).toFixed(2).replace('.', ',') + ' m (klemgevaar).'
+                : 'Dubbele bezetting op een bezet dock. Herstel beide dockkeuzes voordat je doorgaat.'
+            });
+            return;
+          }
+          if (Number(state.p1Width) !== reqWidthCm || state.p1ConflictDock !== v.freeStdDock || state.p1EndTime !== v.correctVrijgave) {
+            state.safetyFlag = null;
+            deduct(0, 4, false);
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Berekening of herplanning nog niet juist' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−4 pt)'),
+              message: 'Controleer de benodigde breedte in cm (krat + 2×15 cm), het vrije standaarddock voor ' + v.conflictRit + ' en de vrijgavetijd vanaf ' + v.nieuweEta + '.'
+            });
+            return;
+          }
+
+          state.safetyFlag = null;
+          state.phaseDone[0] = true;
+          state.phase = 1;
+          global.CargoCore.beep('ok');
+          state.banner = { kind: 'ok', title: 'Fase 1 afgerond — door naar Fase 2 (Team & rooster)', message: 'Breed dock 3 is veilig herpland (vrij ' + v.correctVrijgave + '). Koppel nu de 3 taken op het roosterbord en kies de feedbackreactie.' };
+          render();
+        });
+      } else if (state.phase === 1) {
+        const shuffledFb = global.CargoCore.shuffle(v.feedbackOpts, variantIdx * 13 + 7);
+        tray.innerHTML = `
+          <div class="tray-row">
+            ${v.tasks.map(t => `
+              <button type="button" class="btn btn-small ${state.p2ActiveTask === t.id ? 'btn-active-tool' : ''}" data-p2-tk="${t.id}">
+                🧲 ${t.short} (${t.durMin}m)${state.p2Assign[t.id] ? ' → ' + v.staff.find(s => s.id === state.p2Assign[t.id]).name : ''}
+              </button>
+            `).join('')}
+          </div>
+          <div class="form-row">
+            ${v.tasks.map(t => `
+              <div class="field">
+                <label for="p2-${t.id}">${t.label}</label>
+                <select id="p2-${t.id}">
+                  <option value="">-- Kies medewerker --</option>
+                  ${v.staff.map(s => `<option value="${s.id}" ${state.p2Assign[t.id] === s.id ? 'selected' : ''}>${s.name} (${s.role})</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+          <div class="source-panel"><strong>Feedbackmoment:</strong> <em>${v.feedbackQuote}</em></div>
+          <div class="choice-grid" role="group" aria-label="Feedbackkeuze">
+            ${shuffledFb.map(o => `<button type="button" class="btn choice-btn ${state.p2Feedback === o.id ? 'selected' : ''}" data-p2-fb="${o.id}" aria-pressed="${state.p2Feedback === o.id}">${o.text}</button>`).join('')}
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-submit-p2>Fase 2 indienen</button>
+          </div>
+        `;
+
+        tray.querySelectorAll('[data-p2-tk]').forEach(b => {
+          b.addEventListener('click', () => { state.p2ActiveTask = b.getAttribute('data-p2-tk'); renderTray(); });
+        });
+        v.tasks.forEach(t => {
+          tray.querySelector('#p2-' + t.id).addEventListener('change', (e) => { state.p2Assign[t.id] = e.target.value; updateStageAndStats(); });
+        });
+        tray.querySelectorAll('[data-p2-fb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.p2Feedback = btn.getAttribute('data-p2-fb');
+            tray.querySelectorAll('[data-p2-fb]').forEach(b => {
+              const sel = b.getAttribute('data-p2-fb') === state.p2Feedback;
+              b.classList.toggle('selected', sel);
+              b.setAttribute('aria-pressed', String(sel));
+            });
+          });
+        });
+
+        tray.querySelector('[data-submit-p2]').addEventListener('click', () => {
+          v.tasks.forEach(t => { state.p2Assign[t.id] = tray.querySelector('#p2-' + t.id).value; });
+          if (!state.p2Assign.t1 || !state.p2Assign.t2 || !state.p2Assign.t3 || !state.p2Feedback) {
+            setBanner({ kind: 'warn', title: 'Rooster of feedback nog niet compleet', message: 'Wijs alle 3 taken toe én kies een professionele reactie.' });
+            return;
+          }
+          for (const t of v.tasks) {
+            const st = v.staff.find(s => s.id === state.p2Assign[t.id]);
+            if (st && st.workedMin + t.durMin > st.maxBeforeBreak) {
+              state.safetyFlag = 'team';
+              deduct(1, 6, true);
+              updateStageAndStats();
+              global.CargoCore.beep('safety');
+              setBanner({
+                kind: 'safety',
+                title: 'VEILIGHEIDSBLOKKADE' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−6 pt)') + ' — Pauzegrens 5u30 overschreden',
+                message: st.name + ' heeft onvoldoende resterende tijd tot de verplichte pauze voor deze taak (' + t.durMin + ' min). Herverdeel het rooster.'
+              });
+              return;
+            }
+          }
+          if (!isValidP2Roster() || state.p2Feedback !== 'ok') {
+            state.safetyFlag = null;
+            deduct(1, 4, false);
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Taakverdeling of feedback nog niet op niveau' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−4 pt)'),
+              message: !isValidP2Roster() ? 'Controleer functiebevoegdheid en voorkom dubbele inzet.' : 'Je reactie mist óf directe systeem-/prioriteitssturing óf haalbare werkdrukverdeling.'
+            });
+            return;
+          }
+          state.safetyFlag = null;
+          state.phaseDone[1] = true;
+          state.phase = 2;
+          global.CargoCore.beep('ok');
+          state.banner = { kind: 'ok', title: 'Fase 2 afgerond — door naar Fase 3 (Incidentlog ' + v.incCode + ')', message: 'Stel beschadigde ' + v.kratNr + ' veilig op Breed dock 3, stempel de vrachtbrief, weeg je mandaat af en bereken de vrijgavetijd.' };
+          render();
+        });
+      } else if (state.phase === 2) {
+        const actionOpts = global.CargoCore.shuffle([
+          { id: 'safe', ok: true, safety: false, text: 'Plaats beschadigde ' + v.kratNr + ' in Wachtvak ' + v.wachtvak + ' (geblokkeerd) en geef het doorrijpad op Breed dock 3 vrij.' },
+          { id: 'unsafe1', ok: false, safety: true, text: 'Laat ' + v.kratNr + ' tijdelijk in het doorrijpad staan en los overige kratten erlangs om vertraging te beperken.' },
+          { id: 'unsafe2', ok: false, safety: true, text: 'Geef ' + v.kratNr + ' met schade direct vrij voor doorvoer naar ' + v.klant + '.' }
+        ], variantIdx * 19 + 3);
+        const stamps = global.CargoCore.shuffle([
+          { id: 'reserve', label: 'Stempel: Schadevoorbehoud (' + v.incCode + ')' },
+          { id: 'clean',   label: 'Stempel: Schadevrij ontvangen' }
+        ], variantIdx * 7 + 5);
+        const mandateOpts = global.CargoCore.shuffle([
+          { id: 'escalate', ok: v.moetEscaleren, text: 'Escaleer herstelkosten (€ ' + v.extraKostenEuro + ') naar operationeel manager en meld nieuw vertrektijdstip.' },
+          { id: 'self', ok: !v.moetEscaleren, text: 'Handel herstelkosten (€ ' + v.extraKostenEuro + ') zelfstandig af binnen mandaat en meld nieuw vertrektijdstip.' },
+          { id: 'wait', ok: false, text: 'Houd het kostenbesluit aan tot na de avondwissel zonder een verwacht tijdstip te melden.' }
+        ], variantIdx * 23 + 11);
+
+        tray.innerHTML = `
+          <p class="tray-label">1. Directe maatregel op Breed dock 3 (of klik op krat/Wachtvak ${v.wachtvak} in beeld):</p>
+          <div class="choice-grid">
+            ${actionOpts.map(o => `<button type="button" class="btn choice-btn ${state.p3Action === o.id ? 'selected' : ''}" data-p3-act="${o.id}" aria-pressed="${state.p3Action === o.id}">${o.text}</button>`).join('')}
+          </div>
+          <p class="tray-label">2. Stempel vrachtbrief &amp; kies mandaatbesluit (€ ${v.extraKostenEuro} vs. mandaat € ${v.mandaatEuro}):</p>
+          <div class="tray-row">
+            ${stamps.map(s => `<button type="button" class="btn btn-small ${state.p3Stamp === s.id ? 'btn-active-tool' : ''}" data-p3-stamp="${s.id}" aria-pressed="${state.p3Stamp === s.id}">${s.label}</button>`).join('')}
+          </div>
+          <div class="choice-grid">
+            ${mandateOpts.map(o => `<button type="button" class="btn choice-btn ${state.p3Mandate === o.id ? 'selected' : ''}" data-p3-man="${o.id}" aria-pressed="${state.p3Mandate === o.id}">${o.text}</button>`).join('')}
+          </div>
+          <div class="form-row" style="align-items:end;">
+            <div class="field">
+              <label for="p3-time">3. Nieuwe vrijgavetijd Dock 3 in ${v.incCode} (UU:MM)</label>
+              <input id="p3-time" type="text" placeholder="UU:MM" value="${global.CargoCore.escapeHtml(state.p3LogTime)}" autocomplete="off" />
+            </div>
+            <div class="action-bar">
+              <button type="button" class="btn btn-primary" data-submit-p3>Fase 3 indienen</button>
+            </div>
+          </div>
+        `;
+
+        tray.querySelector('#p3-time').addEventListener('input', (e) => { state.p3LogTime = e.target.value; });
+        tray.querySelectorAll('[data-p3-act]').forEach(btn => {
+          btn.addEventListener('click', () => { state.p3Action = btn.getAttribute('data-p3-act'); renderTray(); updateStageAndStats(); });
+        });
+        tray.querySelectorAll('[data-p3-stamp]').forEach(btn => {
+          btn.addEventListener('click', () => { state.p3Stamp = btn.getAttribute('data-p3-stamp'); renderTray(); updateStageAndStats(); });
+        });
+        tray.querySelectorAll('[data-p3-man]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.p3Mandate = btn.getAttribute('data-p3-man');
+            tray.querySelectorAll('[data-p3-man]').forEach(b => {
+              const sel = b.getAttribute('data-p3-man') === state.p3Mandate;
+              b.classList.toggle('selected', sel);
+              b.setAttribute('aria-pressed', String(sel));
+            });
+          });
+        });
+
+        tray.querySelector('[data-submit-p3]').addEventListener('click', () => {
+          state.p3LogTime = tray.querySelector('#p3-time').value.trim();
+          if (!state.p3Action || !state.p3Stamp || !state.p3Mandate || !state.p3LogTime) {
+            setBanner({ kind: 'warn', title: 'Vul alle onderdelen van Fase 3 in', message: 'Kies maatregel, vrachtbriefstempel, mandaatbesluit en nieuwe vrijgavetijd.' });
+            return;
+          }
+          const pickedAct = actionOpts.find(o => o.id === state.p3Action);
+          if (pickedAct.safety) {
+            state.safetyFlag = 'inc';
+            deduct(2, 6, true);
+            updateStageAndStats();
+            global.CargoCore.beep('safety');
+            setBanner({
+              kind: 'safety',
+              title: 'VEILIGHEIDSBLOKKADE' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−6 pt)') + ' — Onveilige afhandeling beschadigde krat',
+              message: 'Doorlossen langs een beschadigde krat of vrijgeven levert direct schade- en aanrijdgevaar op. Isoleer ' + v.kratNr + ' eerst in Wachtvak ' + v.wachtvak + '.'
+            });
+            return;
+          }
+          state.p3Evaluated = true;
+          const pickedMan = mandateOpts.find(o => o.id === state.p3Mandate);
+          if (state.p3Stamp !== 'reserve' || !pickedMan.ok || state.p3LogTime !== v.nieuweVrijgaveInc) {
+            state.safetyFlag = null;
+            deduct(2, 4, false);
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Vrachtbrief, mandaat of vrijgavetijd niet juist' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−4 pt)'),
+              message: state.p3Stamp !== 'reserve'
+                ? 'Teken bij schade altijd met stempel "Schadevoorbehoud".'
+                : (!pickedMan.ok ? 'Vergelijk € ' + v.extraKostenEuro + ' met je mandaatgrens (€ ' + v.mandaatEuro + ').' : 'Controleer ' + v.correctVrijgave + ' + ' + v.extraStagnatieMin + ' min.')
+            });
+            return;
+          }
+          state.safetyFlag = null;
+          state.phaseDone[2] = true;
+          state.phase = 3;
+          global.CargoCore.beep('ok');
+          state.banner = { kind: 'ok', title: 'Fase 3 afgerond — door naar Fase 4 (Overdracht aan ' + v.opvolger + ')', message: 'Bereken de KPI’s, lees het logboek, stel het overdrachtsbord ruisvrij op en dien in om ' + v.opvolger + ' te testen.' };
+          render();
+        });
+      } else {
+        // Logboek los van kaarten en realistische logistieke afleiders
+        const items = global.CargoCore.shuffle([
+          { id: 'slot', label: 'Gereserveerd inhaalslot Breed dock 3 (' + v.inhaalRit + ')', hasSelect: 'slot' },
+          { id: 'damage', label: 'Open schadeblokkade ' + v.incCode + ' — niet vrijgeven vóór besluit', hasSelect: 'vak' },
+          { id: 'kpi', label: 'KPI-rapportage avondstart: doorlooptijdafwijking en bezetting melden' },
+          { id: 'team', label: 'Extra dockregistratie inzetten bij Breed dock 3 tussen 22:00 en 22:30' },
+          { id: 'noise1', label: 'Reguliere rit GR-501 (16:30) — volledig gelost en afgemeld in WMS' },
+          { id: 'noise2', label: 'Periodieke magazijntelling gepland voor volgende week woensdag' }
+        ], variantIdx * 29 + 5);
+
+        tray.innerHTML = `
+          <div class="source-panel">
+            <strong>📋 Dienstlogboek middagdienst (bron voor overdracht):</strong>
+            <ul>${v.logboek.map(l => `<li>${l}</li>`).join('')}</ul>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="p4-pct">Bezettingsgraad docks (hele %)</label>
+              <input id="p4-pct" type="number" min="0" max="100" value="${global.CargoCore.escapeHtml(state.p4KpiPct)}" />
+            </div>
+            <div class="field">
+              <label for="p4-dev">Doorlooptijdafwijking boven norm (min)</label>
+              <input id="p4-dev" type="number" min="0" max="120" value="${global.CargoCore.escapeHtml(state.p4KpiDev)}" />
+            </div>
+          </div>
+          <p class="tray-label">Selecteer uitsluitend de 4 openstaande kritieke punten voor ${v.opvolger}:</p>
+          <div class="note-grid">
+            ${items.map(it => {
+              const chk = !!state.p4Checks[it.id];
+              return `
+                <div class="note-card ${chk ? 'pinned' : ''}">
+                  <label class="note-toggle">
+                    <input type="checkbox" data-p4-chk="${it.id}" ${chk ? 'checked' : ''} />
+                    <span>${it.label}</span>
+                  </label>
+                  ${it.hasSelect === 'slot' && chk ? `
+                    <div class="field">
+                      <label for="p4-slot-det">Tijdstip Breed dock 3:</label>
+                      <select id="p4-slot-det">
+                        <option value="">-- Kies tijdstip --</option>
+                        ${['22:10', '22:15', '22:20', '22:45'].map(tm => `<option value="${tm}" ${state.p4SlotDetail === tm ? 'selected' : ''}>${tm}</option>`).join('')}
+                      </select>
+                    </div>
+                  ` : ''}
+                  ${it.hasSelect === 'vak' && chk ? `
+                    <div class="field">
+                      <label for="p4-vak-det">Blokkadelocatie:</label>
+                      <select id="p4-vak-det">
+                        <option value="">-- Kies locatie --</option>
+                        <option value="W2" ${state.p4VakDetail === 'W2' ? 'selected' : ''}>Wachtvak W2</option>
+                        <option value="W3" ${state.p4VakDetail === 'W3' ? 'selected' : ''}>Wachtvak W3</option>
+                        <option value="W4" ${state.p4VakDetail === 'W4' ? 'selected' : ''}>Wachtvak W4</option>
+                        <option value="Dock 3" ${state.p4VakDetail === 'Dock 3' ? 'selected' : ''}>Dock 3</option>
+                      </select>
+                    </div>
+                  ` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-submit-p4>Overdragen &amp; praktijkproef afronden</button>
+          </div>
+        `;
+
+        tray.querySelector('#p4-pct').addEventListener('input', (e) => { state.p4KpiPct = e.target.value; });
+        tray.querySelector('#p4-dev').addEventListener('input', (e) => { state.p4KpiDev = e.target.value; });
+        tray.querySelectorAll('[data-p4-chk]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            state.p4Checks[cb.getAttribute('data-p4-chk')] = cb.checked;
+            state.p4SimResults = null;
+            renderTray();
+            updateStageAndStats();
+          });
+        });
+        const sDetEl = tray.querySelector('#p4-slot-det');
+        if (sDetEl) sDetEl.addEventListener('change', () => { state.p4SlotDetail = sDetEl.value; updateStageAndStats(); });
+        const vDetEl = tray.querySelector('#p4-vak-det');
+        if (vDetEl) vDetEl.addEventListener('change', () => { state.p4VakDetail = vDetEl.value; updateStageAndStats(); });
+
+        tray.querySelector('[data-submit-p4]').addEventListener('click', () => {
+          state.p4KpiPct = tray.querySelector('#p4-pct').value.trim();
+          state.p4KpiDev = tray.querySelector('#p4-dev').value.trim();
+          const sDet = tray.querySelector('#p4-slot-det');
+          const vDet = tray.querySelector('#p4-vak-det');
+          if (sDet) state.p4SlotDetail = sDet.value;
+          if (vDet) state.p4VakDetail = vDet.value;
+
+          const slotOk = !!state.p4Checks.slot && state.p4SlotDetail === v.inhaalSlot;
+          const dmgOk = !!state.p4Checks.damage && state.p4VakDetail === v.wachtvak;
+          const kpiOk = Number(state.p4KpiPct) === v.kpiPct && Number(state.p4KpiDev) === v.kpiDev;
+          const restOk = state.p4Checks.kpi && state.p4Checks.team && !state.p4Checks.noise1 && !state.p4Checks.noise2;
+          state.p4SimResults = [slotOk, dmgOk, kpiOk && restOk];
+
+          if (!dmgOk) {
+            state.safetyFlag = 'ho';
+            deduct(3, 6, true);
+            updateStageAndStats();
+            global.CargoCore.beep('safety');
+            setBanner({
+              kind: 'safety',
+              title: 'VEILIGHEIDSBLOKKADE' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−6 pt)') + ' — Open schadeblokkade ontbreekt of onjuist',
+              message: 'Opvolger ' + v.opvolger + ' mist ' + v.kratNr + ' in Wachtvak ' + v.wachtvak + ' (' + v.incCode + ') op het bord en dreigt beschadigde lading vrij te geven.'
+            });
+            return;
+          }
+
+          if (!kpiOk || !slotOk || !restOk) {
+            state.safetyFlag = null;
+            deduct(3, 4, false);
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Opvolger ' + v.opvolger + ' loopt vast in de avonddienst' + (state.practiceMode ? ' (Proefstand: geen aftrek)' : ' (−4 pt)'),
+              message: !kpiOk
+                ? 'Controleer de berekening van de bezettingsgraad (%) en de doorlooptijdafwijking (min).'
+                : 'Controleer tijdstip Breed dock 3 (' + v.inhaalSlot + '), selecteer exact de 4 open punten en laat afgehandelde ritten/ruis weg.'
+            });
+            return;
+          }
+
+          state.safetyFlag = null;
+          state.phaseDone[3] = true;
+          state.finished = true;
+          const finalTotal = state.scores.reduce((a, b) => a + b, 0);
+          global.CargoCore.beep(finalTotal >= 80 ? 'ok' : 'err');
+          if (!state.practiceMode) {
+            global.CargoCore.saveProgress('praktijkproef', { done: finalTotal >= 80, score: finalTotal, errors: state.errors, variant: v.id });
+          }
+          render();
+          if (opts.onComplete && !state.practiceMode) opts.onComplete({ gameId: 'praktijkproef', score: finalTotal, passed: finalTotal >= 80 });
+        });
+      }
+    }
+
+    function render() {
+      const v = state.v;
+      const total = state.scores.reduce((a, b) => a + b, 0);
+      const phases = ['Breed dock & vrijgave (P2-K1-W1)', 'Teamrooster & feedback (B1-K4-W3)', 'Incidentlog & mandaat (B1-K1-W3)', 'KPI & overdracht ' + v.opvolger + ' (B1-K1-W2)'];
+
+      if (state.finished) {
+        container.innerHTML = renderCertificateSection();
+        const nameInput = container.querySelector('#cert-student-name');
+        const printName = container.querySelector('[data-print-name]');
+        if (nameInput && printName) {
+          nameInput.addEventListener('input', () => {
+            state.studentName = nameInput.value;
+            printName.textContent = 'Student: ' + (state.studentName.trim() || '____________________________');
+          });
+        }
+        const printBtn = container.querySelector('[data-print-cert]');
+        if (printBtn) printBtn.addEventListener('click', () => window.print());
+        const retryBtn = container.querySelector('[data-retry-exam]');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            variantIdx = (variantIdx + 1) % VARIANTS.length;
+            initState(false);
+            render();
+          });
+        }
+        const startScored = container.querySelector('[data-start-scored]');
+        if (startScored) {
+          startScored.addEventListener('click', () => {
+            variantIdx = (variantIdx + 1) % VARIANTS.length; // Nieuwe variant na proefpoging!
+            initState(false);
+            render();
+          });
+        }
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="bench-layout ${zoomed ? 'zoomed' : ''}">
+          <div class="bench-main">
+            ${state.practiceMode ? `
+              <div class="practice-strip" role="status">
+                <span>🧪 Proefpoging actief — telt niet mee; beoordeelde proef start met een nieuwe variant.</span>
+                <button type="button" class="btn btn-primary btn-small" data-toggle-practice>▶ Start beoordeelde proef (nieuwe variant)</button>
+              </div>
+            ` : ''}
+            <div class="live-banner kind-info" data-live-banner role="status" aria-live="polite"></div>
+            <div class="stage-card">
+              <div class="stage-toolbar">
+                <span class="stage-title">🎯 CargoHub Regieconsole · Praktijkproef ${v.id} (${v.ritCode})</span>
+                <button type="button" class="btn btn-small" data-zoom-btn aria-pressed="${zoomed}">${zoomed ? '⤡ Standaardweergave' : '⤢ Vergroten'}</button>
+              </div>
+              <div class="svg-stage" data-svg-stage>${renderPhaseSVG(state, v)}</div>
+              <div class="tool-tray" data-tool-tray></div>
+            </div>
+          </div>
+
+          <aside class="bench-sidebar" aria-label="Praktijkproef en voortgang">
+            <div class="side-card">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-wide">Zelfstandige praktijkproef</span>
+                <span class="badge">Nieuwe data · ${v.id}</span>
+              </div>
+              <h1>Zelfstandige dienstregie (${v.ritCode})</h1>
+              <p class="side-lead">Stuur zelfstandig een volledige middagdienst bij na <strong>+${v.vertragingMin} min</strong> vertraging (${v.vervoerder}) tot aan de overdracht voor <strong>${v.opvolger}</strong>. Certificaat vanaf <strong>80%</strong>.</p>
+              <div class="safety-strip" role="note">
+                <span aria-hidden="true">⚠</span>
+                <div><strong>Je start met 100 punten. Je eindscore volgt na vier fasen.</strong> Geen voorafgaande hints. Veiligheids- en Arbo-blokkades blijven actief (−6 pt en verplicht herstel in beoordeelde stand).</div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="stat-row">
+                <span class="stat-pill">Score: <strong data-score-live>${state.practiceMode ? 'Oefenstand (100%)' : total + '%'}</strong></span>
+                <span class="stat-pill">Fouten: <strong data-err-count>${state.errors}</strong></span>
+                <span class="stat-pill">Grens: <strong>≥ 80%</strong></span>
+              </div>
+              <ol class="step-checklist">
+                ${phases.map((p, i) => `
+                  <li class="step-item ${state.phaseDone[i] ? 'done' : (state.phase === i ? 'active' : '')}">
+                    <span class="step-dot">${state.phaseDone[i] ? '✔' : (i + 1)}</span>
+                    <span>${p}</span>
+                  </li>
+                `).join('')}
+              </ol>
+              <div class="action-bar" style="margin-top:10px;">
+                <button type="button" class="btn btn-small ${state.practiceMode ? 'btn-practice' : ''}" data-toggle-practice>
+                  ${state.practiceMode ? '▶ Start beoordeelde proef' : '🧪 Proefpoging (telt niet mee)'}
+                </button>
+                <button type="button" class="btn btn-small" data-restart-btn>↻ Nieuwe variant</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      container.querySelector('[data-zoom-btn]').addEventListener('click', () => { zoomed = !zoomed; render(); });
+      container.querySelector('[data-restart-btn]').addEventListener('click', () => {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        initState(state.practiceMode);
+        render();
+      });
+      container.querySelectorAll('[data-toggle-practice]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const leavingPractice = state.practiceMode;
+          if (leavingPractice) variantIdx = (variantIdx + 1) % VARIANTS.length; // Eerlijke variantwissel bij overstap naar beoordeelde proef!
+          initState(!state.practiceMode);
+          render();
+        });
+      });
+
+      setBanner(state.banner);
+      renderTray();
+      bindSvgEvents();
+    }
+
+    render();
+  }
+
+  global.CargoGames = global.CargoGames || {};
+  global.CargoGames.praktijkproef = {
+    id: 'praktijkproef',
+    title: 'Praktijkproef — Zelfstandige dienstregie',
+    code: 'P2-K1-W1 · B1-K4-W3 · B1-K1-W2/W3',
+    mount: mount
+  };
+})(window);
+
+(function () {
+  'use strict';
+  window.CargoCore.initEmbedMode();
+  var soundBtn = document.getElementById('sound-toggle');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () { window.CargoCore.toggleSound(soundBtn); });
+  }
+  var root = document.getElementById('game-root');
+  window.CargoGames["praktijkproef"].mount(root, {});
+})();
+  </script>
+</body>
+</html>

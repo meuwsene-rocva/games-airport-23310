@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='Arial' font-size='15' font-weight='700'%3ECA%3C/text%3E%3C/svg%3E" />
+  <title>Oefening 4: KPI-bewaking & dienstoverdracht — CargoHub Noordveld | MBO College Airport</title>
+  
+  
+  
+  <style>
+:root {
+  --roc-text: #36404D;
+  --roc-muted: #5C6775;
+  --roc-bg: #F4F5F7;
+  --roc-surface: #FFFFFF;
+  --roc-border: #D9E0E8;
+  --roc-primary: #E4002B;
+  --roc-primary-hover: #C10D1A;
+  --roc-logo-red: #ED1A3B;
+
+  /* Vaktechnische kleurcodes (strikt gescheiden van merkkleuren) */
+  --tech-wide: #1D4E89;
+  --tech-wide-bg: #E8F1FA;
+  --tech-wide-border: #9DC0E6;
+  --tech-std: #475569;
+  --tech-std-bg: #EEF2F6;
+  --tech-ok: #166534;
+  --tech-ok-bg: #E7F6EE;
+  --tech-ok-border: #86EFAC;
+  --tech-warn: #92400E;
+  --tech-warn-bg: #FEF3C7;
+  --tech-warn-border: #FCD34D;
+  --tech-safety: #9A3412;
+  --tech-safety-bg: #FFF1EB;
+  --tech-safety-border: #EA580C;
+  --tech-focus: #1D4E89;
+  --radius: 10px;
+  --shadow: 0 2px 10px rgba(54, 64, 77, 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--roc-bg);
+  color: var(--roc-text);
+  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.46;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 3px solid var(--tech-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Compacte, niet-sticky header op wit met voldoende vrije ruimte rond het collegelogo */
+.site-header {
+  background: var(--roc-surface);
+  border-bottom: 1px solid var(--roc-border);
+  padding: 10px 18px;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.college-logo-wrap {
+  background: #FFFFFF;
+  padding: 4px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.college-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  object-fit: contain;
+}
+
+.brand-meta {
+  border-left: 1px solid var(--roc-border);
+  padding-left: 14px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 0;
+  color: var(--roc-text);
+}
+
+.brand-sub {
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  margin: 2px 0 0;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Main container */
+.app-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14px 18px 26px;
+}
+
+/* Embed-mode (?embed=true of iframe) */
+body.is-embed .site-footer,
+body.is-embed .embed-hide {
+  display: none !important;
+}
+
+body.is-embed .site-header {
+  padding: 7px 12px;
+}
+
+body.is-embed .college-logo {
+  height: 36px;
+}
+
+body.is-embed .app-main {
+  padding: 10px 12px 16px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-surface);
+  color: var(--roc-text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background: #ECEFF3;
+  border-color: #B9C4D0;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--roc-primary);
+  border-color: var(--roc-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--roc-primary-hover);
+  border-color: var(--roc-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide-border);
+  color: var(--tech-wide);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #D8E8F8;
+  border-color: var(--tech-wide);
+}
+
+.btn-active-tool {
+  background: var(--tech-wide);
+  border-color: var(--tech-wide);
+  color: #FFFFFF;
+}
+
+.btn-active-tool:hover:not(:disabled) {
+  background: #163E6F;
+  border-color: #163E6F;
+}
+
+.btn-practice {
+  background: var(--tech-warn-bg);
+  border-color: #D97706;
+  color: var(--tech-warn);
+}
+
+.btn-small {
+  min-height: 36px;
+  padding: 5px 11px;
+  font-size: 0.85rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  background: var(--tech-std-bg);
+  color: var(--tech-std);
+  border: 1px solid var(--roc-border);
+}
+
+.badge-wide {
+  background: var(--tech-wide-bg);
+  color: var(--tech-wide);
+  border-color: #B6D2F0;
+}
+
+.badge-ok {
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+  border-color: var(--tech-ok-border);
+}
+
+.badge-warn {
+  background: var(--tech-warn-bg);
+  color: var(--tech-warn);
+  border-color: var(--tech-warn-border);
+}
+
+.badge-safety {
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+  border-color: #FDBA74;
+}
+
+/* Cards */
+.card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 15px;
+}
+
+.card-tight {
+  padding: 12px 14px;
+}
+
+/* Menu panorama hero */
+.menu-panorama {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.menu-panorama-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .menu-panorama-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu-hero-copy {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-hero-copy h1 {
+  margin: 6px 0;
+  font-size: 1.38rem;
+  line-height: 1.25;
+}
+
+.menu-hero-copy p {
+  margin: 0;
+  color: var(--roc-muted);
+  font-size: 0.94rem;
+}
+
+.menu-quick-strip {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.quick-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--roc-text);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.quick-tile:hover {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide);
+  color: var(--tech-wide);
+}
+
+.quick-tile .qt-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--tech-wide);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+}
+
+.quick-tile.done .qt-num {
+  background: var(--tech-ok);
+}
+
+.menu-hero-visual {
+  background: #EDF2F7;
+  border-left: 1px solid var(--roc-border);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .menu-hero-visual {
+    border-left: 0;
+    border-top: 1px solid var(--roc-border);
+  }
+}
+
+.menu-hero-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.game-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.game-card.exam-card {
+  border: 2px solid var(--tech-wide);
+}
+
+.game-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.game-card h2 {
+  margin: 6px 0 5px;
+  font-size: 1.08rem;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--roc-muted);
+}
+
+.game-card-meta {
+  font-size: 0.82rem;
+  color: var(--roc-muted);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   Rustige 2-koloms werkplek (~68% interactief werkbeeld + ~32% zijbalk)
+   ============================================================ */
+.bench-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(290px, 0.92fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.bench-layout.zoomed {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 980px) {
+  .bench-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bench-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bench-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Compacte bovenste instructie- & feedbackbalk direct boven de SVG-werkplek */
+.live-banner {
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow);
+}
+
+.live-banner.kind-info {
+  border-color: var(--tech-wide-border);
+  background: #F6FAFF;
+}
+
+.live-banner.kind-ok {
+  border-color: var(--tech-ok-border);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.live-banner.kind-warn {
+  border-color: var(--tech-warn-border);
+  background: var(--tech-warn-bg);
+  color: var(--tech-warn);
+}
+
+.live-banner.kind-safety {
+  border: 2px solid var(--tech-safety-border);
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+}
+
+.live-banner-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.live-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.live-banner-msg {
+  font-size: 0.9rem;
+  color: var(--roc-text);
+}
+
+.live-banner.kind-safety .live-banner-msg {
+  color: var(--tech-safety);
+}
+
+.hint-box {
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px dashed currentColor;
+  color: var(--roc-text);
+  font-size: 0.87rem;
+}
+
+/* Proefstand banner (telt niet mee voor score) */
+.practice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--tech-warn-bg);
+  border: 1.5px solid #D97706;
+  color: var(--tech-warn);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Interactive SVG Stage */
+.stage-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--roc-border);
+  font-size: 0.83rem;
+}
+
+.stage-title {
+  font-weight: 700;
+  color: var(--roc-text);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.svg-stage {
+  background: #EFF3F8;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Interactive SVG elements & smooth animations */
+.svg-hit {
+  cursor: pointer;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.svg-hit:hover {
+  filter: brightness(0.96);
+}
+
+.svg-hit:focus-visible {
+  outline: none;
+}
+
+.svg-hit:focus-visible rect,
+.svg-hit:focus-visible circle {
+  stroke: #1D4E89;
+  stroke-width: 3;
+}
+
+.svg-move {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.svg-bar {
+  transition: width 0.35s ease, fill 0.25s ease;
+}
+
+@keyframes safetyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+.safety-pulse {
+  animation: safetyPulse 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-move, .svg-bar { transition: none; }
+  .safety-pulse { animation: none; }
+}
+
+/* Tool & Control Tray direct onder de SVG */
+.tool-tray {
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--roc-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tray-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tray-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--roc-text);
+  margin: 0;
+}
+
+/* Sidebar components */
+.side-card {
+  background: var(--roc-surface);
+  border: 1px solid var(--roc-border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+}
+
+.side-card h1 {
+  margin: 5px 0 6px;
+  font-size: 1.08rem;
+  line-height: 1.28;
+}
+
+.side-lead {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--roc-muted);
+}
+
+.safety-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: var(--tech-safety-bg);
+  border: 1px solid #FDBA74;
+  color: var(--tech-safety);
+  font-size: 0.83rem;
+}
+
+.step-checklist {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--roc-border);
+  background: var(--roc-bg);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--roc-muted);
+}
+
+.step-item.active {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide);
+  color: var(--tech-wide);
+}
+
+.step-item.done {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok);
+}
+
+.step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  border: 1px solid currentColor;
+  flex-shrink: 0;
+}
+
+.step-item.active .step-dot {
+  background: var(--tech-wide);
+  color: #FFFFFF;
+  border-color: var(--tech-wide);
+}
+
+.step-item.done .step-dot {
+  background: var(--tech-ok);
+  color: #FFFFFF;
+  border-color: var(--tech-ok);
+}
+
+.stat-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Accordion hulp & vaktaal */
+.help-accordion summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--tech-wide);
+  padding: 4px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.help-accordion summary::-webkit-details-marker { display: none; }
+
+.help-accordion-body {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--roc-border);
+  font-size: 0.84rem;
+  color: var(--roc-text);
+}
+
+.help-accordion-body h3 {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--tech-wide);
+}
+
+.help-accordion-body ol,
+.help-accordion-body ul {
+  margin: 0 0 8px;
+  padding-left: 17px;
+}
+
+.help-accordion-body li { margin-bottom: 3px; }
+
+/* Interactive inputs, tiles, tokens */
+.measure-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.measure-controls input[type="range"] {
+  flex: 1;
+  min-width: 140px;
+  accent-color: var(--tech-wide);
+  height: 30px;
+}
+
+.measure-readout {
+  font-size: 1.05rem;
+  font-weight: 700;
+  min-width: 78px;
+  text-align: center;
+  padding: 5px 9px;
+  background: var(--tech-wide-bg);
+  border: 1.5px solid var(--tech-wide);
+  border-radius: 7px;
+  color: var(--tech-wide);
+}
+
+.drag-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--tech-wide);
+  background: var(--tech-wide-bg);
+  color: var(--tech-wide);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: grab;
+  user-select: none;
+}
+
+.drag-token.selected {
+  background: var(--tech-wide);
+  color: #FFFFFF;
+}
+
+.drag-token.placed {
+  border-color: var(--tech-ok);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 8px;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px 12px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  line-height: 1.36;
+  background: var(--roc-surface);
+  border: 1.5px solid var(--roc-border);
+}
+
+.choice-btn.selected,
+.choice-btn[aria-pressed="true"] {
+  border-color: var(--tech-wide);
+  background: var(--tech-wide-bg);
+  color: var(--roc-text);
+  font-weight: 600;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--roc-text);
+}
+
+.field input, .field select {
+  min-height: 40px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  border: 1.5px solid #B9C4D0;
+  background: #FFFFFF;
+  font-size: 0.9rem;
+}
+
+/* Source tabs */
+.source-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.source-panel {
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.87rem;
+}
+
+.source-panel ul {
+  margin: 5px 0 0;
+  padding-left: 17px;
+}
+
+/* Handover note cards */
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.note-card {
+  border: 1.5px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.86rem;
+}
+
+.note-card.pinned {
+  border-color: var(--tech-wide);
+  background: #F4F9FF;
+}
+
+.note-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--tech-wide);
+  flex-shrink: 0;
+}
+
+/* Slot timeline grid (compact tactile table under SVG in Oef 1) */
+.slot-matrix {
+  display: grid;
+  grid-template-columns: 112px repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 560px) {
+  .slot-matrix {
+    grid-template-columns: 86px repeat(3, minmax(0, 1fr));
+    font-size: 0.76rem;
+  }
+}
+
+.slot-head {
+  font-weight: 700;
+  text-align: center;
+  padding: 5px 4px;
+  background: var(--roc-bg);
+  border-radius: 6px;
+}
+
+.dock-row-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--tech-std-bg);
+  border: 1px solid var(--roc-border);
+  font-weight: 700;
+}
+
+.dock-row-label.wide {
+  background: var(--tech-wide-bg);
+  border-color: var(--tech-wide-border);
+  color: var(--tech-wide);
+}
+
+.dock-cell {
+  min-height: 42px;
+  border-radius: 7px;
+  border: 1.5px dashed #B9C4D0;
+  background: #FFFFFF;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.dock-cell:hover:not(:disabled) {
+  border-color: var(--tech-wide);
+  background: #F4F9FF;
+}
+
+.dock-cell.fixed {
+  border-style: solid;
+  border-color: #CBD5E1;
+  background: #E2E8F0;
+  color: #475569;
+}
+
+.dock-cell.assigned {
+  border-style: solid;
+  border-color: var(--tech-ok);
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+}
+
+.dock-cell.conflict {
+  border-style: solid;
+  border-color: var(--tech-safety-border);
+  background: var(--tech-safety-bg);
+  color: var(--tech-safety);
+}
+
+/* Sim log */
+.sim-log {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sim-event {
+  border-radius: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--roc-border);
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+}
+
+.sim-event.pass {
+  background: var(--tech-ok-bg);
+  border-color: var(--tech-ok-border);
+  color: var(--tech-ok);
+}
+
+.sim-event.fail {
+  background: var(--tech-safety-bg);
+  border-color: var(--tech-safety-border);
+  color: var(--tech-safety);
+}
+
+/* Certificate (2x2 balanced grid) */
+.certificate-wrap {
+  background: #FFFFFF;
+  border: 2px solid var(--roc-text);
+  border-radius: 12px;
+  padding: 26px;
+  margin-top: 12px;
+  box-shadow: var(--shadow);
+}
+
+.cert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-bottom: 2px solid var(--roc-border);
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.cert-logo-box {
+  background: #FFFFFF;
+  padding: 4px;
+}
+
+.cert-logo-box img {
+  height: 52px;
+  width: auto;
+  aspect-ratio: 176 / 79;
+  display: block;
+}
+
+.cert-badge {
+  background: var(--tech-ok-bg);
+  color: var(--tech-ok);
+  border: 1.5px solid var(--tech-ok-border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.cert-title {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+@media (max-width: 560px) {
+  .cert-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cert-cell {
+  background: var(--roc-bg);
+  border: 1px solid var(--roc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+.cert-name-input {
+  width: 100%;
+  max-width: 380px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--tech-wide);
+  border-radius: 8px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  background: #FFFFFF;
+}
+
+.cert-print-name {
+  display: none;
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin: 6px 0 0;
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Footer */
+.site-footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 18px 22px;
+  font-size: 0.81rem;
+  color: var(--roc-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Print styles voor oefencertificaat */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-header,
+  .site-footer,
+  .no-print,
+  .bench-layout {
+    display: none !important;
+  }
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .certificate-wrap {
+    display: block !important;
+    border: 2px solid #36404D !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+  .cert-name-input { display: none !important; }
+  .cert-print-name { display: block !important; }
+}
+
+  </style>
+<style>:focus-visible{outline:3px solid #005297;outline-offset:3px;box-shadow:0 0 0 3px #fff} #sl-docent[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}</style></head>
+<body><style>@media print{#sl-docent{display:none!important}}</style><div id="sl-docent" hidden style="box-sizing:border-box;width:100%;flex:0 0 auto;background:#f6f8fa;color:#142942;line-height:1.5;text-align:center;padding:6px 12px;border-bottom:1px solid #dee4ee;font:600 14px/1.5 system-ui,sans-serif"><a href="./" style="color:#134677;text-decoration:underline;font:inherit">Alle oefeningen</a><a href="embedcodes.html" style="color:#134677;text-decoration:underline;font:inherit;margin-inline:12px">Canvas-embedcodes en links</a></div><script>if(window.top===window.self&&new URLSearchParams(location.search).get('embed')!=='true')document.getElementById('sl-docent').hidden=false;</script>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="college-logo-wrap">
+          <img class="college-logo" src="data:image/png;base64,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" alt="MBO College Airport" width="176" height="79" />
+        </div>
+        <div class="brand-meta">
+          <p class="brand-title">CargoHub Noordveld — Logistiek supervisor</p>
+          <p class="brand-sub">KD 23310 · P2 Logistiek supervisor (25776, niv. 4) · B1-K1-W2 (p. 9)</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn btn-small" id="sound-toggle" aria-pressed="true">🔊 Geluid aan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="game-root" aria-live="polite"></main>
+
+  <footer class="site-footer">
+    <span>MBO College Airport · ROC van Amsterdam · KD 23310 (P2 25776, niveau 4)</span>
+    <span>Fictieve oefenomgeving CargoHub Noordveld · Zelfstandige oefening</span>
+  </footer>
+
+  <script>
+window.CARGO_LOGO_URI = "data:image/png;base64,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";
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEY = 'kd23310_cargohub_progress_v1';
+
+  const Core = {
+    soundEnabled: true,
+    audioCtx: null,
+    isEmbed: false,
+
+    initEmbedMode() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      const params = new URLSearchParams(window.location.search);
+      this.isEmbed = inIframe || params.get('embed') === 'true';
+      if (this.isEmbed) {
+        document.body.classList.add('is-embed');
+      }
+      return this.isEmbed;
+    },
+
+    beep(kind) {
+      if (!this.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!this.audioCtx) this.audioCtx = new AudioCtx();
+        if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
+        const osc = this.audioCtx.createOscillator();
+        const gain = this.audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(this.audioCtx.destination);
+        const now = this.audioCtx.currentTime;
+        if (kind === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.setValueAtTime(660, now + 0.08);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === 'safety') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.setValueAtTime(220, now + 0.11);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(360, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+      } catch (e) {
+        // Optional sound
+      }
+    },
+
+    toggleSound(btn) {
+      this.soundEnabled = !this.soundEnabled;
+      if (btn) {
+        btn.setAttribute('aria-pressed', String(this.soundEnabled));
+        btn.textContent = this.soundEnabled ? '🔊 Geluid aan' : '🔇 Geluid uit';
+      }
+    },
+
+    shuffle(list, seed) {
+      const arr = list.slice();
+      let s = (seed || 1) * 9301 + 49297;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    },
+
+    escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    },
+
+    saveProgress(gameId, data) {
+      try {
+        const cur = this.loadAllProgress();
+        cur[gameId] = Object.assign({ updated: new Date().toISOString() }, data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cur));
+      } catch (e) { /* ignore storage errors */ }
+    },
+
+    loadAllProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    },
+
+    bindSvgClicks(root, selector, handler) {
+      root.querySelectorAll(selector).forEach(function (el) {
+        el.addEventListener('click', function () { handler(el); });
+        el.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            handler(el);
+          }
+        });
+      });
+    },
+
+    renderLiveBanner(el, opts) {
+      if (!el || !opts) return;
+      const kind = opts.kind || 'info';
+      const icon = kind === 'ok' ? '✔' : (kind === 'safety' ? '⚠' : (kind === 'warn' ? '✖' : '▶'));
+      el.className = 'live-banner kind-' + kind;
+      const hintId = 'hint_' + Math.random().toString(36).slice(2, 8);
+      let html =
+        '<div class="live-banner-row">' +
+          '<div class="live-banner-head"><span aria-hidden="true">' + icon + '</span><span>' + this.escapeHtml(opts.title) + '</span></div>' +
+          (opts.hint ? '<button type="button" class="btn btn-small" data-hint-toggle="' + hintId + '" aria-expanded="false">💡 Hint tonen</button>' : '') +
+        '</div>' +
+        '<div class="live-banner-msg">' + this.escapeHtml(opts.message) + '</div>' +
+        (opts.hint ? '<div id="' + hintId + '" class="hint-box" hidden>' + this.escapeHtml(opts.hint) + '</div>' : '');
+      el.innerHTML = html;
+      const toggleBtn = el.querySelector('[data-hint-toggle]');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const target = document.getElementById(toggleBtn.getAttribute('data-hint-toggle'));
+          const open = target.hidden;
+          target.hidden = !open;
+          toggleBtn.setAttribute('aria-expanded', String(open));
+          toggleBtn.textContent = open ? '💡 Hint verbergen' : '💡 Hint tonen';
+        });
+      }
+    }
+  };
+
+  global.CargoCore = Core;
+})(window);
+
+(function (global) {
+  'use strict';
+
+  /* Gegevens los in Dienstlogboek, realistische logistieke afleiders en geanimeerde opvolgertoets met Daan. */
+  const VARIANTS = [
+    {
+      id: 'A',
+      opvolger: 'Daan',
+      dienstLabel: 'Ochtend → Middagdienst (15:00)',
+      incCode: 'INC-412',
+      kratNr: 'Krat #4',
+      wachtvak: 'W2',
+      inhaalSlot: '15:15',
+      inhaalRit: 'EX-439',
+      gebruikteUren: 27,
+      beschikbareUren: 32,
+      kpiBezettingPct: 84,
+      gemDoorloopMin: 57,
+      normDoorloopMin: 45,
+      kpiAfwijkingMin: 12,
+      logboek: [
+        '11:45 — Verplaatste rit GR-205 op Dock 2 volledig gelost en vrijgegeven in WMS (afgerond).',
+        '12:11 — Incident INC-412: beschadigde Krat #4 (EX-412) geblokkeerd geplaatst in Wachtvak W2 in afwachting van klantbesluit.',
+        '13:20 — Vertraagde tentoonstellingsrit EX-439 krijgt gereserveerd inhaalslot om 15:15 op Breed dock 3.',
+        '14:10 — Planning middag: extra dockregistratie inzetten bij Breed dock 3 tussen 15:00 en 15:30.',
+        '14:35 — Dagstand KPI’s: 27 van 32 dockuren gebruikt; gemiddelde doorlooptijd 57 min (norm 45 min).'
+      ],
+      items: [
+        { id: 'slot', critical: true, safety: false, label: 'Gereserveerd inhaalslot voor vertraagde tentoonstellingsrit (' + 'EX-439)', detailLabel: 'Tijdstip Breed dock 3 (uit logboek)', correctDetail: '15:15', detailOpts: ['15:00', '15:15', '15:30', '15:45'] },
+        { id: 'damage', critical: true, safety: true, label: 'Open schadeblokkade incidentlog (' + 'INC-412) — niet vrijgeven vóór klantbesluit', detailLabel: 'Locatie geblokkeerde krat', correctDetail: 'W2', detailOpts: ['W1', 'W2', 'W3', 'Dock 3'] },
+        { id: 'kpi', critical: true, safety: false, label: 'KPI-rapportage middagstart: doorlooptijdafwijking en bezetting melden', detailLabel: 'Doorlooptijdafwijking boven norm', correctDetail: '+12 min', detailOpts: ['+6 min', '+9 min', '+12 min', '+16 min'] },
+        { id: 'team', critical: true, safety: false, label: 'Teamrooster 15:00–15:30: extra dockregistratie toewijzen tijdens inhaalpiek', detailLabel: 'Focusdock bezetting', correctDetail: 'Dock 3', detailOpts: ['Dock 1', 'Dock 2', 'Dock 3', 'Dock 4'] },
+        { id: 'noise1', critical: false, safety: false, label: 'Rit NL-104 (Dock 1, 10:30) — volledig gelost en zonder afwijkingen afgemeld in WMS' },
+        { id: 'noise2', critical: false, safety: false, label: 'Verzoek periodieke magazijntelling gepland voor volgende week dinsdag' },
+        { id: 'noise3', critical: false, safety: false, label: 'Verplaatste rit GR-205 (Dock 2) — om 11:45 compleet vrijgegeven en vertrokken' }
+      ],
+      simChecks: [
+        { time: '15:05', short: 'Aankomst EX-439 (poort)', title: 'Aankomst rit EX-439 bij poort', passText: 'Daan ziet het gereserveerde slot (15:15) op Breed dock 3 en stuurt de truck zonder wachttijd door.', failText: 'Daan mist het juiste tijdstip voor Breed dock 3 en laat een standaardtruck op Dock 3 rijden → opstopping!' },
+        { time: '15:15', short: 'Controle Wachtvak W2', title: 'Medewerker wil Wachtvak W2 leegrijden', passText: 'Daan blokkeert vrijgave direct op basis van INC-412 en voorkomt dat beschadigde Krat #4 meegaat.', failText: 'Geen juiste melding van geblokkeerde Krat #4 in W2 → risico op onveilige vrijgave!' },
+        { time: '15:30', short: 'Startoverleg & KPI’s', title: 'Startoverleg met team & manager', passText: 'Daan rapporteert de +12 min doorlooptijdafwijking en zet op tijd extra dockregistratie in op Dock 3.', failText: 'Daan mist de juiste KPI-afwijking of dockfocus voor 15:00–15:30 en raakt opnieuw achter op schema.' }
+      ]
+    },
+    {
+      id: 'B',
+      opvolger: 'Daan',
+      dienstLabel: 'Ochtend → Middagdienst (15:00)',
+      incCode: 'INC-418',
+      kratNr: 'Krat #3',
+      wachtvak: 'W2',
+      inhaalSlot: '15:30',
+      inhaalRit: 'EX-447',
+      gebruikteUren: 24,
+      beschikbareUren: 32,
+      kpiBezettingPct: 75,
+      gemDoorloopMin: 61,
+      normDoorloopMin: 45,
+      kpiAfwijkingMin: 16,
+      logboek: [
+        '12:12 — Verplaatste rit GR-214 (Dock 4) volledig verwerkt en vertrokken (afgerond).',
+        '12:30 — Incident INC-418: beschadigde Krat #3 (EX-418) geblokkeerd in Wachtvak W2 tot herverpakking gereed is.',
+        '13:45 — Vertraagde tentoonstellingsrit EX-447 ingepland op gereserveerd inhaalslot om 15:30 op Breed dock 3.',
+        '14:15 — Roosterafspraak 15:00–15:45: extra dockregistratie concentreren op Breed dock 3.',
+        '14:40 — Dagstand KPI’s: 24 van 32 dockuren gebruikt; gemiddelde doorlooptijd 61 min (norm 45 min).'
+      ],
+      items: [
+        { id: 'slot', critical: true, safety: false, label: 'Gereserveerd inhaalslot voor vertraagde tentoonstellingsrit (EX-447)', detailLabel: 'Tijdstip Breed dock 3 (uit logboek)', correctDetail: '15:30', detailOpts: ['15:00', '15:15', '15:30', '16:00'] },
+        { id: 'damage', critical: true, safety: true, label: 'Open schadeblokkade incidentlog (INC-418) — herverpakking afronden vóór vrijgave', detailLabel: 'Locatie geblokkeerde krat', correctDetail: 'W2', detailOpts: ['W1', 'W2', 'W3', 'Dock 4'] },
+        { id: 'kpi', critical: true, safety: false, label: 'KPI-rapportage middagstart: doorlooptijdafwijking en bezetting melden', detailLabel: 'Doorlooptijdafwijking boven norm', correctDetail: '+16 min', detailOpts: ['+8 min', '+12 min', '+16 min', '+20 min'] },
+        { id: 'team', critical: true, safety: false, label: 'Teamrooster 15:00–15:45: extra dockregistratie toewijzen tijdens inhaalpiek', detailLabel: 'Focusdock bezetting', correctDetail: 'Dock 3', detailOpts: ['Dock 1', 'Dock 2', 'Dock 3', 'Dock 4'] },
+        { id: 'noise1', critical: false, safety: false, label: 'Rit NL-122 (Dock 1, 10:45) — zonder afwijkingen afgehandeld en afgemeld' },
+        { id: 'noise2', critical: false, safety: false, label: 'Leveranciersbezoek magazijnstellingen gepland voor over twee weken' },
+        { id: 'noise3', critical: false, safety: false, label: 'Verplaatste rit GR-214 (Dock 4) — om 12:12 compleet vrijgegeven in WMS' }
+      ],
+      simChecks: [
+        { time: '15:05', short: 'Slot EX-447 (Breed dock)', title: 'Planning Breed dock 3 controleren', passText: 'Daan houdt Breed dock 3 vrij voor 15:30 (EX-447) en voorkomt een nieuwe dockbotsing.', failText: 'Daan kent het inhaalslot van 15:30 niet en boekt een reguliere rit op Breed dock 3.' },
+        { time: '15:15', short: 'Controle Wachtvak W2', title: 'Controle op Wachtvak W2', passText: 'Daan herkent INC-418 voor Krat #3 in W2 en houdt de blokkade actief.', failText: 'Krat #3 in W2 ontbreekt op het bord → beschadigde lading dreigt zonder controle mee te gaan!' },
+        { time: '15:30', short: 'Startoverleg & KPI’s', title: 'Middagstart & KPI-rapportage', passText: 'Daan rapporteert de +16 min uitloop nauwkeurig en heeft de bezetting op Dock 3 op orde.', failText: 'Daan mist de juiste KPI-afwijking of dockfocus voor de middagploeg.' }
+      ]
+    },
+    {
+      id: 'C',
+      opvolger: 'Daan',
+      dienstLabel: 'Ochtend → Middagdienst (15:00)',
+      incCode: 'INC-425',
+      kratNr: 'Krat #5',
+      wachtvak: 'W3',
+      inhaalSlot: '15:10',
+      inhaalRit: 'EX-460',
+      gebruikteUren: 29,
+      beschikbareUren: 32,
+      kpiBezettingPct: 91,
+      gemDoorloopMin: 54,
+      normDoorloopMin: 45,
+      kpiAfwijkingMin: 9,
+      logboek: [
+        '11:38 — Verplaatste rit GR-229 (Dock 1) compleet verwerkt en afgemeld in WMS (afgerond).',
+        '11:50 — Incident INC-425: beschadigde Krat #5 (EX-425) geblokkeerd in Wachtvak W3 in afwachting van akkoord manager.',
+        '13:30 — Vertraagde tentoonstellingsrit EX-460 krijgt gereserveerd inhaalslot om 15:10 op Breed dock 3.',
+        '14:20 — Roosterafspraak 15:00–15:30: piekondersteuning inzetten op Breed dock 3.',
+        '14:40 — Dagstand KPI’s: 29 van 32 dockuren gebruikt; gemiddelde doorlooptijd 54 min (norm 45 min).'
+      ],
+      items: [
+        { id: 'slot', critical: true, safety: false, label: 'Gereserveerd inhaalslot voor vertraagde tentoonstellingsrit (EX-460)', detailLabel: 'Tijdstip Breed dock 3 (uit logboek)', correctDetail: '15:10', detailOpts: ['15:10', '15:25', '15:40', '16:00'] },
+        { id: 'damage', critical: true, safety: true, label: 'Open schadeblokkade incidentlog (INC-425) — wacht op akkoord manager/klant', detailLabel: 'Locatie geblokkeerde krat', correctDetail: 'W3', detailOpts: ['W1', 'W2', 'W3', 'Dock 2'] },
+        { id: 'kpi', critical: true, safety: false, label: 'KPI-rapportage middagstart: doorlooptijdafwijking en bezetting melden', detailLabel: 'Doorlooptijdafwijking boven norm', correctDetail: '+9 min', detailOpts: ['+5 min', '+9 min', '+12 min', '+15 min'] },
+        { id: 'team', critical: true, safety: false, label: 'Teamrooster 15:00–15:30: piekondersteuning toewijzen tijdens inhaalpiek', detailLabel: 'Focusdock bezetting', correctDetail: 'Dock 3', detailOpts: ['Dock 1', 'Dock 2', 'Dock 3', 'Dock 4'] },
+        { id: 'noise1', critical: false, safety: false, label: 'Rit NL-135 (Dock 1, 10:15) — afgerond en zonder afwijkingen afgemeld' },
+        { id: 'noise2', critical: false, safety: false, label: 'Jaarlijkse evaluatie transportcontract gepland voor volgende maand' },
+        { id: 'noise3', critical: false, safety: false, label: 'Verplaatste rit GR-229 (Dock 1) — om 11:38 volledig vrijgegeven' }
+      ],
+      simChecks: [
+        { time: '15:05', short: 'Aankomst EX-460 (poort)', title: 'Aankomst rit EX-460 bij poort', passText: 'Daan wijst Breed dock 3 (15:10) direct toe aan EX-460.', failText: 'Daan mist het tijdstip 15:10 op Breed dock 3 → wachtrij bij de poort!' },
+        { time: '15:15', short: 'Controle Wachtvak W3', title: 'Controle op Wachtvak W3', passText: 'Daan ziet INC-425 voor Krat #5 in W3 en voorkomt onbedoelde vrijgave.', failText: 'Zonder juiste melding over Krat #5 in W3 dreigt de beschadigde krat ongemerkt mee te gaan!' },
+        { time: '15:30', short: 'Startoverleg & KPI’s', title: 'Middagstart & KPI-rapportage', passText: 'Daan rapporteert +9 min afwijking en 91% bezetting en houdt de bezetting op Dock 3 strak.', failText: 'Daan mist de KPI-cijfers of dockfocus.' }
+      ]
+    }
+  ];
+
+  function renderHandoverWorkstationSVG(state, v) {
+    const kpiOk = state.stepDone[0];
+    const pctFill = kpiOk ? v.kpiBezettingPct : 0;
+    const gaugeCircum = 2 * Math.PI * 28;
+    const gaugeDash = ((pctFill / 100) * gaugeCircum).toFixed(1);
+
+    const pinnedSlots = [
+      { id: 'slot', title: '1. Inhaalslot Dock 3', val: state.selectedItems.slot ? (state.itemDetails.slot || 'Kies tijdstip') : 'Leeg magneetvak' },
+      { id: 'damage', title: '2. Schadeblokkade', val: state.selectedItems.damage ? (v.kratNr + ' · ' + (state.itemDetails.damage || 'Kies vak')) : 'Leeg magneetvak' },
+      { id: 'kpi', title: '3. KPI-rapportage', val: state.selectedItems.kpi ? (state.itemDetails.kpi || 'Kies uitloop') : 'Leeg magneetvak' },
+      { id: 'team', title: '4. Teamfocus 15:00', val: state.selectedItems.team ? (state.itemDetails.team || 'Kies dock') : 'Leeg magneetvak' }
+    ];
+
+    const simNodes = v.simChecks.map((sc, i) => {
+      const x = 26 + i * 226;
+      const revealed = state.simResults && i < state.simStepShown;
+      const res = revealed ? state.simResults[i] : null;
+      const runningNow = state.simRunning && i === state.simStepShown;
+      let fill = '#FFFFFF';
+      let stroke = runningNow ? '#1D4E89' : '#CBD5E1';
+      let pillFill = runningNow ? '#1D4E89' : '#64748B';
+      let pillText = runningNow ? '▶ Daan controleert…' : 'Wacht op overdracht';
+      if (res) {
+        fill = res.pass ? '#E7F6EE' : '#FFF1EB';
+        stroke = res.pass ? '#166534' : '#EA580C';
+        pillFill = res.pass ? '#166534' : '#EA580C';
+        pillText = res.pass ? '✔ Daan kan verder' : '✖ Daan loopt vast';
+      }
+      return `
+        <g transform="translate(${x}, 272)">
+          <rect x="0" y="0" width="214" height="114" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${res || runningNow ? 2.2 : 1.3}" />
+          <rect x="10" y="10" width="54" height="22" rx="5" fill="#1D4E89" />
+          <text x="37" y="25" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">${sc.time}</text>
+          <text x="72" y="25" fill="#36404D" font-size="10.5" font-weight="700">Moment ${i + 1}/3</text>
+          <text x="10" y="50" fill="#36404D" font-size="10.5" font-weight="700">${sc.short}</text>
+          <text x="10" y="67" fill="#5C6775" font-size="9.5">${res ? (res.pass ? 'Overdracht compleet & helder' : 'Ontbrekend of fout kenmerk') : 'Wordt live getoetst om 15:00'}</text>
+          <rect x="10" y="80" width="194" height="24" rx="5" fill="${pillFill}" />
+          <text x="107" y="96" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${pillText}</text>
+        </g>`;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 720 404" role="img" aria-label="Hub KPI-monitor, magnetisch overdrachtsbord en geanimeerde opvolgertoets met Daan">
+        <rect x="0" y="0" width="720" height="404" rx="8" fill="#E6ECF3" />
+        <rect x="16" y="10" width="688" height="32" rx="6" fill="#1E293B" />
+        <text x="28" y="30" fill="#FFFFFF" font-size="12" font-weight="700">KPI-MONITOR &amp; OVERDRACHTSBORD · ${v.dienstLabel}</text>
+        <text x="692" y="30" text-anchor="end" fill="#93C5FD" font-size="11" font-weight="700">Opvolger: ${v.opvolger}</text>
+
+        <g transform="translate(18, 52)">
+          <rect x="0" y="0" width="320" height="190" rx="8" fill="#FFFFFF" stroke="${kpiOk ? '#166534' : '#CBD5E1'}" stroke-width="${kpiOk ? 2 : 1.3}" />
+          <text x="14" y="22" fill="#36404D" font-size="11.5" font-weight="700">Hub-KPI-monitor (14:45)</text>
+          <g transform="translate(64, 84)">
+            <circle cx="0" cy="0" r="28" fill="none" stroke="#E2E8F0" stroke-width="8" />
+            <circle cx="0" cy="0" r="28" fill="none" stroke="${kpiOk ? '#1D4E89' : '#94A3B8'}" stroke-width="8" stroke-dasharray="${gaugeDash} ${gaugeCircum.toFixed(1)}" transform="rotate(-90)" />
+            <text x="0" y="5" text-anchor="middle" fill="#1D4E89" font-size="13" font-weight="700">${kpiOk ? v.kpiBezettingPct + '%' : '? %'}</text>
+          </g>
+          <text x="112" y="68" fill="#36404D" font-size="11" font-weight="700">Dockbezetting</text>
+          <text x="112" y="85" fill="#5C6775" font-size="10.5">${v.gebruikteUren} gebruikt / ${v.beschikbareUren} beschikbaar</text>
+          <text x="112" y="102" fill="${kpiOk ? '#166534' : '#475569'}" font-size="10" font-weight="700">${kpiOk ? '✔ Gecontroleerd' : 'Bereken in stap 1'}</text>
+
+          <text x="14" y="136" fill="#36404D" font-size="11" font-weight="700">Doorlooptijd: ${v.gemDoorloopMin} min (norm ${v.normDoorloopMin} min)</text>
+          <rect x="14" y="146" width="290" height="16" rx="4" fill="#E2E8F0" />
+          <rect x="14" y="146" width="190" height="16" rx="4" fill="#1D4E89" />
+          <rect x="204" y="146" width="58" height="16" rx="4" fill="#D97706" />
+          <text x="14" y="178" fill="#92400E" font-size="10.5" font-weight="700">Afwijking: ${kpiOk ? '+' + v.kpiAfwijkingMin + ' min boven norm' : '? min'}</text>
+        </g>
+
+        <g transform="translate(352, 52)">
+          <rect x="0" y="0" width="352" height="190" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
+          <rect x="0" y="0" width="352" height="28" rx="7" fill="#334155" />
+          <text x="12" y="18" fill="#FFFFFF" font-size="11" font-weight="700">MAGNETISCH OVERDRACHTSBORD · 15:00</text>
+          ${pinnedSlots.map((sl, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const sx = 12 + col * 168;
+            const sy = 38 + row * 72;
+            const active = !!state.selectedItems[sl.id];
+            const dangerMissing = sl.id === 'damage' && !active && state.simResults && state.simStepShown >= 2;
+            return `
+              <g transform="translate(${sx}, ${sy})">
+                <rect x="0" y="0" width="158" height="62" rx="6" fill="${dangerMissing ? '#FFF1EB' : (active ? '#E8F1FA' : '#FFFFFF')}" stroke="${dangerMissing ? '#EA580C' : (active ? '#1D4E89' : '#CBD5E1')}" stroke-width="${active || dangerMissing ? 1.8 : 1.2}" stroke-dasharray="${active ? 'none' : '4 3'}" />
+                <circle cx="144" cy="12" r="5" fill="${active ? '#1D4E89' : '#CBD5E1'}" />
+                <text x="10" y="21" fill="#36404D" font-size="10.5" font-weight="700">${sl.title}</text>
+                <text x="10" y="42" fill="${dangerMissing ? '#9A3412' : (active ? '#1D4E89' : '#64748B')}" font-size="10" font-weight="${active || dangerMissing ? 700 : 500}">${sl.val}</text>
+              </g>`;
+          }).join('')}
+        </g>
+
+        <text x="26" y="262" fill="#36404D" font-size="11.5" font-weight="700">Live middagdienst-toets: volg opvolger ${v.opvolger} stap voor stap (15:05 → 15:15 → 15:30)</text>
+        ${simNodes}
+      </svg>`;
+  }
+
+  function mount(container, opts) {
+    opts = opts || {};
+    let variantIdx = opts.variantIdx || 0;
+    let zoomed = false;
+    let state = null;
+    let simTimers = [];
+
+    function clearSimTimers() {
+      simTimers.forEach(t => clearTimeout(t));
+      simTimers = [];
+    }
+
+    function initState() {
+      clearSimTimers();
+      const v = VARIANTS[variantIdx % VARIANTS.length];
+      state = {
+        v: v,
+        step: 0,
+        stepDone: [false, false, false],
+        errors: 0,
+        showLogbook: true,
+        kpiPctInput: '',
+        kpiDevInput: '',
+        selectedItems: {},
+        itemDetails: {},
+        simResults: null,
+        simStepShown: 0,
+        simRunning: false,
+        banner: {
+          kind: 'info',
+          title: 'Stap 1 — Bereken de twee dag-KPI’s uit de hub-monitor',
+          message: 'Bepaal zelf de dockbezetting (hele %) en de doorlooptijdafwijking in minuten. Gebruik zo nodig Hulp & vaktaal voor de formule.'
+        },
+        completed: false
+      };
+    }
+
+    initState();
+
+    function setBanner(b) {
+      state.banner = b;
+      global.CargoCore.renderLiveBanner(container.querySelector('[data-live-banner]'), b);
+    }
+
+    function updateStageAndStats() {
+      const stage = container.querySelector('[data-svg-stage]');
+      if (stage) stage.innerHTML = renderHandoverWorkstationSVG(state, state.v);
+      const errEl = container.querySelector('[data-err-count]');
+      if (errEl) errEl.textContent = String(state.errors);
+    }
+
+    function renderTray() {
+      const tray = container.querySelector('[data-tool-tray]');
+      if (!tray) return;
+      const v = state.v;
+
+      if (state.step === 0) {
+        tray.innerHTML = `
+          <div class="form-row">
+            <div class="field">
+              <label for="g4-pct">Bezettingsgraad docks (hele %)</label>
+              <input id="g4-pct" type="number" min="0" max="100" placeholder="%" value="${global.CargoCore.escapeHtml(state.kpiPctInput)}" />
+            </div>
+            <div class="field">
+              <label for="g4-dev">Doorlooptijdafwijking boven norm (min)</label>
+              <input id="g4-dev" type="number" min="0" max="120" placeholder="minuten" value="${global.CargoCore.escapeHtml(state.kpiDevInput)}" />
+            </div>
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-check-kpi>KPI’s vastleggen op monitor</button>
+          </div>
+        `;
+
+        tray.querySelector('#g4-pct').addEventListener('input', (e) => { state.kpiPctInput = e.target.value; });
+        tray.querySelector('#g4-dev').addEventListener('input', (e) => { state.kpiDevInput = e.target.value; });
+        tray.querySelector('[data-check-kpi]').addEventListener('click', () => {
+          const pct = Number(tray.querySelector('#g4-pct').value.trim());
+          const dev = Number(tray.querySelector('#g4-dev').value.trim());
+          state.kpiPctInput = tray.querySelector('#g4-pct').value.trim();
+          state.kpiDevInput = tray.querySelector('#g4-dev').value.trim();
+
+          if (pct !== v.kpiBezettingPct || dev !== v.kpiAfwijkingMin) {
+            state.errors += 1;
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'KPI-berekening klopt nog niet',
+              message: 'Onjuiste KPI’s geven je opvolger en manager een vertekend beeld van de drukte en doorlooptijd.',
+              hint: 'Bezetting = (' + v.gebruikteUren + ' ÷ ' + v.beschikbareUren + ') × 100 (afronden op hele %). Afwijking = ' + v.gemDoorloopMin + ' − ' + v.normDoorloopMin + '.'
+            });
+            return;
+          }
+
+          state.stepDone[0] = true;
+          state.step = 1;
+          global.CargoCore.beep('ok');
+          state.banner = {
+            kind: 'ok',
+            title: 'KPI’s vastgelegd (' + v.kpiBezettingPct + '% · +' + v.kpiAfwijkingMin + ' min)',
+            message: 'Raadpleeg het Dienstlogboek hieronder, prik exact de 4 open punten op het overdrachtsbord, vul per kaart het juiste kenmerk in en test opvolger ' + v.opvolger + '.'
+          };
+          render();
+        });
+      } else {
+        const shuffledItems = global.CargoCore.shuffle(v.items, variantIdx * 11 + 23);
+        const visibleEvents = state.simResults ? state.simResults.slice(0, state.simStepShown) : [];
+
+        tray.innerHTML = `
+          <div class="tray-row" style="justify-content:space-between;">
+            <span class="tray-label">📋 Dienstlogboek ochtenddienst (zoek hierin tijd, wachtvak, KPI &amp; focusdock op):</span>
+            <button type="button" class="btn btn-small" data-toggle-log>${state.showLogbook ? 'Verberg logboek' : 'Toon logboek'}</button>
+          </div>
+          <div class="source-panel" ${state.showLogbook ? '' : 'hidden'}>
+            <ul>
+              ${v.logboek.map(line => `<li>${line}</li>`).join('')}
+            </ul>
+          </div>
+
+          <p class="tray-label">📌 Kaartenbak — prik alleen de 4 openstaande punten op het overdrachtsbord (laat afgehandelde ritten/toekomstmeldingen weg):</p>
+          <div class="note-grid">
+            ${shuffledItems.map(it => {
+              const checked = !!state.selectedItems[it.id];
+              const detVal = state.itemDetails[it.id] || '';
+              return `
+                <div class="note-card ${checked ? 'pinned' : ''}">
+                  <label class="note-toggle">
+                    <input type="checkbox" data-ho-check="${it.id}" ${checked ? 'checked' : ''} />
+                    <span>${it.label}</span>
+                  </label>
+                  ${it.detailLabel && checked ? `
+                    <div class="field">
+                      <label for="det-${it.id}">${it.detailLabel}:</label>
+                      <select id="det-${it.id}" data-ho-det="${it.id}">
+                        <option value="">-- Kies waarde --</option>
+                        ${it.detailOpts.map(o => `<option value="${o}" ${detVal === o ? 'selected' : ''}>${o}</option>`).join('')}
+                      </select>
+                    </div>
+                  ` : ''}
+                </div>`;
+            }).join('')}
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-run-sim ${state.simRunning ? 'disabled' : ''}>▶ Overdragen &amp; opvolger ${v.opvolger} testen</button>
+          </div>
+          ${visibleEvents.length ? `
+            <div class="sim-log" aria-label="Resultaat opvolgertoets">
+              ${visibleEvents.map(r => `
+                <div class="sim-event ${r.pass ? 'pass' : 'fail'}">
+                  <strong style="min-width:44px;">${r.time}</strong>
+                  <div><strong>${r.pass ? '✔ ' : '✖ '}${r.title}:</strong> ${r.text}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        `;
+
+        tray.querySelector('[data-toggle-log]').addEventListener('click', () => {
+          state.showLogbook = !state.showLogbook;
+          renderTray();
+        });
+        tray.querySelectorAll('[data-ho-check]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            clearSimTimers();
+            state.simRunning = false;
+            state.selectedItems[cb.getAttribute('data-ho-check')] = cb.checked;
+            state.simResults = null;
+            state.simStepShown = 0;
+            renderTray();
+            updateStageAndStats();
+          });
+        });
+        tray.querySelectorAll('[data-ho-det]').forEach(sel => {
+          sel.addEventListener('change', () => {
+            state.itemDetails[sel.getAttribute('data-ho-det')] = sel.value;
+            updateStageAndStats();
+          });
+        });
+
+        tray.querySelector('[data-run-sim]').addEventListener('click', () => {
+          clearSimTimers();
+          const noisePicked = v.items.filter(it => !it.critical && state.selectedItems[it.id]);
+          const slotOk = !!state.selectedItems.slot && state.itemDetails.slot === v.inhaalSlot;
+          const damageOk = !!state.selectedItems.damage && state.itemDetails.damage === v.wachtvak;
+          const kpiOk = !!state.selectedItems.kpi && state.itemDetails.kpi === ('+' + v.kpiAfwijkingMin + ' min');
+          const teamOk = !!state.selectedItems.team && state.itemDetails.team === 'Dock 3';
+
+          const resultsArr = [
+            { time: v.simChecks[0].time, title: v.simChecks[0].title, pass: slotOk, text: slotOk ? v.simChecks[0].passText : v.simChecks[0].failText },
+            { time: v.simChecks[1].time, title: v.simChecks[1].title, pass: damageOk, text: damageOk ? v.simChecks[1].passText : v.simChecks[1].failText },
+            { time: v.simChecks[2].time, title: v.simChecks[2].title, pass: kpiOk && teamOk, text: (kpiOk && teamOk) ? v.simChecks[2].passText : v.simChecks[2].failText }
+          ];
+
+          state.simResults = resultsArr;
+          state.simStepShown = 1;
+          state.simRunning = true;
+          updateStageAndStats();
+          renderTray();
+
+          const finishSim = () => {
+            state.simRunning = false;
+            state.simStepShown = 3;
+            if (!damageOk) {
+              state.errors += 1;
+              updateStageAndStats();
+              renderTray();
+              global.CargoCore.beep('safety');
+              setBanner({
+                kind: 'safety',
+                title: 'VEILIGHEIDSBLOKKADE — Open schadeblokkade ontbreekt of verkeerde locatie',
+                message: 'Om 15:15 ziet ' + v.opvolger + ' ' + v.kratNr + ' (' + v.incCode + ') in Wachtvak ' + v.wachtvak + ' niet op het bord en dreigt beschadigde lading vrij te geven. Herstel het bord.',
+                hint: 'Vink het incidentlog-punt aan en selecteer Wachtvak ' + v.wachtvak + ' uit het Dienstlogboek.'
+              });
+              return;
+            }
+            if (!slotOk || !kpiOk || !teamOk || noisePicked.length > 0) {
+              state.errors += 1;
+              state.step = 2;
+              updateStageAndStats();
+              renderTray();
+              global.CargoCore.beep('err');
+              const msg = noisePicked.length > 0
+                ? 'Je hebt ' + noisePicked.length + ' afgehandelde/ruis-melding(en) op het bord gezet. Haal die weg zodat ' + v.opvolger + ' direct overzicht heeft.'
+                : 'Opvolger ' + v.opvolger + ' loopt vast op een ontbrekend of onjuist kenmerk uit het Dienstlogboek.';
+              setBanner({
+                kind: 'warn',
+                title: 'Opvolger ' + v.opvolger + ' kan nog niet foutloos verder',
+                message: msg,
+                hint: 'Controleer in het Dienstlogboek het exacte tijdstip (' + v.inhaalSlot + '), vak (' + v.wachtvak + '), KPI (+' + v.kpiAfwijkingMin + ' min) en focusdock (Dock 3), en laat afgehandelde ritten weg.'
+              });
+              return;
+            }
+
+            state.stepDone[1] = true;
+            state.stepDone[2] = true;
+            state.step = 2;
+            state.completed = true;
+            global.CargoCore.beep('ok');
+            global.CargoCore.saveProgress('oef4', { done: true, errors: state.errors, variant: v.id });
+            state.banner = {
+              kind: 'ok',
+              title: 'Oefening 4 behaald — ' + v.opvolger + ' doorloopt 15:05, 15:15 en 15:30 foutloos (B1-K1-W2)',
+              message: 'Jouw overdrachtsbord is feitelijk, volledig en ruisvrij. Klaar voor de zelfstandige praktijkproef!'
+            };
+            render();
+            if (opts.onComplete) opts.onComplete({ gameId: 'oef4', errors: state.errors });
+          };
+
+          // Stapsgewijze animatie 15:05 -> 15:15 -> 15:30 (vlot: 220ms + 220ms)
+          simTimers.push(setTimeout(() => {
+            state.simStepShown = 2;
+            updateStageAndStats();
+            renderTray();
+          }, 220));
+          simTimers.push(setTimeout(finishSim, 440));
+        });
+      }
+    }
+
+    function render() {
+      const v = state.v;
+      const steps = ['Dag-KPI’s berekenen op monitor', '4 open punten uit logboek prikken', 'Opvolgertoets met ' + v.opvolger + ' (15:00)'];
+
+      container.innerHTML = `
+        <div class="bench-layout ${zoomed ? 'zoomed' : ''}">
+          <div class="bench-main">
+            <div class="live-banner kind-info" data-live-banner role="status" aria-live="polite"></div>
+            <div class="stage-card">
+              <div class="stage-toolbar">
+                <span class="stage-title">📊 KPI-monitor &amp; Overdrachtsbord 15:00 · ${v.incCode} (Variant ${v.id})</span>
+                <button type="button" class="btn btn-small" data-zoom-btn aria-pressed="${zoomed}">${zoomed ? '⤡ Standaardweergave' : '⤢ Vergroten'}</button>
+              </div>
+              <div class="svg-stage" data-svg-stage>${renderHandoverWorkstationSVG(state, v)}</div>
+              <div class="tool-tray" data-tool-tray></div>
+            </div>
+          </div>
+
+          <aside class="bench-sidebar" aria-label="Opdracht en voortgang">
+            <div class="side-card">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-wide">B1-K1-W2 · KD p. 9</span>
+                <span class="badge">5–10 min</span>
+              </div>
+              <h1>KPI-bewaking &amp; dienstoverdracht</h1>
+              <p class="side-lead">Het is 14:45 bij <strong>CargoHub Noordveld</strong>. Bereken de dag-KPI’s, raadpleeg het dienstlogboek om het overdrachtsbord ruisvrij op te bouwen en toets live of <strong>${v.opvolger}</strong> verder kan.</p>
+              <div class="safety-strip" role="note">
+                <span aria-hidden="true">⚠</span>
+                <div><strong>Veiligheidsregel overdracht:</strong> Draag de open schadeblokkade (${v.kratNr} in ${v.wachtvak}) altijd met de juiste locatie over om onveilige vrijgave te voorkomen.</div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="stat-row">
+                <span class="stat-pill">Stap: <strong>${Math.min(state.step + 1, 3)} / 3</strong></span>
+                <span class="stat-pill">Fouten: <strong data-err-count>${state.errors}</strong></span>
+                <span class="stat-pill">Variant: <strong>${v.id}</strong></span>
+              </div>
+              <ol class="step-checklist">
+                ${steps.map((s, i) => `
+                  <li class="step-item ${state.stepDone[i] ? 'done' : (state.step === i ? 'active' : '')}">
+                    <span class="step-dot">${state.stepDone[i] ? '✔' : (i + 1)}</span>
+                    <span>${s}</span>
+                  </li>
+                `).join('')}
+              </ol>
+              <div class="action-bar" style="margin-top:10px;">
+                <button type="button" class="btn btn-small" data-restart-btn>↻ Opnieuw (nieuwe variant)</button>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <details class="help-accordion">
+                <summary><span>ℹ Hulp &amp; vaktaal</span><span aria-hidden="true">▾</span></summary>
+                <div class="help-accordion-body">
+                  <h3>Stappenplan &amp; formules</h3>
+                  <ol>
+                    <li>Bezettingsgraad (%) = (gebruikte dockuren ÷ beschikbare dockuren) × 100, afgerond op hele %.</li>
+                    <li>Doorlooptijdafwijking = gemiddelde doorlooptijd − norm (${v.normDoorloopMin} min).</li>
+                    <li>Haal de exacte tijd, wachtvaklocatie en focusdock uit het Dienstlogboek en laat reeds afgemelde ritten weg.</li>
+                  </ol>
+                  <h3>Vaktaal</h3>
+                  <ul>
+                    <li><strong>KPI:</strong> prestatie-indicator voor procesbewaking.</li>
+                    <li><strong>Overdrachtsbord:</strong> feitelijk overzicht zonder ruis waarmee de opvolger direct verder kan.</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </aside>
+        </div>
+      `;
+
+      container.querySelector('[data-zoom-btn]').addEventListener('click', () => { zoomed = !zoomed; render(); });
+      container.querySelector('[data-restart-btn]').addEventListener('click', () => {
+        variantIdx = (variantIdx + 1) % VARIANTS.length;
+        initState();
+        render();
+      });
+
+      setBanner(state.banner);
+      renderTray();
+    }
+
+    render();
+  }
+
+  global.CargoGames = global.CargoGames || {};
+  global.CargoGames.oef4 = {
+    id: 'oef4',
+    title: 'Oefening 4 — KPI-bewaking & dienstoverdracht',
+    code: 'B1-K1-W2 (KD p. 9)',
+    mount: mount
+  };
+})(window);
+
+(function () {
+  'use strict';
+  window.CargoCore.initEmbedMode();
+  var soundBtn = document.getElementById('sound-toggle');
+  if (soundBtn) {
+    soundBtn.addEventListener('click', function () { window.CargoCore.toggleSound(soundBtn); });
+  }
+  var root = document.getElementById('game-root');
+  window.CargoGames["oef4"].mount(root, {});
+})();
+  </script>
+</body>
+</html>
