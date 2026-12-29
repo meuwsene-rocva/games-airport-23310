@@ -5,9 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E4002B'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23fff' font-family='Arial' font-size='15' font-weight='700'%3ECA%3C/text%3E%3C/svg%3E" />
   <title>Oefening 4: KPI-bewaking & dienstoverdracht — CargoHub Noordveld | MBO College Airport</title>
-  
-  
-  
   <style>
 :root {
   --roc-text: #36404D;
@@ -1429,11 +1426,17 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
 (function (global) {
   'use strict';
 
-  /* Gegevens los in Dienstlogboek, realistische logistieke afleiders en geanimeerde opvolgertoets met Daan. */
+  /* Oefening 4 (Ronde 3) — B1-K1-W2 (KD p. 9):
+     Zichtbaar loskade-logboek & dienstoverdracht aan de loskade van CargoHub Noordveld.
+     4 stappen:
+     1) Dag-KPI's berekenen (zonder formules in labels)
+     2) KPI-afwijking koppelen aan het knelpuntdock op de getekende loskade
+     3) Opvolgactie en bevoegde opvolger kiezen
+     4) Onvolledige concept-overdracht herstellen (schadeblokkade, inhaalslot, ruisregel) & live opvolgertoets */
+
   const VARIANTS = [
     {
       id: 'A',
-      opvolger: 'Daan',
       dienstLabel: 'Ochtend → Middagdienst (15:00)',
       incCode: 'INC-412',
       kratNr: 'Krat #4',
@@ -1446,31 +1449,77 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
       gemDoorloopMin: 57,
       normDoorloopMin: 45,
       kpiAfwijkingMin: 12,
+      targetDockId: 'd3',
+      targetDockName: 'Breed dock 3',
+      docks: [
+        { id: 'd1', name: 'Dock 1', width: '2,10 m', wide: false, rit: 'NL-104', doorloop: 45, baseStatus: 'Afgerond (10:30)', resolvedStatus: 'Normaal · Vrij' },
+        { id: 'd2', name: 'Dock 2', width: '2,10 m', wide: false, rit: 'GR-205', doorloop: 48, baseStatus: 'Herplaatst & vrij', resolvedStatus: 'Normaal · Vrij' },
+        { id: 'd3', name: 'Breed dock 3', width: '3,00 m', wide: true, rit: 'EX-412', doorloop: 89, baseStatus: 'Uitloop tentoonst.', resolvedStatus: 'Inhaal 15:15 · OK' },
+        { id: 'd4', name: 'Dock 4', width: '2,10 m', wide: false, rit: 'NL-114', doorloop: 46, baseStatus: 'Vrijgegeven', resolvedStatus: 'Normaal · Vrij' }
+      ],
+      actions: [
+        {
+          id: 'ok',
+          ok: true,
+          safety: false,
+          short: 'Extra dockreg. 15:00–15:30',
+          text: 'Reserveer extra dockregistratie op Breed dock 3 tussen 15:00 en 15:30 zodat inhaalrit EX-439 direct zonder wachttijd doorloopt.',
+          consequence: 'Breed dock 3 krijgt directe piekondersteuning; inhaalrit EX-439 kan om 15:15 direct aanrijden.'
+        },
+        {
+          id: 'narrow',
+          ok: false,
+          safety: true,
+          short: 'EX-439 naar Dock 2 (2,10 m)',
+          text: 'Verplaats de brede tentoonstellingskratten van EX-439 tijdelijk naar standaard Dock 2 (2,10 m) om de druk op Breed dock 3 te verlagen.',
+          consequence: 'Brede tentoonstellingskratten klemmen op een 2,10 m standaarddock — klem- en schadegevaar!'
+        },
+        {
+          id: 'wait',
+          ok: false,
+          safety: false,
+          short: 'Afwachten tot overleg 16:00',
+          text: 'Laat de middagbezetting op Breed dock 3 ongewijzigd en bekijk pas tijdens het overleg van 16:00 of extra ondersteuning nog nodig is.',
+          consequence: 'Tussen 15:00 en 15:30 ontstaat opnieuw wachtrij op Breed dock 3 waardoor de doorlooptijd verder oploopt.'
+        },
+        {
+          id: 'shift_all',
+          ok: false,
+          safety: false,
+          short: 'Alle ritten 30 min opschuiven',
+          text: 'Schuif alle reguliere ritten van Dock 1, 2 en 4 standaard dertig minuten op zonder gerichte extra ondersteuning bij Breed dock 3.',
+          consequence: 'Onnodige ketenvertraging op drie goed lopende docks, terwijl het knelpunt op Breed dock 3 blijft bestaan.'
+        }
+      ],
+      successors: [
+        { id: 'daan', ok: true, name: 'Daan Vermeer', shortName: 'Daan Vermeer', role: 'Logistiek supervisor', shift: 'Middagdienst 15:00–23:00', reason: 'Daan is de opkomende logistiek supervisor voor de middagdienst en volledig bevoegd voor overdracht en dockregie.' },
+        { id: 'sanne', ok: false, name: 'Sanne Bakker', shortName: 'Sanne Bakker', role: 'Logistiek supervisor', shift: 'Ochtenddienst 07:00–15:00', reason: 'Sanne’s ochtenddienst eindigt om 15:00; zij is niet aanwezig tijdens de middagpiek.' },
+        { id: 'bram', ok: false, name: 'Bram Kuipers', shortName: 'Bram Kuipers', role: 'Buffercoördinator', shift: 'Tussendienst 11:00–19:00', reason: 'Bram coördineert de buffer, maar heeft geen supervisor-mandaat voor de volledige dienstoverdracht.' }
+      ],
       logboek: [
-        '11:45 — Verplaatste rit GR-205 op Dock 2 volledig gelost en vrijgegeven in WMS (afgerond).',
-        '12:11 — Incident INC-412: beschadigde Krat #4 (EX-412) geblokkeerd geplaatst in Wachtvak W2 in afwachting van klantbesluit.',
+        '10:30 — Rit NL-104 (Dock 1, doorloop 45 min) volledig gelost en zonder afwijkingen afgemeld in WMS.',
+        '11:45 — Herplaatste rit GR-205 (Dock 2, doorloop 48 min) compleet vrijgegeven en vertrokken.',
+        '12:11 — Incident INC-412: beschadigde Krat #4 (EX-412) geblokkeerd in Wachtvak W2 in afwachting van klantbesluit.',
         '13:20 — Vertraagde tentoonstellingsrit EX-439 krijgt gereserveerd inhaalslot om 15:15 op Breed dock 3.',
-        '14:10 — Planning middag: extra dockregistratie inzetten bij Breed dock 3 tussen 15:00 en 15:30.',
-        '14:35 — Dagstand KPI’s: 27 van 32 dockuren gebruikt; gemiddelde doorlooptijd 57 min (norm 45 min).'
+        '14:40 — Dagstand KPI’s: 27 van 32 dockuren gebruikt; gemiddelde doorloop 57 min (norm 45 min; Breed dock 3: 89 min).'
       ],
-      items: [
-        { id: 'slot', critical: true, safety: false, label: 'Gereserveerd inhaalslot voor vertraagde tentoonstellingsrit (' + 'EX-439)', detailLabel: 'Tijdstip Breed dock 3 (uit logboek)', correctDetail: '15:15', detailOpts: ['15:00', '15:15', '15:30', '15:45'] },
-        { id: 'damage', critical: true, safety: true, label: 'Open schadeblokkade incidentlog (' + 'INC-412) — niet vrijgeven vóór klantbesluit', detailLabel: 'Locatie geblokkeerde krat', correctDetail: 'W2', detailOpts: ['W1', 'W2', 'W3', 'Dock 3'] },
-        { id: 'kpi', critical: true, safety: false, label: 'KPI-rapportage middagstart: doorlooptijdafwijking en bezetting melden', detailLabel: 'Doorlooptijdafwijking boven norm', correctDetail: '+12 min', detailOpts: ['+6 min', '+9 min', '+12 min', '+16 min'] },
-        { id: 'team', critical: true, safety: false, label: 'Teamrooster 15:00–15:30: extra dockregistratie toewijzen tijdens inhaalpiek', detailLabel: 'Focusdock bezetting', correctDetail: 'Dock 3', detailOpts: ['Dock 1', 'Dock 2', 'Dock 3', 'Dock 4'] },
-        { id: 'noise1', critical: false, safety: false, label: 'Rit NL-104 (Dock 1, 10:30) — volledig gelost en zonder afwijkingen afgemeld in WMS' },
-        { id: 'noise2', critical: false, safety: false, label: 'Verzoek periodieke magazijntelling gepland voor volgende week dinsdag' },
-        { id: 'noise3', critical: false, safety: false, label: 'Verplaatste rit GR-205 (Dock 2) — om 11:45 compleet vrijgegeven en vertrokken' }
-      ],
+      draft: {
+        initVak: 'W1',
+        initDamageStatus: 'release',
+        vakOpts: ['W1', 'W2', 'W3', 'Dock 3'],
+        initSlotTime: '',
+        slotOpts: ['15:00', '15:15', '15:30', '15:45'],
+        noiseLine: 'Rit NL-104 (Dock 1, 10:30) — volledig gelost en afgemeld in WMS',
+        keepNotice: 'Open schadeblokkade INC-412 + inhaalslot EX-439 (Breed dock 3)'
+      },
       simChecks: [
-        { time: '15:05', short: 'Aankomst EX-439 (poort)', title: 'Aankomst rit EX-439 bij poort', passText: 'Daan ziet het gereserveerde slot (15:15) op Breed dock 3 en stuurt de truck zonder wachttijd door.', failText: 'Daan mist het juiste tijdstip voor Breed dock 3 en laat een standaardtruck op Dock 3 rijden → opstopping!' },
-        { time: '15:15', short: 'Controle Wachtvak W2', title: 'Medewerker wil Wachtvak W2 leegrijden', passText: 'Daan blokkeert vrijgave direct op basis van INC-412 en voorkomt dat beschadigde Krat #4 meegaat.', failText: 'Geen juiste melding van geblokkeerde Krat #4 in W2 → risico op onveilige vrijgave!' },
-        { time: '15:30', short: 'Startoverleg & KPI’s', title: 'Startoverleg met team & manager', passText: 'Daan rapporteert de +12 min doorlooptijdafwijking en zet op tijd extra dockregistratie in op Dock 3.', failText: 'Daan mist de juiste KPI-afwijking of dockfocus voor 15:00–15:30 en raakt opnieuw achter op schema.' }
+        { time: '15:05', short: 'Slot EX-439', title: 'Aankomst rit EX-439 bij poort', passText: 'Daan ziet het gereserveerde slot (15:15) op Breed dock 3 en stuurt de truck zonder wachttijd door.', failText: 'Het juiste inhaalslot ontbreekt in het bericht → wachtrij bij Breed dock 3!' },
+        { time: '15:15', short: 'Wachtvak W2', title: 'Medewerker wil Wachtvak W2 leegrijden', passText: 'Daan blokkeert vrijgave direct op basis van INC-412 (Krat #4 in W2) en voorkomt schade-uitgifte.', failText: 'Onvolledige of onveilige schaderegel → beschadigde Krat #4 dreigt vrijgegeven te worden!' },
+        { time: '15:30', short: 'Ploegbericht', title: 'Middagstart & werkverdeling loskade', passText: 'Daan stuurt met een ruisvrij logboek de extra dockregistratie op Breed dock 3 aan en meldt +12 min uitloop.', failText: 'Door afgeronde ruisregels of ontbrekende afspraken verliest de middagploeg direct overzicht.' }
       ]
     },
     {
       id: 'B',
-      opvolger: 'Daan',
       dienstLabel: 'Ochtend → Middagdienst (15:00)',
       incCode: 'INC-418',
       kratNr: 'Krat #3',
@@ -1483,31 +1532,77 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
       gemDoorloopMin: 61,
       normDoorloopMin: 45,
       kpiAfwijkingMin: 16,
+      targetDockId: 'd3',
+      targetDockName: 'Breed dock 3',
+      docks: [
+        { id: 'd1', name: 'Dock 1', width: '2,10 m', wide: false, rit: 'NL-122', doorloop: 44, baseStatus: 'Afgerond (10:45)', resolvedStatus: 'Normaal · Vrij' },
+        { id: 'd2', name: 'Dock 2', width: '2,10 m', wide: false, rit: 'NL-128', doorloop: 47, baseStatus: 'Vrijgegeven', resolvedStatus: 'Normaal · Vrij' },
+        { id: 'd3', name: 'Breed dock 3', width: '3,00 m', wide: true, rit: 'EX-418', doorloop: 105, baseStatus: 'Uitloop + schade', resolvedStatus: 'Inhaal 15:30 · OK' },
+        { id: 'd4', name: 'Dock 4', width: '2,10 m', wide: false, rit: 'GR-214', doorloop: 48, baseStatus: 'Herplaatst & vrij', resolvedStatus: 'Normaal · Vrij' }
+      ],
+      actions: [
+        {
+          id: 'ok',
+          ok: true,
+          safety: false,
+          short: 'Extra dockreg. 15:00–15:45',
+          text: 'Plan extra dockregistratie op Breed dock 3 tussen 15:00 en 15:45 zodat inhaalrit EX-447 en herverpakking zonder stremming verlopen.',
+          consequence: 'Breed dock 3 heeft tijdige versterking voor inhaalrit EX-447 om 15:30 en bewaakt de doorlooptijd.'
+        },
+        {
+          id: 'narrow',
+          ok: false,
+          safety: true,
+          short: 'EX-447 op Dock 4 (2,10 m)',
+          text: 'Laat tentoonstellingsrit EX-447 uitwijken naar standaard Dock 4 (2,10 m) zodat Breed dock 3 vrij blijft voor snelle losbeurten.',
+          consequence: 'Tentoonstellingskratten van 2,50 m passen niet veilig op een 2,10 m dock — klemgevaar!'
+        },
+        {
+          id: 'wait',
+          ok: false,
+          safety: false,
+          short: 'Geen extra inzet voor 16:00',
+          text: 'Houd de reguliere middagbezetting aan op Breed dock 3 en evalueer pas na het lossen van EX-447 of extra inzet nodig is.',
+          consequence: 'De 16 minuten doorloopachterstand loopt tijdens het inhaalslot verder op.'
+        },
+        {
+          id: 'shift_all',
+          ok: false,
+          safety: false,
+          short: 'Dock 1 en 2 tijdelijk sluiten',
+          text: 'Sluit Dock 1 en Dock 2 een half uur af om personeel vrij te maken, terwijl daar reguliere zendingen volgens schema staan gepland.',
+          consequence: 'Veroorzaakt nieuwe vertraging op twee goed presterende docks.'
+        }
+      ],
+      successors: [
+        { id: 'lotte', ok: true, name: 'Lotte de Groot', shortName: 'Lotte de Groot', role: 'Logistiek supervisor', shift: 'Middagdienst 15:00–23:00', reason: 'Lotte neemt om 15:00 de volledige regie als logistiek supervisor van de middagploeg over.' },
+        { id: 'tariq', ok: false, name: 'Tariq Mansouri', shortName: 'Tariq Mansouri', role: 'Logistiek supervisor', shift: 'Ochtenddienst 06:00–14:00', reason: 'Tariqs vroege dienst zat er om 14:00 al op; hij is niet meer op de vloer.' },
+        { id: 'nadia', ok: false, name: 'Nadia El-Kadi', shortName: 'Nadia El-Kadi', role: 'Expeditie-administratie', shift: 'Tussendienst 12:00–20:00', reason: 'Nadia verzorgt de vrachtdocumenten, maar neemt niet de leidinggevende dienstoverdracht over.' }
+      ],
       logboek: [
-        '12:12 — Verplaatste rit GR-214 (Dock 4) volledig verwerkt en vertrokken (afgerond).',
+        '10:45 — Rit NL-122 (Dock 1, doorloop 44 min) zonder afwijkingen gelost en afgemeld.',
+        '12:12 — Herplaatste rit GR-214 (Dock 4, doorloop 48 min) compleet vrijgegeven in WMS.',
         '12:30 — Incident INC-418: beschadigde Krat #3 (EX-418) geblokkeerd in Wachtvak W2 tot herverpakking gereed is.',
         '13:45 — Vertraagde tentoonstellingsrit EX-447 ingepland op gereserveerd inhaalslot om 15:30 op Breed dock 3.',
-        '14:15 — Roosterafspraak 15:00–15:45: extra dockregistratie concentreren op Breed dock 3.',
-        '14:40 — Dagstand KPI’s: 24 van 32 dockuren gebruikt; gemiddelde doorlooptijd 61 min (norm 45 min).'
+        '14:40 — Dagstand KPI’s: 24 van 32 dockuren gebruikt; gemiddelde doorloop 61 min (norm 45 min; Breed dock 3: 105 min).'
       ],
-      items: [
-        { id: 'slot', critical: true, safety: false, label: 'Gereserveerd inhaalslot voor vertraagde tentoonstellingsrit (EX-447)', detailLabel: 'Tijdstip Breed dock 3 (uit logboek)', correctDetail: '15:30', detailOpts: ['15:00', '15:15', '15:30', '16:00'] },
-        { id: 'damage', critical: true, safety: true, label: 'Open schadeblokkade incidentlog (INC-418) — herverpakking afronden vóór vrijgave', detailLabel: 'Locatie geblokkeerde krat', correctDetail: 'W2', detailOpts: ['W1', 'W2', 'W3', 'Dock 4'] },
-        { id: 'kpi', critical: true, safety: false, label: 'KPI-rapportage middagstart: doorlooptijdafwijking en bezetting melden', detailLabel: 'Doorlooptijdafwijking boven norm', correctDetail: '+16 min', detailOpts: ['+8 min', '+12 min', '+16 min', '+20 min'] },
-        { id: 'team', critical: true, safety: false, label: 'Teamrooster 15:00–15:45: extra dockregistratie toewijzen tijdens inhaalpiek', detailLabel: 'Focusdock bezetting', correctDetail: 'Dock 3', detailOpts: ['Dock 1', 'Dock 2', 'Dock 3', 'Dock 4'] },
-        { id: 'noise1', critical: false, safety: false, label: 'Rit NL-122 (Dock 1, 10:45) — zonder afwijkingen afgehandeld en afgemeld' },
-        { id: 'noise2', critical: false, safety: false, label: 'Leveranciersbezoek magazijnstellingen gepland voor over twee weken' },
-        { id: 'noise3', critical: false, safety: false, label: 'Verplaatste rit GR-214 (Dock 4) — om 12:12 compleet vrijgegeven in WMS' }
-      ],
+      draft: {
+        initVak: 'W3',
+        initDamageStatus: 'release',
+        vakOpts: ['W1', 'W2', 'W3', 'Dock 4'],
+        initSlotTime: '16:00',
+        slotOpts: ['15:00', '15:15', '15:30', '16:00'],
+        noiseLine: 'Herplaatste rit GR-214 (Dock 4) — om 12:12 compleet vrijgegeven in WMS',
+        keepNotice: 'Open schadeblokkade INC-418 + inhaalslot EX-447 (Breed dock 3)'
+      },
       simChecks: [
-        { time: '15:05', short: 'Slot EX-447 (Breed dock)', title: 'Planning Breed dock 3 controleren', passText: 'Daan houdt Breed dock 3 vrij voor 15:30 (EX-447) en voorkomt een nieuwe dockbotsing.', failText: 'Daan kent het inhaalslot van 15:30 niet en boekt een reguliere rit op Breed dock 3.' },
-        { time: '15:15', short: 'Controle Wachtvak W2', title: 'Controle op Wachtvak W2', passText: 'Daan herkent INC-418 voor Krat #3 in W2 en houdt de blokkade actief.', failText: 'Krat #3 in W2 ontbreekt op het bord → beschadigde lading dreigt zonder controle mee te gaan!' },
-        { time: '15:30', short: 'Startoverleg & KPI’s', title: 'Middagstart & KPI-rapportage', passText: 'Daan rapporteert de +16 min uitloop nauwkeurig en heeft de bezetting op Dock 3 op orde.', failText: 'Daan mist de juiste KPI-afwijking of dockfocus voor de middagploeg.' }
+        { time: '15:05', short: 'Slot EX-447', title: 'Planning Breed dock 3 controleren', passText: 'Lotte houdt Breed dock 3 gereserveerd voor 15:30 (EX-447) en voorkomt nieuwe opstopping.', failText: 'Door het verkeerde tijdstip (16:00) boekt Lotte een andere rit op Breed dock 3!' },
+        { time: '15:15', short: 'Wachtvak W2', title: 'Controle op Wachtvak W2', passText: 'Lotte herkent INC-418 voor Krat #3 in W2 en houdt de blokkade actief tot herverpakking.', failText: 'Foute locatie of vrijgave-status voor Krat #3 → onveilige vrijgave dreigt!' },
+        { time: '15:30', short: 'Ploegbericht', title: 'Middagstart & KPI-rapportage', passText: 'Lotte rapporteert +16 min uitloop helder zonder ruis en zet de geplande registratie in op Dock 3.', failText: 'Afgeronde ruis in het bericht of ontbrekende afspraak verstoort de middagstart.' }
       ]
     },
     {
       id: 'C',
-      opvolger: 'Daan',
       dienstLabel: 'Ochtend → Middagdienst (15:00)',
       incCode: 'INC-425',
       kratNr: 'Krat #5',
@@ -1520,125 +1615,439 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
       gemDoorloopMin: 54,
       normDoorloopMin: 45,
       kpiAfwijkingMin: 9,
+      targetDockId: 'd2',
+      targetDockName: 'Dock 2',
+      docks: [
+        { id: 'd1', name: 'Dock 1', width: '2,10 m', wide: false, rit: 'NL-135', doorloop: 43, baseStatus: 'Afgerond (10:15)', resolvedStatus: 'Normaal · Vrij' },
+        { id: 'd2', name: 'Dock 2', width: '2,10 m', wide: false, rit: 'GR-229', doorloop: 79, baseStatus: 'Piek na herplaatsing', resolvedStatus: 'Uitrijhulp 15:00 · OK' },
+        { id: 'd3', name: 'Breed dock 3', width: '3,00 m', wide: true, rit: 'EX-425', doorloop: 49, baseStatus: 'Schade naar W3', resolvedStatus: 'Inhaal 15:10 · OK' },
+        { id: 'd4', name: 'Dock 4', width: '2,10 m', wide: false, rit: 'NL-141', doorloop: 45, baseStatus: 'Vrijgegeven', resolvedStatus: 'Normaal · Vrij' }
+      ],
+      actions: [
+        {
+          id: 'ok',
+          ok: true,
+          safety: false,
+          short: 'Uitrijhulp Dock 2 (15:00–15:30)',
+          text: 'Zet tussen 15:00 en 15:30 extra uitrij- en bufferondersteuning in op Dock 2 zodat standaardritten niet terugslaan naar Breed dock 3.',
+          consequence: 'De achterstand op Dock 2 wordt direct weggewerkt en Breed dock 3 blijft vrij voor inhaalrit EX-460.'
+        },
+        {
+          id: 'narrow',
+          ok: false,
+          safety: true,
+          short: 'EX-460 op Dock 1 (2,10 m)',
+          text: 'Stuur de brede tentoonstellingsrit EX-460 tijdelijk naar standaard Dock 1 (2,10 m) zodat de standaardpallets op Breed dock 3 kunnen.',
+          consequence: 'Brede tentoonstellingskratten klemmen op een 2,10 m dock — onveilige keuze!'
+        },
+        {
+          id: 'wait',
+          ok: false,
+          safety: false,
+          short: 'Afwachten tot 16:00-meting',
+          text: 'Laat de middagploeg eerst een uur draaien op Dock 2 en beslis pas om 16:00 of de opgebouwde wachtrij extra hulp vraagt.',
+          consequence: 'Bij 91% dockbezetting loopt de wachtrij op Dock 2 direct vast vóór 15:30.'
+        },
+        {
+          id: 'shift_all',
+          ok: false,
+          safety: false,
+          short: 'Alleen Breed dock 3 versterken',
+          text: 'Zet alle extra capaciteit uitsluitend op Breed dock 3 in en laat de opgebouwde achterstand op Dock 2 doorlopen tot de avond.',
+          consequence: 'Het echte knelpunt (Dock 2, 79 min) blijft onopgelost terwijl daar de langste doorlooptijd zit.'
+        }
+      ],
+      successors: [
+        { id: 'youssef', ok: true, name: 'Youssef El-Amrani', shortName: 'Youssef El-Amrani', role: 'Logistiek supervisor', shift: 'Middagdienst 15:00–23:00', reason: 'Youssef start om 15:00 als logistiek supervisor van de middagploeg en is het juiste aanspreekpunt.' },
+        { id: 'koen', ok: false, name: 'Koen van Dijk', shortName: 'Koen van Dijk', role: 'Logistiek supervisor', shift: 'Ochtenddienst 07:00–15:00', reason: 'Koens ochtenddienst eindigt om 15:00; hij kan de middagregie niet overnemen.' },
+        { id: 'mila', ok: false, name: 'Mila Verhoeven', shortName: 'Mila Verhoeven', role: 'Expeditie-administratie', shift: 'Tussendienst 13:00–21:00', reason: 'Mila is verantwoordelijk voor administratie, niet voor de leidinggevende dienstoverdracht.' }
+      ],
       logboek: [
-        '11:38 — Verplaatste rit GR-229 (Dock 1) compleet verwerkt en afgemeld in WMS (afgerond).',
+        '10:15 — Rit NL-135 (Dock 1, doorloop 43 min) afgerond en zonder afwijkingen afgemeld in WMS.',
         '11:50 — Incident INC-425: beschadigde Krat #5 (EX-425) geblokkeerd in Wachtvak W3 in afwachting van akkoord manager.',
+        '13:15 — Door herplaatsing van GR-229 ontstond piekopstopping op Dock 2 (gem. doorloop 79 min).',
         '13:30 — Vertraagde tentoonstellingsrit EX-460 krijgt gereserveerd inhaalslot om 15:10 op Breed dock 3.',
-        '14:20 — Roosterafspraak 15:00–15:30: piekondersteuning inzetten op Breed dock 3.',
-        '14:40 — Dagstand KPI’s: 29 van 32 dockuren gebruikt; gemiddelde doorlooptijd 54 min (norm 45 min).'
+        '14:40 — Dagstand KPI’s: 29 van 32 dockuren gebruikt; gemiddelde doorloop 54 min (norm 45 min).'
       ],
-      items: [
-        { id: 'slot', critical: true, safety: false, label: 'Gereserveerd inhaalslot voor vertraagde tentoonstellingsrit (EX-460)', detailLabel: 'Tijdstip Breed dock 3 (uit logboek)', correctDetail: '15:10', detailOpts: ['15:10', '15:25', '15:40', '16:00'] },
-        { id: 'damage', critical: true, safety: true, label: 'Open schadeblokkade incidentlog (INC-425) — wacht op akkoord manager/klant', detailLabel: 'Locatie geblokkeerde krat', correctDetail: 'W3', detailOpts: ['W1', 'W2', 'W3', 'Dock 2'] },
-        { id: 'kpi', critical: true, safety: false, label: 'KPI-rapportage middagstart: doorlooptijdafwijking en bezetting melden', detailLabel: 'Doorlooptijdafwijking boven norm', correctDetail: '+9 min', detailOpts: ['+5 min', '+9 min', '+12 min', '+15 min'] },
-        { id: 'team', critical: true, safety: false, label: 'Teamrooster 15:00–15:30: piekondersteuning toewijzen tijdens inhaalpiek', detailLabel: 'Focusdock bezetting', correctDetail: 'Dock 3', detailOpts: ['Dock 1', 'Dock 2', 'Dock 3', 'Dock 4'] },
-        { id: 'noise1', critical: false, safety: false, label: 'Rit NL-135 (Dock 1, 10:15) — afgerond en zonder afwijkingen afgemeld' },
-        { id: 'noise2', critical: false, safety: false, label: 'Jaarlijkse evaluatie transportcontract gepland voor volgende maand' },
-        { id: 'noise3', critical: false, safety: false, label: 'Verplaatste rit GR-229 (Dock 1) — om 11:38 volledig vrijgegeven' }
-      ],
+      draft: {
+        initVak: 'Dock 2',
+        initDamageStatus: 'release',
+        vakOpts: ['W1', 'W2', 'W3', 'Dock 2'],
+        initSlotTime: '',
+        slotOpts: ['15:10', '15:25', '15:40', '16:00'],
+        noiseLine: 'Rit NL-135 (Dock 1, 10:15) — afgerond en zonder afwijkingen afgemeld',
+        keepNotice: 'Open schadeblokkade INC-425 + inhaalslot EX-460 (Breed dock 3)'
+      },
       simChecks: [
-        { time: '15:05', short: 'Aankomst EX-460 (poort)', title: 'Aankomst rit EX-460 bij poort', passText: 'Daan wijst Breed dock 3 (15:10) direct toe aan EX-460.', failText: 'Daan mist het tijdstip 15:10 op Breed dock 3 → wachtrij bij de poort!' },
-        { time: '15:15', short: 'Controle Wachtvak W3', title: 'Controle op Wachtvak W3', passText: 'Daan ziet INC-425 voor Krat #5 in W3 en voorkomt onbedoelde vrijgave.', failText: 'Zonder juiste melding over Krat #5 in W3 dreigt de beschadigde krat ongemerkt mee te gaan!' },
-        { time: '15:30', short: 'Startoverleg & KPI’s', title: 'Middagstart & KPI-rapportage', passText: 'Daan rapporteert +9 min afwijking en 91% bezetting en houdt de bezetting op Dock 3 strak.', failText: 'Daan mist de KPI-cijfers of dockfocus.' }
+        { time: '15:05', short: 'Slot EX-460', title: 'Aankomst rit EX-460 bij poort', passText: 'Youssef stuurt EX-460 om 15:10 direct naar Breed dock 3 zonder opstopping.', failText: 'Het tijdstip voor EX-460 ontbreekt in het bericht → wachtrij bij de poort!' },
+        { time: '15:15', short: 'Wachtvak W3', title: 'Controle op Wachtvak W3', passText: 'Youssef ziet INC-425 (Krat #5 in W3) geblokkeerd in het bericht en voorkomt foutieve vrijgave.', failText: 'Onveilige of onjuiste schaderegel → Krat #5 dreigt ongemerkt mee te gaan!' },
+        { time: '15:30', short: 'Ploegbericht', title: 'Middagstart & knelpuntaanpak Dock 2', passText: 'Youssef werkt met een ruisvrij logboek de achterstand op Dock 2 weg en rapporteert 91% bezetting (+9 min).', failText: 'Ruis in het ploegbericht vertraagt de start van de middagploeg.' }
       ]
     }
   ];
 
-  function renderHandoverWorkstationSVG(state, v) {
+  function ensureScopedStyles() {
+    if (document.querySelector('style[data-g4-styles]')) return;
+    const st = document.createElement('style');
+    st.setAttribute('data-g4-styles', '1');
+    st.textContent = `
+      .g4-dock-bar { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; margin-bottom:10px; }
+      .g4-dock-btn {
+        border:1.5px solid #CBD5E1; background:#FFFFFF; color:#36404D; border-radius:8px;
+        padding:8px 9px; text-align:left; cursor:pointer; font-family:inherit; font-size:0.84rem;
+        transition:border-color 0.14s, background 0.14s, transform 0.1s;
+      }
+      .g4-dock-btn:hover { border-color:#1D4E89; background:#F8FAFC; }
+      .g4-dock-btn.selected { border-color:#1D4E89; background:#E8F1FA; box-shadow:0 0 0 2px rgba(29,78,137,0.16); }
+      .g4-dock-btn strong { display:block; font-size:0.88rem; color:#1E293B; }
+      .g4-dock-btn span { display:block; font-size:0.78rem; color:#5C6775; margin-top:2px; }
+      .g4-succ-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-bottom:10px; }
+      .g4-succ-btn {
+        border:1.5px solid #CBD5E1; background:#FFFFFF; color:#36404D; border-radius:8px;
+        padding:9px 10px; text-align:left; cursor:pointer; font-family:inherit; font-size:0.83rem;
+        transition:border-color 0.14s, background 0.14s;
+      }
+      .g4-succ-btn:hover { border-color:#1D4E89; background:#F8FAFC; }
+      .g4-succ-btn.selected { border-color:#1D4E89; background:#E8F1FA; box-shadow:0 0 0 2px rgba(29,78,137,0.16); }
+      .g4-succ-btn strong { display:block; font-size:0.88rem; color:#1E293B; }
+      .g4-succ-btn small { display:block; font-size:0.78rem; color:#5C6775; margin-top:2px; }
+      .g4-repair-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:10px; }
+      .g4-repair-card {
+        border:1.5px solid #CBD5E1; background:#FFFFFF; border-radius:8px; padding:10px 11px;
+        display:flex; flex-direction:column; gap:7px;
+      }
+      .g4-repair-card.full { grid-column:1 / -1; }
+      .g4-repair-card.repaired { border-color:#1D4E89; background:#F8FBFF; }
+      .g4-repair-card.alert { border-color:#EA580C; background:#FFF7F3; }
+      .g4-repair-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:0.84rem; font-weight:700; color:#1E293B; }
+      .g4-pill { font-size:0.73rem; font-weight:700; padding:2px 7px; border-radius:999px; background:#E2E8F0; color:#334155; white-space:nowrap; }
+      .g4-pill.warn { background:#FFEDD5; color:#9A3412; }
+      .g4-pill.ok { background:#DCFCE7; color:#166534; }
+      .g4-inline-fields { display:grid; grid-template-columns:1fr 1.35fr; gap:8px; }
+      .g4-noise-row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:0.85rem; }
+      .g4-noise-strike { text-decoration:line-through; color:#64748B; }
+      @media (max-width: 760px) {
+        .g4-dock-bar { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+        .g4-succ-grid { grid-template-columns:1fr; }
+        .g4-repair-grid { grid-template-columns:1fr; }
+        .g4-inline-fields { grid-template-columns:1fr; }
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function renderLoadingDockSVG(state, v) {
     const kpiOk = state.stepDone[0];
+    const dockOk = state.stepDone[1];
+    const planOk = state.stepDone[2];
+    const allDone = state.completed;
+
+    const chosenDockObj = v.docks.find(d => d.id === state.selectedDockId);
+    const chosenActionObj = v.actions.find(a => a.id === state.selectedActionId);
+    const chosenSuccObj = v.successors.find(s => s.id === state.selectedSuccId);
+
     const pctFill = kpiOk ? v.kpiBezettingPct : 0;
-    const gaugeCircum = 2 * Math.PI * 28;
+    const gaugeCircum = 2 * Math.PI * 25;
     const gaugeDash = ((pctFill / 100) * gaugeCircum).toFixed(1);
 
-    const pinnedSlots = [
-      { id: 'slot', title: '1. Inhaalslot Dock 3', val: state.selectedItems.slot ? (state.itemDetails.slot || 'Kies tijdstip') : 'Leeg magneetvak' },
-      { id: 'damage', title: '2. Schadeblokkade', val: state.selectedItems.damage ? (v.kratNr + ' · ' + (state.itemDetails.damage || 'Kies vak')) : 'Leeg magneetvak' },
-      { id: 'kpi', title: '3. KPI-rapportage', val: state.selectedItems.kpi ? (state.itemDetails.kpi || 'Kies uitloop') : 'Leeg magneetvak' },
-      { id: 'team', title: '4. Teamfocus 15:00', val: state.selectedItems.team ? (state.itemDetails.team || 'Kies dock') : 'Leeg magneetvak' }
+    const stepLabels = [
+      'Stap 1/4: KPI-berekening',
+      'Stap 2/4: Koppel afwijking aan dock',
+      'Stap 3/4: Actie & opvolger kiezen',
+      'Stap 4/4: Onvolledig logboek herstellen'
+    ];
+    const topRightStatus = allDone
+      ? '✔ Verzonden aan ' + chosenSuccObj.shortName
+      : stepLabels[Math.min(state.step, 3)];
+
+    // 4 Dock bays on the illustrated loading dock apron (x = 24..554)
+    const dockLayout = [
+      { id: 'd1', x: 24, w: 120 },
+      { id: 'd2', x: 152, w: 120 },
+      { id: 'd3', x: 280, w: 146 },
+      { id: 'd4', x: 434, w: 120 }
     ];
 
-    const simNodes = v.simChecks.map((sc, i) => {
-      const x = 26 + i * 226;
+    const docksSvg = v.docks.map((d, idx) => {
+      const box = dockLayout[idx];
+      const isSelected = state.selectedDockId === d.id;
+      const isLinkedTarget = dockOk && d.id === v.targetDockId;
+      const isWrongError = state.wrongDockId === d.id;
+      const isClickable = state.step === 1;
+      const isSlotDock = d.id === 'd3';
+
+      let border = '#94A3B8';
+      let bg = '#FFFFFF';
+      let hdrBg = d.wide ? '#1D4E89' : '#334155';
+      let beacon = '#94A3B8';
+      let statusLine = d.baseStatus;
+      let statusColor = '#475569';
+      let pillBg = '#F1F5F9';
+
+      if (isWrongError) {
+        border = '#EA580C';
+        bg = '#FFF1EB';
+        beacon = '#EA580C';
+        statusLine = 'Geen hoofdafwijking';
+        statusColor = '#9A3412';
+        pillBg = '#FFEDD5';
+      } else if (allDone && (isLinkedTarget || isSlotDock)) {
+        border = '#166534';
+        bg = '#E7F6EE';
+        beacon = '#22C55E';
+        statusLine = d.resolvedStatus;
+        statusColor = '#166534';
+        pillBg = '#DCFCE7';
+      } else if (isLinkedTarget && planOk) {
+        border = '#1D4E89';
+        bg = '#E8F1FA';
+        beacon = '#22C55E';
+        statusLine = chosenActionObj ? chosenActionObj.short.slice(0, 21) : 'Actie gekoppeld';
+        statusColor = '#1D4E89';
+        pillBg = '#DBEAFE';
+      } else if (isLinkedTarget) {
+        border = '#D97706';
+        bg = '#FFFBEB';
+        beacon = '#F59E0B';
+        statusLine = 'Knelpunt +' + v.kpiAfwijkingMin + ' min';
+        statusColor = '#92400E';
+        pillBg = '#FEF3C7';
+      } else if (isSelected && state.step === 1) {
+        border = '#1D4E89';
+        bg = '#E8F1FA';
+        beacon = '#38BDF8';
+        statusLine = 'Geselecteerd';
+        statusColor = '#1D4E89';
+        pillBg = '#DBEAFE';
+      } else if (allDone) {
+        beacon = '#22C55E';
+        statusLine = d.resolvedStatus;
+        statusColor = '#166534';
+        pillBg = '#E7F6EE';
+      }
+
+      // Live slot reservation preview on Breed dock 3 in Step 4 when repaired
+      if (state.step === 3 && isSlotDock && !allDone) {
+        if (state.draftSlotTime === v.inhaalSlot && state.simResults && state.simResults[0] && state.simResults[0].pass) {
+          beacon = '#22C55E';
+          statusLine = 'Slot ' + v.inhaalSlot + ' · ' + v.inhaalRit;
+          statusColor = '#166534';
+          pillBg = '#DCFCE7';
+        } else if (state.simResults && state.simResults[0] && !state.simResults[0].pass) {
+          border = '#EA580C';
+          bg = '#FFF1EB';
+          beacon = '#EA580C';
+          statusLine = '⚠ Slot ' + v.inhaalRit + ' mist!';
+          statusColor = '#9A3412';
+          pillBg = '#FFEDD5';
+        } else if (state.draftSlotTime) {
+          statusLine = 'Slot ' + state.draftSlotTime + ' (' + v.inhaalRit + ')';
+        }
+      }
+
+      const cx = Math.round(box.w / 2);
+      return `
+        <g transform="translate(${box.x}, 86)"
+           ${isClickable ? `class="svg-hit" data-svg-dock="${d.id}" role="button" tabindex="0" aria-label="${d.name} (${d.width}), rit ${d.rit}, doorloop ${d.doorloop} minuten"` : ''}>
+          <rect x="0" y="0" width="${box.w}" height="138" rx="7" fill="${bg}" stroke="${border}" stroke-width="${isSelected || isLinkedTarget || isWrongError ? 2.2 : 1.3}" />
+          <!-- Dock header + LED beacon -->
+          <rect x="0" y="0" width="${box.w}" height="24" rx="6" fill="${hdrBg}" />
+          <text x="8" y="16" fill="#FFFFFF" font-size="9.5" font-weight="700">${d.name} · ${d.width}</text>
+          <circle cx="${box.w - 11}" cy="12" r="4.8" fill="${beacon}" stroke="#FFFFFF" stroke-width="1.2" />
+          <!-- Roll-up dock door slats -->
+          <rect x="8" y="30" width="${box.w - 16}" height="26" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+          <line x1="12" y1="38" x2="${box.w - 12}" y2="38" stroke="#E2E8F0" stroke-width="1" />
+          <line x1="12" y1="46" x2="${box.w - 12}" y2="46" stroke="#E2E8F0" stroke-width="1" />
+          <text x="${cx}" y="47" text-anchor="middle" fill="#1E293B" font-size="10.5" font-weight="700">${d.rit}</text>
+          <!-- Digital turnaround readout (factual, neutral before linking) -->
+          <rect x="8" y="62" width="${box.w - 16}" height="28" rx="4" fill="#1E293B" />
+          <text x="${cx}" y="73" text-anchor="middle" fill="#94A3B8" font-size="8.2">DOORLOOPTIJD</text>
+          <text x="${cx}" y="86" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">${d.doorloop} min</text>
+          <!-- Wheel chocks accent -->
+          <rect x="10" y="96" width="14" height="4" rx="1.5" fill="#64748B" />
+          <rect x="${box.w - 24}" y="96" width="14" height="4" rx="1.5" fill="#64748B" />
+          <!-- Dynamic dock status pill -->
+          <rect x="7" y="106" width="${box.w - 14}" height="24" rx="4" fill="${pillBg}" />
+          <text x="${cx}" y="121" text-anchor="middle" fill="${statusColor}" font-size="8.8" font-weight="700">${statusLine}</text>
+        </g>`;
+    }).join('');
+
+    // Wachtvak visual state (x = 564..716, y = 86..224)
+    const damageEdited = state.draftVak !== v.draft.initVak || state.draftDamageStatus !== v.draft.initDamageStatus;
+    const damageVerifiedOk = state.simResults && state.simStepShown >= 2 && state.simResults[1].pass;
+    const damageSafetyFail = state.simResults && state.simStepShown >= 2 && !state.simResults[1].pass;
+    let wBorder = '#9A3412';
+    let wBg = '#FFF7ED';
+    let wHdr = '#9A3412';
+    let wPillBg = '#64748B';
+    let wPillTxt = 'Check in logboek';
+    if (damageSafetyFail) {
+      wBorder = '#EA580C';
+      wBg = '#FFF1EB';
+      wHdr = '#EA580C';
+      wPillBg = '#EA580C';
+      wPillTxt = '⚠ VRIJGAVE RISICO!';
+    } else if (allDone || damageVerifiedOk) {
+      wBorder = '#166534';
+      wBg = '#E7F6EE';
+      wHdr = '#166534';
+      wPillBg = '#166534';
+      wPillTxt = allDone ? '✔ Overgedragen' : '✔ Blokkade juist';
+    } else if (state.step === 3 && damageEdited) {
+      wBorder = '#1D4E89';
+      wBg = '#E8F1FA';
+      wHdr = '#1D4E89';
+      wPillBg = '#1D4E89';
+      wPillTxt = 'Logboek: ' + state.draftVak;
+    }
+
+    // Live dispatch message lines (Bericht aan de volgende ploeg)
+    const msgAan = chosenSuccObj
+      ? chosenSuccObj.shortName + ' (' + (chosenSuccObj.ok ? 'Middag 15:00' : chosenSuccObj.shift.split(' ')[0]) + ')'
+      : 'Nog te kiezen (stap 3)';
+    const msgKpi = kpiOk
+      ? v.kpiBezettingPct + '% · +' + v.kpiAfwijkingMin + ' min → ' + (dockOk ? v.targetDockName : (chosenDockObj ? chosenDockObj.name : 'koppel dock'))
+      : 'Bereken eerst dag-KPI’s';
+    const msgActie = chosenActionObj
+      ? chosenActionObj.short
+      : 'Nog geen actie gekozen';
+    const msgSlot = state.draftSlotTime
+      ? v.inhaalRit + ' · ' + state.draftSlotTime + ' (Breed dock 3)'
+      : v.inhaalRit + ' · [tijdstip ontbreekt]';
+    const msgStatusShort = state.draftDamageStatus === 'block' ? 'Geblokkeerd' : (state.draftDamageStatus === 'pass' ? 'Doorsturen' : 'Vrijgeven');
+    const msgDamage = v.kratNr + ' (' + v.incCode + ') · ' + (state.draftVak || '?') + ' · ' + msgStatusShort;
+
+    let stampBg = '#475569';
+    let stampTxt = 'CONCEPT';
+    if (allDone) {
+      stampBg = '#166534';
+      stampTxt = 'VERZONDEN ✔';
+    } else if (damageSafetyFail) {
+      stampBg = '#EA580C';
+      stampTxt = 'BLOKKADE ⚠';
+    } else if (state.simResults && state.simStepShown >= 3 && !allDone) {
+      stampBg = '#B45309';
+      stampTxt = 'ONVOLLEDIG';
+    }
+
+    const noiseFooter = state.draftKeepNoise
+      ? 'Concept bevat nog 1 afgeronde ruisregel (schrap in stap 4)'
+      : '✔ Afgeronde ruisregel verwijderd uit ploegbericht';
+
+    // 3 live successor verification pills in lower-left panel
+    const simPills = v.simChecks.map((sc, i) => {
+      const px = 12 + i * 106;
       const revealed = state.simResults && i < state.simStepShown;
       const res = revealed ? state.simResults[i] : null;
       const runningNow = state.simRunning && i === state.simStepShown;
-      let fill = '#FFFFFF';
+      let fill = '#F8FAFC';
       let stroke = runningNow ? '#1D4E89' : '#CBD5E1';
-      let pillFill = runningNow ? '#1D4E89' : '#64748B';
-      let pillText = runningNow ? '▶ Daan controleert…' : 'Wacht op overdracht';
+      let tagColor = runningNow ? '#1D4E89' : '#64748B';
+      let tagTxt = runningNow ? '▶ Test…' : 'Wacht';
       if (res) {
         fill = res.pass ? '#E7F6EE' : '#FFF1EB';
         stroke = res.pass ? '#166534' : '#EA580C';
-        pillFill = res.pass ? '#166534' : '#EA580C';
-        pillText = res.pass ? '✔ Daan kan verder' : '✖ Daan loopt vast';
+        tagColor = res.pass ? '#166534' : '#EA580C';
+        tagTxt = res.pass ? '✔ OK' : '✖ Fout';
       }
       return `
-        <g transform="translate(${x}, 272)">
-          <rect x="0" y="0" width="214" height="114" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${res || runningNow ? 2.2 : 1.3}" />
-          <rect x="10" y="10" width="54" height="22" rx="5" fill="#1D4E89" />
-          <text x="37" y="25" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">${sc.time}</text>
-          <text x="72" y="25" fill="#36404D" font-size="10.5" font-weight="700">Moment ${i + 1}/3</text>
-          <text x="10" y="50" fill="#36404D" font-size="10.5" font-weight="700">${sc.short}</text>
-          <text x="10" y="67" fill="#5C6775" font-size="9.5">${res ? (res.pass ? 'Overdracht compleet & helder' : 'Ontbrekend of fout kenmerk') : 'Wordt live getoetst om 15:00'}</text>
-          <rect x="10" y="80" width="194" height="24" rx="5" fill="${pillFill}" />
-          <text x="107" y="96" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${pillText}</text>
+        <g transform="translate(${px}, 122)">
+          <rect x="0" y="0" width="98" height="46" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${res || runningNow ? 1.8 : 1.1}" />
+          <text x="8" y="16" fill="#1D4E89" font-size="9.5" font-weight="700">${sc.time}</text>
+          <text x="90" y="16" text-anchor="end" fill="${tagColor}" font-size="9.5" font-weight="700">${tagTxt}</text>
+          <text x="8" y="34" fill="#36404D" font-size="9.2" font-weight="600">${sc.short}</text>
         </g>`;
     }).join('');
 
     return `
-      <svg viewBox="0 0 720 404" role="img" aria-label="Hub KPI-monitor, magnetisch overdrachtsbord en geanimeerde opvolgertoets met Daan">
-        <rect x="0" y="0" width="720" height="404" rx="8" fill="#E6ECF3" />
-        <rect x="16" y="10" width="688" height="32" rx="6" fill="#1E293B" />
-        <text x="28" y="30" fill="#FFFFFF" font-size="12" font-weight="700">KPI-MONITOR &amp; OVERDRACHTSBORD · ${v.dienstLabel}</text>
-        <text x="692" y="30" text-anchor="end" fill="#93C5FD" font-size="11" font-weight="700">Opvolger: ${v.opvolger}</text>
+      <svg viewBox="0 0 740 432" role="img" aria-label="Loskade CargoHub Noordveld met 4 docks, wachtvak, KPI-monitor en live bericht aan de volgende ploeg">
+        <rect x="0" y="0" width="740" height="432" rx="8" fill="#E6ECF3" />
 
-        <g transform="translate(18, 52)">
-          <rect x="0" y="0" width="320" height="190" rx="8" fill="#FFFFFF" stroke="${kpiOk ? '#166534' : '#CBD5E1'}" stroke-width="${kpiOk ? 2 : 1.3}" />
-          <text x="14" y="22" fill="#36404D" font-size="11.5" font-weight="700">Hub-KPI-monitor (14:45)</text>
-          <g transform="translate(64, 84)">
-            <circle cx="0" cy="0" r="28" fill="none" stroke="#E2E8F0" stroke-width="8" />
-            <circle cx="0" cy="0" r="28" fill="none" stroke="${kpiOk ? '#1D4E89' : '#94A3B8'}" stroke-width="8" stroke-dasharray="${gaugeDash} ${gaugeCircum.toFixed(1)}" transform="rotate(-90)" />
-            <text x="0" y="5" text-anchor="middle" fill="#1D4E89" font-size="13" font-weight="700">${kpiOk ? v.kpiBezettingPct + '%' : '? %'}</text>
+        <!-- Bovenste controlebalk -->
+        <rect x="14" y="8" width="712" height="30" rx="6" fill="#1E293B" />
+        <text x="26" y="27" fill="#FFFFFF" font-size="11.2" font-weight="700">LOSKADE-LOGBOEK &amp; OVERDRACHT · ${v.dienstLabel}</text>
+        <text x="714" y="27" text-anchor="end" fill="${allDone ? '#86EFAC' : '#93C5FD'}" font-size="10.5" font-weight="700">${topRightStatus}</text>
+
+        <!-- Getekende loskade (4 docks + Wachtvak) -->
+        <rect x="14" y="46" width="712" height="188" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+        <text x="26" y="65" fill="#36404D" font-size="10.5" font-weight="700">GETEKENDE LOSKADE — DOCKSTATUS &amp; DOORLOOPTIJD PER DOCK</text>
+        <text x="714" y="65" text-anchor="end" fill="${kpiOk ? '#1D4E89' : '#64748B'}" font-size="10" font-weight="700">${kpiOk ? 'Norm: ' + v.normDoorloopMin + ' min · Hub-gem.: ' + v.gemDoorloopMin + ' min (+' + v.kpiAfwijkingMin + ' min)' : 'Norm doorlooptijd: ' + v.normDoorloopMin + ' min'}</text>
+        <line x1="24" y1="74" x2="716" y2="74" stroke="#F59E0B" stroke-width="2" stroke-dasharray="10 6" />
+
+        ${docksSvg}
+
+        <!-- Wachtvak met geïsoleerde schadekrat -->
+        <g transform="translate(564, 86)">
+          <rect x="0" y="0" width="152" height="138" rx="7" fill="${wBg}" stroke="${wBorder}" stroke-width="1.8" stroke-dasharray="${allDone ? 'none' : '5 3'}" />
+          <rect x="0" y="0" width="152" height="24" rx="6" fill="${wHdr}" />
+          <text x="76" y="16" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">WACHTVAK ${v.wachtvak} · SCHADE</text>
+          <!-- Houten krat met scheur -->
+          <rect x="14" y="34" width="124" height="58" rx="5" fill="#B45309" stroke="#78350F" stroke-width="1.5" />
+          <path d="M 24 38 L 31 53 L 26 67 L 33 88" fill="none" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round" />
+          <text x="82" y="57" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">${v.kratNr}</text>
+          <text x="82" y="74" text-anchor="middle" fill="#FEF3C7" font-size="9.2">${v.incCode} · Geblokkeerd</text>
+          <!-- Statusstrip Wachtvak -->
+          <rect x="12" y="102" width="128" height="26" rx="5" fill="${wPillBg}" />
+          <text x="76" y="119" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${wPillTxt}</text>
+        </g>
+
+        <!-- Linksonder: KPI-monitor + 3 live opvolger-momenten -->
+        <g transform="translate(14, 242)">
+          <rect x="0" y="0" width="334" height="180" rx="8" fill="#FFFFFF" stroke="${kpiOk ? '#1D4E89' : '#CBD5E1'}" stroke-width="${kpiOk ? 1.8 : 1.3}" />
+          <text x="12" y="20" fill="#36404D" font-size="10.8" font-weight="700">Hub-KPI-monitor (14:45)</text>
+          <g transform="translate(46, 62)">
+            <circle cx="0" cy="0" r="25" fill="none" stroke="#E2E8F0" stroke-width="7" />
+            <circle cx="0" cy="0" r="25" fill="none" stroke="${kpiOk ? '#1D4E89' : '#94A3B8'}" stroke-width="7" stroke-dasharray="${gaugeDash} ${gaugeCircum.toFixed(1)}" transform="rotate(-90)" />
+            <text x="0" y="4" text-anchor="middle" fill="#1D4E89" font-size="11.5" font-weight="700">${kpiOk ? v.kpiBezettingPct + '%' : '? %'}</text>
           </g>
-          <text x="112" y="68" fill="#36404D" font-size="11" font-weight="700">Dockbezetting</text>
-          <text x="112" y="85" fill="#5C6775" font-size="10.5">${v.gebruikteUren} gebruikt / ${v.beschikbareUren} beschikbaar</text>
-          <text x="112" y="102" fill="${kpiOk ? '#166534' : '#475569'}" font-size="10" font-weight="700">${kpiOk ? '✔ Gecontroleerd' : 'Bereken in stap 1'}</text>
-
-          <text x="14" y="136" fill="#36404D" font-size="11" font-weight="700">Doorlooptijd: ${v.gemDoorloopMin} min (norm ${v.normDoorloopMin} min)</text>
-          <rect x="14" y="146" width="290" height="16" rx="4" fill="#E2E8F0" />
-          <rect x="14" y="146" width="190" height="16" rx="4" fill="#1D4E89" />
-          <rect x="204" y="146" width="58" height="16" rx="4" fill="#D97706" />
-          <text x="14" y="178" fill="#92400E" font-size="10.5" font-weight="700">Afwijking: ${kpiOk ? '+' + v.kpiAfwijkingMin + ' min boven norm' : '? min'}</text>
+          <text x="86" y="46" fill="#36404D" font-size="10.2" font-weight="700">Dockbezetting: ${v.gebruikteUren} / ${v.beschikbareUren} uur</text>
+          <text x="86" y="63" fill="#5C6775" font-size="9.8">Gem. doorloop: ${v.gemDoorloopMin} min (norm ${v.normDoorloopMin} min)</text>
+          <rect x="86" y="72" width="234" height="12" rx="4" fill="#E2E8F0" />
+          <rect x="86" y="72" width="160" height="12" rx="4" fill="#1D4E89" />
+          <rect x="246" y="72" width="46" height="12" rx="4" fill="${kpiOk ? '#D97706' : '#94A3B8'}" />
+          <text x="86" y="99" fill="${kpiOk ? '#92400E' : '#64748B'}" font-size="9.8" font-weight="700">Afwijking: ${kpiOk ? '+' + v.kpiAfwijkingMin + ' min boven norm' : 'Bereken in stap 1'}</text>
+          <line x1="12" y1="110" x2="322" y2="110" stroke="#E2E8F0" stroke-width="1" />
+          ${simPills}
         </g>
 
-        <g transform="translate(352, 52)">
-          <rect x="0" y="0" width="352" height="190" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" />
-          <rect x="0" y="0" width="352" height="28" rx="7" fill="#334155" />
-          <text x="12" y="18" fill="#FFFFFF" font-size="11" font-weight="700">MAGNETISCH OVERDRACHTSBORD · 15:00</text>
-          ${pinnedSlots.map((sl, idx) => {
-            const col = idx % 2;
-            const row = Math.floor(idx / 2);
-            const sx = 12 + col * 168;
-            const sy = 38 + row * 72;
-            const active = !!state.selectedItems[sl.id];
-            const dangerMissing = sl.id === 'damage' && !active && state.simResults && state.simStepShown >= 2;
-            return `
-              <g transform="translate(${sx}, ${sy})">
-                <rect x="0" y="0" width="158" height="62" rx="6" fill="${dangerMissing ? '#FFF1EB' : (active ? '#E8F1FA' : '#FFFFFF')}" stroke="${dangerMissing ? '#EA580C' : (active ? '#1D4E89' : '#CBD5E1')}" stroke-width="${active || dangerMissing ? 1.8 : 1.2}" stroke-dasharray="${active ? 'none' : '4 3'}" />
-                <circle cx="144" cy="12" r="5" fill="${active ? '#1D4E89' : '#CBD5E1'}" />
-                <text x="10" y="21" fill="#36404D" font-size="10.5" font-weight="700">${sl.title}</text>
-                <text x="10" y="42" fill="${dangerMissing ? '#9A3412' : (active ? '#1D4E89' : '#64748B')}" font-size="10" font-weight="${active || dangerMissing ? 700 : 500}">${sl.val}</text>
-              </g>`;
-          }).join('')}
-        </g>
+        <!-- Rechtsonder: Live Loskade-logboek & Bericht aan volgende ploeg -->
+        <g transform="translate(358, 242)">
+          <rect x="0" y="0" width="368" height="180" rx="8" fill="#FFFFFF" stroke="${allDone ? '#166534' : (damageSafetyFail ? '#EA580C' : '#94A3B8')}" stroke-width="${allDone || damageSafetyFail ? 2 : 1.5}" />
+          <rect x="0" y="0" width="368" height="28" rx="7" fill="#1E293B" />
+          <text x="12" y="18" fill="#FFFFFF" font-size="10.2" font-weight="700">BERICHT AAN VOLGENDE PLOEG · 15:00</text>
+          <rect x="274" y="5" width="84" height="18" rx="4" fill="${stampBg}" />
+          <text x="316" y="17.5" text-anchor="middle" fill="#FFFFFF" font-size="8.8" font-weight="700">${stampTxt}</text>
 
-        <text x="26" y="262" fill="#36404D" font-size="11.5" font-weight="700">Live middagdienst-toets: volg opvolger ${v.opvolger} stap voor stap (15:05 → 15:15 → 15:30)</text>
-        ${simNodes}
+          <!-- 5 gestructureerde logboekregels -->
+          <text x="12" y="46" fill="#64748B" font-size="9.5" font-weight="700">Aan:</text>
+          <text x="84" y="46" fill="${planOk ? '#1E293B' : '#475569'}" font-size="9.8" font-weight="700">${msgAan}</text>
+          <line x1="12" y1="54" x2="356" y2="54" stroke="#F1F5F9" />
+
+          <text x="12" y="70" fill="#64748B" font-size="9.5" font-weight="700">KPI &amp; dock:</text>
+          <text x="84" y="70" fill="${dockOk ? '#1D4E89' : '#475569'}" font-size="9.8" font-weight="700">${msgKpi}</text>
+          <line x1="12" y1="78" x2="356" y2="78" stroke="#F1F5F9" />
+
+          <text x="12" y="94" fill="#64748B" font-size="9.5" font-weight="700">Actie:</text>
+          <text x="84" y="94" fill="${planOk ? '#1E293B' : '#475569'}" font-size="9.8" font-weight="600">${msgActie}</text>
+          <line x1="12" y1="102" x2="356" y2="102" stroke="#F1F5F9" />
+
+          <text x="12" y="118" fill="#64748B" font-size="9.5" font-weight="700">Inhaalslot:</text>
+          <text x="84" y="118" fill="${state.draftSlotTime ? '#1E293B' : '#9A3412'}" font-size="9.8" font-weight="700">${msgSlot}</text>
+          <line x1="12" y1="126" x2="356" y2="126" stroke="#F1F5F9" />
+
+          <text x="12" y="142" fill="#64748B" font-size="9.5" font-weight="700">Schadeblok:</text>
+          <text x="84" y="142" fill="${damageSafetyFail ? '#EA580C' : (damageVerifiedOk ? '#166534' : (damageEdited ? '#1D4E89' : '#9A3412'))}" font-size="9.8" font-weight="700">${msgDamage}</text>
+
+          <!-- Ruisstatus onderaan bericht -->
+          <rect x="10" y="152" width="348" height="20" rx="4" fill="${state.draftKeepNoise ? '#FEF3C7' : '#DCFCE7'}" />
+          <text x="184" y="165" text-anchor="middle" fill="${state.draftKeepNoise ? '#92400E' : '#166534'}" font-size="9" font-weight="700">${noiseFooter}</text>
+        </g>
       </svg>`;
   }
 
   function mount(container, opts) {
     opts = opts || {};
+    ensureScopedStyles();
     let variantIdx = opts.variantIdx || 0;
     let zoomed = false;
     let state = null;
@@ -1655,20 +2064,26 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
       state = {
         v: v,
         step: 0,
-        stepDone: [false, false, false],
+        stepDone: [false, false, false, false],
         errors: 0,
         showLogbook: true,
         kpiPctInput: '',
         kpiDevInput: '',
-        selectedItems: {},
-        itemDetails: {},
+        selectedDockId: null,
+        wrongDockId: null,
+        selectedActionId: null,
+        selectedSuccId: null,
+        draftVak: v.draft.initVak,
+        draftDamageStatus: v.draft.initDamageStatus,
+        draftSlotTime: v.draft.initSlotTime,
+        draftKeepNoise: true,
         simResults: null,
         simStepShown: 0,
         simRunning: false,
         banner: {
           kind: 'info',
-          title: 'Stap 1 — Bereken de twee dag-KPI’s uit de hub-monitor',
-          message: 'Bepaal zelf de dockbezetting (hele %) en de doorlooptijdafwijking in minuten. Gebruik zo nodig Hulp & vaktaal voor de formule.'
+          title: 'Stap 1 — Bereken de twee dag-KPI’s op de hub-monitor',
+          message: 'Bepaal de dockbezetting (hele %) en de doorlooptijdafwijking in minuten. Gebruik zo nodig Hulp & vaktaal voor de formules.'
         },
         completed: false
       };
@@ -1681,9 +2096,33 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
       global.CargoCore.renderLiveBanner(container.querySelector('[data-live-banner]'), b);
     }
 
+    function bindSvgDockClicks() {
+      const stage = container.querySelector('[data-svg-stage]');
+      if (!stage) return;
+      stage.querySelectorAll('[data-svg-dock]').forEach(el => {
+        const selectDock = () => {
+          if (state.step !== 1) return;
+          state.selectedDockId = el.getAttribute('data-svg-dock');
+          state.wrongDockId = null;
+          updateStageAndStats();
+          renderTray();
+        };
+        el.addEventListener('click', selectDock);
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectDock();
+          }
+        });
+      });
+    }
+
     function updateStageAndStats() {
       const stage = container.querySelector('[data-svg-stage]');
-      if (stage) stage.innerHTML = renderHandoverWorkstationSVG(state, state.v);
+      if (stage) {
+        stage.innerHTML = renderLoadingDockSVG(state, state.v);
+        bindSvgDockClicks();
+      }
       const errEl = container.querySelector('[data-err-count]');
       if (errEl) errEl.textContent = String(state.errors);
     }
@@ -1709,7 +2148,6 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
             <button type="button" class="btn btn-primary" data-check-kpi>KPI’s vastleggen op monitor</button>
           </div>
         `;
-
         tray.querySelector('#g4-pct').addEventListener('input', (e) => { state.kpiPctInput = e.target.value; });
         tray.querySelector('#g4-dev').addEventListener('input', (e) => { state.kpiDevInput = e.target.value; });
         tray.querySelector('[data-check-kpi]').addEventListener('click', () => {
@@ -1725,7 +2163,7 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
             setBanner({
               kind: 'warn',
               title: 'KPI-berekening klopt nog niet',
-              message: 'Onjuiste KPI’s geven je opvolger en manager een vertekend beeld van de drukte en doorlooptijd.',
+              message: 'Onjuiste KPI’s zetten de middagploeg op het verkeerde spoor bij de dockbeoordeling.',
               hint: 'Bezetting = (' + v.gebruikteUren + ' ÷ ' + v.beschikbareUren + ') × 100 (afronden op hele %). Afwijking = ' + v.gemDoorloopMin + ' − ' + v.normDoorloopMin + '.'
             });
             return;
@@ -1737,17 +2175,163 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
           state.banner = {
             kind: 'ok',
             title: 'KPI’s vastgelegd (' + v.kpiBezettingPct + '% · +' + v.kpiAfwijkingMin + ' min)',
-            message: 'Raadpleeg het Dienstlogboek hieronder, prik exact de 4 open punten op het overdrachtsbord, vul per kaart het juiste kenmerk in en test opvolger ' + v.opvolger + '.'
+            message: 'Vergelijk nu de doorlooptijden van Dock 1 t/m 4 op de getekende loskade en koppel de hoofdafwijking aan het juiste knelpuntdock.'
+          };
+          render();
+        });
+      } else if (state.step === 1) {
+        tray.innerHTML = `
+          <p class="tray-label">Klik direct op het knelpuntdock op de getekende loskade hierboven, of kies een dock met toetsenbord/touchpad:</p>
+          <div class="g4-dock-bar" role="group" aria-label="Kies knelpuntdock">
+            ${v.docks.map(d => `
+              <button type="button" class="g4-dock-btn ${state.selectedDockId === d.id ? 'selected' : ''}" data-pick-dock="${d.id}" aria-pressed="${state.selectedDockId === d.id}">
+                <strong>${d.name} (${d.width})</strong>
+                <span>Rit ${d.rit} · ${d.doorloop} min</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-check-dock>Koppel KPI-afwijking aan geselecteerd dock</button>
+          </div>
+        `;
+
+        tray.querySelectorAll('[data-pick-dock]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDockId = btn.getAttribute('data-pick-dock');
+            state.wrongDockId = null;
+            updateStageAndStats();
+            renderTray();
+          });
+        });
+
+        tray.querySelector('[data-check-dock]').addEventListener('click', () => {
+          if (!state.selectedDockId) {
+            setBanner({ kind: 'warn', title: 'Selecteer eerst een dock', message: 'Klik op één van de vier docks op de getekende loskade of gebruik een dockknop hieronder.' });
+            return;
+          }
+          if (state.selectedDockId !== v.targetDockId) {
+            const wrongDock = v.docks.find(d => d.id === state.selectedDockId);
+            state.errors += 1;
+            state.wrongDockId = wrongDock.id;
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            setBanner({
+              kind: 'warn',
+              title: 'Verkeerde dockkoppeling — ' + wrongDock.name + ' verklaart de KPI-afwijking niet',
+              message: wrongDock.name + ' had een doorlooptijd van ' + wrongDock.doorloop + ' min (norm ' + v.normDoorloopMin + ' min). Op de loskade blijft het echte knelpunt onbenoemd.',
+              hint: 'Vergelijk alle vier de digitale doorlooptellers op de loskade: welk dock zit ver boven de norm van ' + v.normDoorloopMin + ' min?'
+            });
+            return;
+          }
+
+          state.wrongDockId = null;
+          state.stepDone[1] = true;
+          state.step = 2;
+          global.CargoCore.beep('ok');
+          state.banner = {
+            kind: 'ok',
+            title: 'Afwijking (+' + v.kpiAfwijkingMin + ' min) gekoppeld aan ' + v.targetDockName,
+            message: 'De loskade en het ploegbericht zijn bijgewerkt. Kies nu de passende opvolgactie en de bevoegde opvolger voor 15:00.'
+          };
+          render();
+        });
+      } else if (state.step === 2) {
+        const shuffledActions = global.CargoCore.shuffle(v.actions, variantIdx * 7 + 13);
+        const shuffledSuccs = global.CargoCore.shuffle(v.successors, variantIdx * 5 + 19);
+
+        tray.innerHTML = `
+          <p class="tray-label">1. Kies de concrete opvolgactie voor <strong>${v.targetDockName}</strong>:</p>
+          <div class="choice-grid" role="group" aria-label="Opvolgactie voor knelpuntdock">
+            ${shuffledActions.map(a => `
+              <button type="button" class="choice-btn ${state.selectedActionId === a.id ? 'selected' : ''}" data-pick-action="${a.id}" aria-pressed="${state.selectedActionId === a.id}">${a.text}</button>
+            `).join('')}
+          </div>
+          <p class="tray-label" style="margin-top:10px;">2. Kies de bevoegde opvolger aan wie je het ploegbericht van 15:00 richt:</p>
+          <div class="g4-succ-grid" role="group" aria-label="Opvolger kiezen">
+            ${shuffledSuccs.map(s => `
+              <button type="button" class="g4-succ-btn ${state.selectedSuccId === s.id ? 'selected' : ''}" data-pick-succ="${s.id}" aria-pressed="${state.selectedSuccId === s.id}">
+                <strong>${s.name}</strong>
+                <small>${s.role}</small>
+                <small>${s.shift}</small>
+              </button>
+            `).join('')}
+          </div>
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" data-check-plan>Actie &amp; opvolger vastleggen in bericht</button>
+          </div>
+        `;
+
+        tray.querySelectorAll('[data-pick-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedActionId = btn.getAttribute('data-pick-action');
+            updateStageAndStats();
+            renderTray();
+          });
+        });
+        tray.querySelectorAll('[data-pick-succ]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedSuccId = btn.getAttribute('data-pick-succ');
+            updateStageAndStats();
+            renderTray();
+          });
+        });
+        tray.querySelector('[data-check-plan]').addEventListener('click', () => {
+          const act = v.actions.find(a => a.id === state.selectedActionId);
+          const succ = v.successors.find(s => s.id === state.selectedSuccId);
+          if (!act || !succ) {
+            setBanner({ kind: 'warn', title: 'Kies zowel een actie als een opvolger', message: 'Selecteer eerst een opvolgactie én de juiste opvolger voor 15:00.' });
+            return;
+          }
+          if (act.safety) {
+            state.errors += 1;
+            updateStageAndStats();
+            global.CargoCore.beep('safety');
+            setBanner({
+              kind: 'safety',
+              title: 'VEILIGHEIDSBLOKKADE — Brede tentoonstellingskratten niet naar een 2,10 m dock',
+              message: act.consequence,
+              hint: 'Tentoonstellingskratten mogen uitsluitend op Breed dock 3 (3,00 m). Kies een actie die het knelpunt op ' + v.targetDockName + ' veilig oplost.'
+            });
+            return;
+          }
+          if (!act.ok || !succ.ok) {
+            state.errors += 1;
+            updateStageAndStats();
+            global.CargoCore.beep('err');
+            const detail = !act.ok && !succ.ok
+              ? act.consequence + ' Daarnaast: ' + succ.reason
+              : (!act.ok ? act.consequence : succ.reason);
+            setBanner({
+              kind: 'warn',
+              title: !act.ok && !succ.ok ? 'Actie én opvolger passen nog niet' : (!act.ok ? 'Gekozen actie lost het knelpunt niet op' : 'Onjuiste opvolger voor de overdracht van 15:00'),
+              message: detail,
+              hint: 'Kies de actie die gericht ' + v.targetDockName + ' ontlast en richt het bericht aan de opkomende logistiek supervisor (15:00–23:00).'
+            });
+            return;
+          }
+
+          state.stepDone[2] = true;
+          state.step = 3;
+          global.CargoCore.beep('ok');
+          state.banner = {
+            kind: 'ok',
+            title: 'Actie & opvolger vastgelegd voor ' + succ.shortName,
+            message: 'De getekende dockstatus en het ploegbericht zijn bijgewerkt. Controleer nu het onvolledige concept-logboek hieronder aan de hand van het Dienstlogboek, herstel de 3 gebreken en verzend de overdracht.'
           };
           render();
         });
       } else {
-        const shuffledItems = global.CargoCore.shuffle(v.items, variantIdx * 11 + 23);
+        const succObj = v.successors.find(s => s.ok);
         const visibleEvents = state.simResults ? state.simResults.slice(0, state.simStepShown) : [];
+        const damageFail = state.simResults && state.simStepShown >= 2 && !state.simResults[1].pass;
+        const damagePass = state.simResults && state.simStepShown >= 2 && state.simResults[1].pass;
+        const slotFail = state.simResults && state.simStepShown >= 1 && !state.simResults[0].pass;
+        const slotPass = state.simResults && state.simStepShown >= 1 && state.simResults[0].pass;
+        const noiseFail = state.simResults && state.simStepShown >= 3 && state.draftKeepNoise;
 
         tray.innerHTML = `
           <div class="tray-row" style="justify-content:space-between;">
-            <span class="tray-label">📋 Dienstlogboek ochtenddienst (zoek hierin tijd, wachtvak, KPI &amp; focusdock op):</span>
+            <span class="tray-label">📋 Dienstlogboek ochtenddienst (bron voor herstel van het concept-overdrachtsbericht):</span>
             <button type="button" class="btn btn-small" data-toggle-log>${state.showLogbook ? 'Verberg logboek' : 'Toon logboek'}</button>
           </div>
           <div class="source-panel" ${state.showLogbook ? '' : 'hidden'}>
@@ -1756,32 +2340,63 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
             </ul>
           </div>
 
-          <p class="tray-label">📌 Kaartenbak — prik alleen de 4 openstaande punten op het overdrachtsbord (laat afgehandelde ritten/toekomstmeldingen weg):</p>
-          <div class="note-grid">
-            ${shuffledItems.map(it => {
-              const checked = !!state.selectedItems[it.id];
-              const detVal = state.itemDetails[it.id] || '';
-              return `
-                <div class="note-card ${checked ? 'pinned' : ''}">
-                  <label class="note-toggle">
-                    <input type="checkbox" data-ho-check="${it.id}" ${checked ? 'checked' : ''} />
-                    <span>${it.label}</span>
-                  </label>
-                  ${it.detailLabel && checked ? `
-                    <div class="field">
-                      <label for="det-${it.id}">${it.detailLabel}:</label>
-                      <select id="det-${it.id}" data-ho-det="${it.id}">
-                        <option value="">-- Kies waarde --</option>
-                        ${it.detailOpts.map(o => `<option value="${o}" ${detVal === o ? 'selected' : ''}>${o}</option>`).join('')}
-                      </select>
-                    </div>
-                  ` : ''}
-                </div>`;
-            }).join('')}
+          <p class="tray-label">✏️ Onvolledig concept-logboek herstellen (vergelijk elke regel met het Dienstlogboek):</p>
+          <div class="g4-repair-grid">
+            <div class="g4-repair-card ${damageFail ? 'alert' : (damagePass ? 'repaired' : '')}">
+              <div class="g4-repair-head">
+                <span>1. Schadeblokkade ${v.incCode} (${v.kratNr})</span>
+                <span class="g4-pill ${damageFail ? 'warn' : (damagePass ? 'ok' : '')}">${damageFail ? 'Herstel vereist' : (damagePass ? 'Hersteld ✔' : 'Concept-regel')}</span>
+              </div>
+              <div class="g4-inline-fields">
+                <div class="field">
+                  <label for="g4-vak">Wachtvak:</label>
+                  <select id="g4-vak" data-rep-vak>
+                    ${v.draft.vakOpts.map(o => `<option value="${o}" ${state.draftVak === o ? 'selected' : ''}>${o}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="g4-dmg-status">Instructie volgende ploeg:</label>
+                  <select id="g4-dmg-status" data-rep-dmg>
+                    <option value="release" ${state.draftDamageStatus === 'release' ? 'selected' : ''}>Vrijgeven bij ruimte</option>
+                    <option value="block" ${state.draftDamageStatus === 'block' ? 'selected' : ''}>Geblokkeerd houden tot besluit</option>
+                    <option value="pass" ${state.draftDamageStatus === 'pass' ? 'selected' : ''}>Meegeven zonder melding</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="g4-repair-card ${slotFail ? 'alert' : (slotPass ? 'repaired' : '')}">
+              <div class="g4-repair-head">
+                <span>2. Inhaalslot Breed dock 3 (${v.inhaalRit})</span>
+                <span class="g4-pill ${slotFail ? 'warn' : (slotPass ? 'ok' : '')}">${slotFail ? 'Herstel vereist' : (slotPass ? 'Hersteld ✔' : 'Concept-regel')}</span>
+              </div>
+              <div class="field">
+                <label for="g4-slot">Gereserveerd tijdstip (uit Dienstlogboek):</label>
+                <select id="g4-slot" data-rep-slot>
+                  <option value="">-- Tijdstip ontbreekt --</option>
+                  ${v.draft.slotOpts.map(o => `<option value="${o}" ${state.draftSlotTime === o ? 'selected' : ''}>${o}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="g4-repair-card full ${noiseFail ? 'alert' : ''}">
+              <div class="g4-repair-head">
+                <span>3. Controle op afgeronde ruisregel in het ploegbericht</span>
+                <span class="g4-pill ${state.draftKeepNoise ? 'warn' : 'ok'}">${state.draftKeepNoise ? 'Staat nog in bericht' : 'Geschrapt ✔'}</span>
+              </div>
+              <div class="g4-noise-row">
+                <span class="${state.draftKeepNoise ? '' : 'g4-noise-strike'}">${v.draft.noiseLine}</span>
+                <button type="button" class="btn btn-small ${state.draftKeepNoise ? 'btn-secondary' : ''}" data-toggle-noise aria-pressed="${!state.draftKeepNoise}">
+                  ${state.draftKeepNoise ? '✕ Schrap ruisregel uit bericht' : '↩ Ruisregel terugzetten'}
+                </button>
+              </div>
+            </div>
           </div>
+
           <div class="action-bar">
-            <button type="button" class="btn btn-primary" data-run-sim ${state.simRunning ? 'disabled' : ''}>▶ Overdragen &amp; opvolger ${v.opvolger} testen</button>
+            <button type="button" class="btn btn-primary" data-send-handover ${state.simRunning ? 'disabled' : ''}>▶ Overdracht verzenden &amp; ${succObj.shortName.split(' ')[0]} toetsen</button>
           </div>
+
           ${visibleEvents.length ? `
             <div class="sim-log" aria-label="Resultaat opvolgertoets">
               ${visibleEvents.map(r => `
@@ -1798,36 +2413,53 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
           state.showLogbook = !state.showLogbook;
           renderTray();
         });
-        tray.querySelectorAll('[data-ho-check]').forEach(cb => {
-          cb.addEventListener('change', () => {
-            clearSimTimers();
-            state.simRunning = false;
-            state.selectedItems[cb.getAttribute('data-ho-check')] = cb.checked;
-            state.simResults = null;
-            state.simStepShown = 0;
-            renderTray();
-            updateStageAndStats();
-          });
+        tray.querySelector('[data-rep-vak]').addEventListener('change', (e) => {
+          clearSimTimers();
+          state.simRunning = false;
+          state.simResults = null;
+          state.simStepShown = 0;
+          state.draftVak = e.target.value;
+          updateStageAndStats();
+          renderTray();
         });
-        tray.querySelectorAll('[data-ho-det]').forEach(sel => {
-          sel.addEventListener('change', () => {
-            state.itemDetails[sel.getAttribute('data-ho-det')] = sel.value;
-            updateStageAndStats();
-          });
+        tray.querySelector('[data-rep-dmg]').addEventListener('change', (e) => {
+          clearSimTimers();
+          state.simRunning = false;
+          state.simResults = null;
+          state.simStepShown = 0;
+          state.draftDamageStatus = e.target.value;
+          updateStageAndStats();
+          renderTray();
+        });
+        tray.querySelector('[data-rep-slot]').addEventListener('change', (e) => {
+          clearSimTimers();
+          state.simRunning = false;
+          state.simResults = null;
+          state.simStepShown = 0;
+          state.draftSlotTime = e.target.value;
+          updateStageAndStats();
+          renderTray();
+        });
+        tray.querySelector('[data-toggle-noise]').addEventListener('click', () => {
+          clearSimTimers();
+          state.simRunning = false;
+          state.simResults = null;
+          state.simStepShown = 0;
+          state.draftKeepNoise = !state.draftKeepNoise;
+          updateStageAndStats();
+          renderTray();
         });
 
-        tray.querySelector('[data-run-sim]').addEventListener('click', () => {
+        tray.querySelector('[data-send-handover]').addEventListener('click', () => {
           clearSimTimers();
-          const noisePicked = v.items.filter(it => !it.critical && state.selectedItems[it.id]);
-          const slotOk = !!state.selectedItems.slot && state.itemDetails.slot === v.inhaalSlot;
-          const damageOk = !!state.selectedItems.damage && state.itemDetails.damage === v.wachtvak;
-          const kpiOk = !!state.selectedItems.kpi && state.itemDetails.kpi === ('+' + v.kpiAfwijkingMin + ' min');
-          const teamOk = !!state.selectedItems.team && state.itemDetails.team === 'Dock 3';
+          const slotOk = state.draftSlotTime === v.inhaalSlot;
+          const damageOk = state.draftVak === v.wachtvak && state.draftDamageStatus === 'block';
+          const noiseOk = !state.draftKeepNoise;
 
           const resultsArr = [
             { time: v.simChecks[0].time, title: v.simChecks[0].title, pass: slotOk, text: slotOk ? v.simChecks[0].passText : v.simChecks[0].failText },
             { time: v.simChecks[1].time, title: v.simChecks[1].title, pass: damageOk, text: damageOk ? v.simChecks[1].passText : v.simChecks[1].failText },
-            { time: v.simChecks[2].time, title: v.simChecks[2].title, pass: kpiOk && teamOk, text: (kpiOk && teamOk) ? v.simChecks[2].passText : v.simChecks[2].failText }
+            { time: v.simChecks[2].time, title: v.simChecks[2].title, pass: noiseOk, text: noiseOk ? v.simChecks[2].passText : v.simChecks[2].failText }
           ];
 
           state.simResults = resultsArr;
@@ -1839,6 +2471,8 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
           const finishSim = () => {
             state.simRunning = false;
             state.simStepShown = 3;
+            const opvolgerVoornaam = succObj.shortName.split(' ')[0];
+
             if (!damageOk) {
               state.errors += 1;
               updateStageAndStats();
@@ -1846,46 +2480,44 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
               global.CargoCore.beep('safety');
               setBanner({
                 kind: 'safety',
-                title: 'VEILIGHEIDSBLOKKADE — Open schadeblokkade ontbreekt of verkeerde locatie',
-                message: 'Om 15:15 ziet ' + v.opvolger + ' ' + v.kratNr + ' (' + v.incCode + ') in Wachtvak ' + v.wachtvak + ' niet op het bord en dreigt beschadigde lading vrij te geven. Herstel het bord.',
-                hint: 'Vink het incidentlog-punt aan en selecteer Wachtvak ' + v.wachtvak + ' uit het Dienstlogboek.'
+                title: 'VEILIGHEIDSBLOKKADE — Onveilige of onjuiste schadeblokkade in ploegbericht',
+                message: 'Om 15:15 ziet ' + opvolgerVoornaam + ' de blokkade van ' + v.kratNr + ' (' + v.incCode + ') in ' + v.wachtvak + ' niet juist terug. Beschadigde lading dreigt vrijgegeven te worden! Herstel regel 1.',
+                hint: 'Kies bij regel 1 Wachtvak ' + v.wachtvak + ' én de instructie “Geblokkeerd houden tot besluit”.'
               });
               return;
             }
-            if (!slotOk || !kpiOk || !teamOk || noisePicked.length > 0) {
+            if (!slotOk || !noiseOk) {
               state.errors += 1;
-              state.step = 2;
               updateStageAndStats();
               renderTray();
               global.CargoCore.beep('err');
-              const msg = noisePicked.length > 0
-                ? 'Je hebt ' + noisePicked.length + ' afgehandelde/ruis-melding(en) op het bord gezet. Haal die weg zodat ' + v.opvolger + ' direct overzicht heeft.'
-                : 'Opvolger ' + v.opvolger + ' loopt vast op een ontbrekend of onjuist kenmerk uit het Dienstlogboek.';
+              const msg = !slotOk && !noiseOk
+                ? 'Zowel het tijdstip van ' + v.inhaalRit + ' als de afgeronde ruisregel zijn nog niet hersteld.'
+                : (!slotOk
+                  ? 'Het inhaalslot van ' + v.inhaalRit + ' klopt niet met het Dienstlogboek waardoor Breed dock 3 om 15:05 vastloopt.'
+                  : 'Het ploegbericht bevat nog een afgeronde rit (ruis). Schrap regel 3 zodat ' + opvolgerVoornaam + ' direct overzicht heeft.');
               setBanner({
                 kind: 'warn',
-                title: 'Opvolger ' + v.opvolger + ' kan nog niet foutloos verder',
+                title: 'Onvolledige overdracht — ' + opvolgerVoornaam + ' kan nog niet foutloos verder',
                 message: msg,
-                hint: 'Controleer in het Dienstlogboek het exacte tijdstip (' + v.inhaalSlot + '), vak (' + v.wachtvak + '), KPI (+' + v.kpiAfwijkingMin + ' min) en focusdock (Dock 3), en laat afgehandelde ritten weg.'
+                hint: 'Zoek het tijdstip van ' + v.inhaalRit + ' (' + v.inhaalSlot + ') op in het Dienstlogboek en schrap de afgeronde ruisregel.'
               });
               return;
             }
 
-            state.stepDone[1] = true;
-            state.stepDone[2] = true;
-            state.step = 2;
+            state.stepDone[3] = true;
             state.completed = true;
             global.CargoCore.beep('ok');
             global.CargoCore.saveProgress('oef4', { done: true, errors: state.errors, variant: v.id });
             state.banner = {
               kind: 'ok',
-              title: 'Oefening 4 behaald — ' + v.opvolger + ' doorloopt 15:05, 15:15 en 15:30 foutloos (B1-K1-W2)',
-              message: 'Jouw overdrachtsbord is feitelijk, volledig en ruisvrij. Klaar voor de zelfstandige praktijkproef!'
+              title: 'Oefening 4 behaald — Loskade & overdracht aan ' + succObj.shortName + ' volledig op orde (B1-K1-W2)',
+              message: 'De getekende dockstatus en het ploegbericht zijn bijgewerkt en ruisvrij. ' + opvolgerVoornaam + ' doorloopt 15:05, 15:15 en 15:30 foutloos!'
             };
             render();
             if (opts.onComplete) opts.onComplete({ gameId: 'oef4', errors: state.errors });
           };
 
-          // Stapsgewijze animatie 15:05 -> 15:15 -> 15:30 (vlot: 220ms + 220ms)
           simTimers.push(setTimeout(() => {
             state.simStepShown = 2;
             updateStageAndStats();
@@ -1898,7 +2530,12 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
 
     function render() {
       const v = state.v;
-      const steps = ['Dag-KPI’s berekenen op monitor', '4 open punten uit logboek prikken', 'Opvolgertoets met ' + v.opvolger + ' (15:00)'];
+      const steps = [
+        'Dag-KPI’s berekenen',
+        'Afwijking aan dock koppelen',
+        'Actie & opvolger kiezen',
+        'Onvolledig logboek herstellen'
+      ];
 
       container.innerHTML = `
         <div class="bench-layout ${zoomed ? 'zoomed' : ''}">
@@ -1906,10 +2543,10 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
             <div class="live-banner kind-info" data-live-banner role="status" aria-live="polite"></div>
             <div class="stage-card">
               <div class="stage-toolbar">
-                <span class="stage-title">📊 KPI-monitor &amp; Overdrachtsbord 15:00 · ${v.incCode} (Variant ${v.id})</span>
+                <span class="stage-title">📋 Loskade-logboek &amp; Ploegbericht 15:00 · ${v.incCode} (Variant ${v.id})</span>
                 <button type="button" class="btn btn-small" data-zoom-btn aria-pressed="${zoomed}">${zoomed ? '⤡ Standaardweergave' : '⤢ Vergroten'}</button>
               </div>
-              <div class="svg-stage" data-svg-stage>${renderHandoverWorkstationSVG(state, v)}</div>
+              <div class="svg-stage" data-svg-stage>${renderLoadingDockSVG(state, v)}</div>
               <div class="tool-tray" data-tool-tray></div>
             </div>
           </div>
@@ -1920,17 +2557,17 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
                 <span class="badge badge-wide">B1-K1-W2 · KD p. 9</span>
                 <span class="badge">5–10 min</span>
               </div>
-              <h1>KPI-bewaking &amp; dienstoverdracht</h1>
-              <p class="side-lead">Het is 14:45 bij <strong>CargoHub Noordveld</strong>. Bereken de dag-KPI’s, raadpleeg het dienstlogboek om het overdrachtsbord ruisvrij op te bouwen en toets live of <strong>${v.opvolger}</strong> verder kan.</p>
+              <h1>Loskade-logboek &amp; dienstoverdracht</h1>
+              <p class="side-lead">Het is 14:45 bij <strong>CargoHub Noordveld</strong>. Bereken de dag-KPI’s, koppel de afwijking aan het knelpuntdock op de loskade, kies actie en opvolger en herstel het onvolledige ploegbericht.</p>
               <div class="safety-strip" role="note">
                 <span aria-hidden="true">⚠</span>
-                <div><strong>Veiligheidsregel overdracht:</strong> Draag de open schadeblokkade (${v.kratNr} in ${v.wachtvak}) altijd met de juiste locatie over om onveilige vrijgave te voorkomen.</div>
+                <div><strong>Veiligheidsregel overdracht:</strong> Brede lading nooit op een 2,10 m dock plannen en schadeblokkade (${v.kratNr} in ${v.wachtvak}) altijd geblokkeerd overdragen.</div>
               </div>
             </div>
 
             <div class="side-card">
               <div class="stat-row">
-                <span class="stat-pill">Stap: <strong>${Math.min(state.step + 1, 3)} / 3</strong></span>
+                <span class="stat-pill">Stap: <strong>${Math.min(state.step + 1, 4)} / 4</strong></span>
                 <span class="stat-pill">Fouten: <strong data-err-count>${state.errors}</strong></span>
                 <span class="stat-pill">Variant: <strong>${v.id}</strong></span>
               </div>
@@ -1955,12 +2592,13 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
                   <ol>
                     <li>Bezettingsgraad (%) = (gebruikte dockuren ÷ beschikbare dockuren) × 100, afgerond op hele %.</li>
                     <li>Doorlooptijdafwijking = gemiddelde doorlooptijd − norm (${v.normDoorloopMin} min).</li>
-                    <li>Haal de exacte tijd, wachtvaklocatie en focusdock uit het Dienstlogboek en laat reeds afgemelde ritten weg.</li>
+                    <li>Vergelijk alle 4 doorlooptellers op de loskade en kies het dock dat de KPI-uitloop veroorzaakt.</li>
+                    <li>Herstel in het concept-logboek de schadeblokkade, het inhaalslot en verwijder afgeronde ruisregels.</li>
                   </ol>
                   <h3>Vaktaal</h3>
                   <ul>
-                    <li><strong>KPI:</strong> prestatie-indicator voor procesbewaking.</li>
-                    <li><strong>Overdrachtsbord:</strong> feitelijk overzicht zonder ruis waarmee de opvolger direct verder kan.</li>
+                    <li><strong>KPI:</strong> prestatie-indicator voor procesbewaking op de loskade.</li>
+                    <li><strong>Loskade-logboek:</strong> zichtbaar overzicht van dockstatus, open incidenten en afspraken voor de volgende ploeg.</li>
                   </ul>
                 </div>
               </details>
@@ -1976,6 +2614,7 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
         render();
       });
 
+      bindSvgDockClicks();
       setBanner(state.banner);
       renderTray();
     }
@@ -1986,7 +2625,7 @@ window.CARGO_LOGO_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALAAAABPC
   global.CargoGames = global.CargoGames || {};
   global.CargoGames.oef4 = {
     id: 'oef4',
-    title: 'Oefening 4 — KPI-bewaking & dienstoverdracht',
+    title: 'Oefening 4 — Loskade-logboek & dienstoverdracht',
     code: 'B1-K1-W2 (KD p. 9)',
     mount: mount
   };
